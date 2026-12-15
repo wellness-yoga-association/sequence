@@ -1,0 +1,27 @@
+{
+  "name": "옐리 요가 시퀀스 빌더",
+  "short_name": "옐리 시퀀스",
+  "description": "옐리 아사나 101종으로 수업 시퀀스를 짜고 4:5 카드로 저장",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#8D73A8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
