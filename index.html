@@ -1651,10 +1651,78 @@ const LOCKED_POSE_COUNT = TOTAL_POSE_COUNT - FREE_POSE_COUNT;
 
 const K_LICENSE = 'yelli_license_v1';
 const K_PREVIEW_FREE = 'yelli_preview_free_v1';
-const PRO_CODES = ['RATNA-MASTER', 'YELLI-PRO-2026'];
+const K_LICENSE_CODE = 'yelli_license_code_v1';
+const K_DEVICE_ID = 'yelli_device_id_v1';
+/* 이용권 확인 서버 (비공개 API · Supabase + Vercel) */
+const LICENSE_API = 'https://yelli-license-api.vercel.app';
+/* 공개 배포본에는 오프라인 관리자 코드를 넣지 않는다 */
+const OFFLINE_ADMIN_CODES = [];
 
 let licenseState = localStorage.getItem(K_LICENSE) === 'pro' ? 'pro' : 'free';
 let previewFree = localStorage.getItem(K_PREVIEW_FREE) === '1';
+let licenseCode = localStorage.getItem(K_LICENSE_CODE) || '';
+
+function getDeviceId() {
+  let id = '';
+  try { id = localStorage.getItem(K_DEVICE_ID) || ''; } catch (e) { id = ''; }
+  if (!id) {
+    id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem(K_DEVICE_ID, id); } catch (e) {}
+  }
+  return id;
+}
+
+function savePro(code) {
+  licenseState = 'pro';
+  if (code) licenseCode = code;
+  try {
+    localStorage.setItem(K_LICENSE, 'pro');
+    if (licenseCode) localStorage.setItem(K_LICENSE_CODE, licenseCode);
+  } catch (e) {}
+}
+
+function saveFree() {
+  licenseState = 'free';
+  try { localStorage.removeItem(K_LICENSE); } catch (e) {}
+}
+
+/* 서버에 이용권을 확인한다. 반환값: { ok, error, offline } */
+function verifyLicense(code) {
+  const deviceId = getDeviceId();
+  let timer = null;
+  let controller = null;
+  try { controller = new AbortController(); } catch (e) { controller = null; }
+  const request = fetch(LICENSE_API + '/api/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: code, deviceId: deviceId }),
+    signal: controller ? controller.signal : undefined
+  }).then(res => res.json()).then(data => {
+    return { ok: !!(data && data.ok), error: (data && data.error) || '', offline: false, data: data || null };
+  });
+  const timeout = new Promise(resolve => {
+    timer = setTimeout(() => {
+      if (controller) { try { controller.abort(); } catch (e) {} }
+      resolve({ ok: false, error: '', offline: true, data: null });
+    }, 8000);
+  });
+  return Promise.race([request, timeout]).catch(() => ({ ok: false, error: '', offline: true, data: null }))
+    .then(result => { if (timer) clearTimeout(timer); return result; });
+}
+
+/* 열린 상태로 앱을 다시 켰을 때, 서버에 한 번 더 물어 상태를 맞춘다 */
+function recheckLicense() {
+  if (licenseState !== 'pro' || !licenseCode) return;
+  verifyLicense(licenseCode).then(result => {
+    if (result.ok) return;
+    if (result.offline) return;
+    const message = result.error || '';
+    if (message.indexOf('중지') === -1 && message.indexOf('기간') === -1) return;
+    saveFree();
+    refreshLicenseUI();
+    showToast('이용권 상태를 다시 확인했어요. ' + message, 6000);
+  });
+}
 
 function isPro() { return licenseState === 'pro' && !previewFree; }
 function isLockedPose(p) { return !isPro() && !FREE_SET.has(p.id); }
@@ -2440,23 +2508,55 @@ function refreshLicenseUI() {
   renderSavedList();
 }
 
+let unlockBusy = false;
+
 function tryUnlock() {
   const code = normalizeCode(upCodeInput.value);
   if (!code) {
     upError.textContent = '이용권 코드를 입력해 주세요.';
     return;
   }
-  if (!PRO_CODES.includes(code)) {
-    upError.textContent = '코드가 맞지 않아요. 구매하신 코드를 다시 확인해 주세요.';
+  if (!/^[A-Z0-9]{1,12}(-[A-Z0-9]{1,12}){0,4}$/.test(code)) {
+    upError.textContent = '이용권 코드 형식이 올바르지 않아요. 구매하신 코드를 확인해 주세요.';
     return;
   }
-  licenseState = 'pro';
-  previewFree = false;
-  localStorage.setItem(K_LICENSE, 'pro');
-  localStorage.setItem(K_PREVIEW_FREE, '0');
-  closeUpgrade();
-  refreshLicenseUI();
-  showToast(`🎉 축하해요! 전체 ${TOTAL_POSE_COUNT}종이 열렸어요`, 3200);
+  if (unlockBusy) return;
+  unlockBusy = true;
+
+  const btn = document.getElementById('upCodeBtn');
+  const label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+  upError.textContent = '';
+
+  const finish = () => {
+    unlockBusy = false;
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+  };
+
+  const open = (offline) => {
+    savePro(code);
+    previewFree = false;
+    try { localStorage.setItem(K_PREVIEW_FREE, '0'); } catch (e) {}
+    finish();
+    closeUpgrade();
+    refreshLicenseUI();
+    showToast(offline
+      ? '오프라인으로 확인했어요. 전체 ' + TOTAL_POSE_COUNT + '종이 열렸어요'
+      : '🎉 축하해요! 전체 ' + TOTAL_POSE_COUNT + '종이 열렸어요', 3200);
+  };
+
+  verifyLicense(code).then(result => {
+    if (result.ok) { open(false); return; }
+    if (result.offline) {
+      const allowed = OFFLINE_ADMIN_CODES.indexOf(code) !== -1 || (licenseCode && licenseCode === code);
+      if (allowed) { open(true); return; }
+      finish();
+      upError.textContent = '지금은 이용권 확인 서버에 연결할 수 없어요. 인터넷이 되는 곳에서 한 번만 등록해 주세요.';
+      return;
+    }
+    finish();
+    upError.textContent = result.error || '코드가 맞지 않아요. 구매하신 코드를 다시 확인해 주세요.';
+  });
 }
 
 document.getElementById('upClose').addEventListener('click', closeUpgrade);
@@ -2483,6 +2583,7 @@ document.getElementById('licenseActionBtn').addEventListener('click', () => {
 
 renderLicenseBar();
 renderPalette();
+setTimeout(recheckLicense, 600);
 
 // ---- PWA (홈 화면 설치 · 오프라인 실행 · 새 버전 자동 반영) ----
 if ('serviceWorker' in navigator) {

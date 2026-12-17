@@ -1,5 +1,5 @@
 /* 옐리 요가 시퀀스 빌더 오프라인 캐시 */
-const CACHE = 'yelli-sequence-builder-v3';
+const CACHE = 'yelli-sequence-builder-v4';
 const ASSETS = [
   './',
   './index.html',
