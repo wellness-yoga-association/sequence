@@ -3358,26 +3358,70 @@ function drawPose(ctx, pose, x, y, w, h) {
 
 // 저작권 보호용 워터마크 문구
 const WATERMARK_TEXT = '© YELLI · RATNA';
+const WATERMARK_INK = '#3F4F3D';
 
-// 카드 내부 대각선 워터마크: 동작 그림 인식에 방해되지 않도록
-// 아주 옅은 투명도(alpha 0.06)의 작은 글씨로 3곳에만 은은하게 배치한다.
-function drawDiagonalWatermarks(ctx, W, areaTop, areaH) {
+// 작은 나뭇잎 포인트 (YELLI 워드마크 위)
+function drawLeafAccent(ctx, x, y, size) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.bezierCurveTo(x + size * 0.56, y - size * 0.12, x + size * 0.96, y - size * 0.54, x + size, y - size);
+  ctx.bezierCurveTo(x + size * 0.44, y - size * 0.94, x + size * 0.06, y - size * 0.52, x, y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// 카드 정중앙의 흐릿한 'YELLI' 워드마크.
+// 하단만 잘라 쓰는 도용을 막도록 카드 가운데에 크게(약 200px), 살짝 기울여 깐다.
+// 동작 그림 인식에 방해되지 않도록 alpha 0.13으로 은은하게.
+function drawCenterWatermark(ctx, cx, cy, W) {
+  const size = Math.round(W * 0.185);
+  const track = size * 0.10;
+  const word = 'YELLI';
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-15 * Math.PI / 180);
+  ctx.fillStyle = WATERMARK_INK;
+  ctx.globalAlpha = 0.13;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.font = `800 ${size}px Pretendard, "Helvetica Neue", Arial, sans-serif`;
+
+  const widths = [...word].map(ch => ctx.measureText(ch).width);
+  const total = widths.reduce((a, b) => a + b, 0) + track * (word.length - 1);
+  let x = -total / 2;
+  const y = size * 0.08;
+  [...word].forEach((ch, i) => {
+    ctx.fillText(ch, x, y);
+    x += widths[i] + track;
+  });
+
+  // 마지막 글자 위 오른쪽에 작은 나뭇잎 포인트
+  drawLeafAccent(ctx, total / 2 - size * 0.02, y - size * 0.56, size * 0.28);
+  ctx.restore();
+}
+
+// 사방 6곳(타일 모서리 사이사이)의 '© YELLI'.
+// 어느 부분을 잘라 써도 워터마크가 남도록 alpha 0.115의 대각선으로 배치한다.
+function drawEdgeWatermarks(ctx, W, areaTop, areaH) {
   const spots = [
-    [W * 0.27, areaTop + areaH * 0.09],
-    [W * 0.73, areaTop + areaH * 0.50],
-    [W * 0.33, areaTop + areaH * 0.91]
+    [W * 0.175, areaTop + areaH * 0.085],
+    [W * 0.825, areaTop + areaH * 0.085],
+    [W * 0.085, areaTop + areaH * 0.500],
+    [W * 0.915, areaTop + areaH * 0.500],
+    [W * 0.215, areaTop + areaH * 0.915],
+    [W * 0.785, areaTop + areaH * 0.915]
   ];
   ctx.save();
-  ctx.fillStyle = '#4A5848';
-  ctx.globalAlpha = 0.06;
-  ctx.font = '600 20px Pretendard, sans-serif';
+  ctx.fillStyle = WATERMARK_INK;
+  ctx.globalAlpha = 0.115;
+  ctx.font = '700 26px Pretendard, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   spots.forEach(([x, y]) => {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(-24 * Math.PI / 180);
-    ctx.fillText(WATERMARK_TEXT, 0, 0);
+    ctx.fillText('© YELLI', 0, 0);
     ctx.restore();
   });
   ctx.restore();
@@ -3496,23 +3540,24 @@ function drawCard() {
     ctx.textAlign = 'left';
   });
 
-  // 카드 내부 대각선 워터마크 (동작 그림 위에 아주 옅게)
-  drawDiagonalWatermarks(ctx, W, areaTop, areaH);
+  // 워터마크 (동작 그림 위에 은은하게): 사방 6곳 + 정중앙 빅 'YELLI'
+  drawEdgeWatermarks(ctx, W, areaTop, areaH);
+  drawCenterWatermark(ctx, W / 2, areaTop + areaH / 2, W);
 
-  // 하단 푸터: 브랜드 + © YELLI · RATNA 워터마크
-  ctx.fillStyle = '#9C9289';
+  // 하단 푸터: 브랜드 + © YELLI · RATNA (도용 방지용 — 크고 또렷하게)
+  ctx.fillStyle = '#8A8078';
   ctx.font = '500 22px Pretendard, sans-serif';
-  ctx.fillText('YELLI · Yoga + Wellness + Little Friend', 72, H - 38);
+  ctx.fillText('YELLI · Yoga + Wellness + Little Friend', 72, H - 40);
 
-  ctx.font = '600 22px Pretendard, sans-serif';
+  ctx.font = '800 32px Pretendard, sans-serif';
   const wmFootW = ctx.measureText(WATERMARK_TEXT).width;
-  ctx.fillStyle = 'rgba(74, 88, 72, 0.45)';
+  ctx.fillStyle = 'rgba(52, 66, 50, 0.90)';
   ctx.textAlign = 'right';
-  ctx.fillText(WATERMARK_TEXT, W - 72, H - 38);
+  ctx.fillText(WATERMARK_TEXT, W - 72, H - 34);
   if (stateItems.length > 12) {
-    ctx.fillStyle = '#9C9289';
-    ctx.font = '500 20px Pretendard, sans-serif';
-    ctx.fillText(`+ ${stateItems.length - 12}동작`, W - 72 - wmFootW - 20, H - 38);
+    ctx.fillStyle = '#8A8078';
+    ctx.font = '500 22px Pretendard, sans-serif';
+    ctx.fillText(`+ ${stateItems.length - 12}동작`, W - 72 - wmFootW - 24, H - 34);
   }
   ctx.textAlign = 'left';
 }
