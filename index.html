@@ -1333,13 +1333,37 @@
   .st-kpi { background: var(--surface-soft); border-radius: 10px; padding: 7px 10px; min-width: 0; }
   .st-kpi span { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); display: block; }
   .st-kpi b { font-size: 0.84rem; font-weight: 800; letter-spacing: -0.02em; }
-  .st-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
-  .st-bar-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 60px; gap: 6px; align-items: center; font-size: 0.68rem; }
-  .st-bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
-  .st-bar-track { height: 7px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
-  .st-bar-fill { height: 100%; border-radius: 999px; background: var(--sage); }
-  .st-bar-val { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--ink-muted); }
-  .st-empty-bars { font-size: 0.7rem; color: var(--ink-muted); margin-top: 10px; }
+  .st-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 9px; }
+  .st-bar-row { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .st-bar-top { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+  .st-bar-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.72rem; font-weight: 800; letter-spacing: -0.01em; }
+  .st-bar-sub { flex: 0 0 auto; font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+  .st-bar-track { display: block; height: 7px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+  .st-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--sage); }
+  .st-bar-val { flex: 0 0 auto; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 800; color: var(--sage); letter-spacing: -0.04em; white-space: nowrap; }
+  .st-empty-bars { font-size: 0.7rem; color: var(--ink-muted); line-height: 1.6; margin-top: 8px; word-break: keep-all; }
+  .st-sub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+  .st-sub-head > span:first-child { font-size: 0.74rem; font-weight: 800; letter-spacing: -0.01em; }
+  .st-sub-head > span:last-child { flex: 0 0 auto; font-size: 0.64rem; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+  /* 월별 수입 추이 · 월별 센터별 내역 (아코디언) */
+  .st-hist { display: flex; flex-direction: column; gap: 7px; }
+  .st-hist-item { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); overflow: hidden; min-width: 0; }
+  .st-hist-item.now { border-color: var(--sage); }
+  .st-hist-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; width: 100%; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: left; padding: 9px 11px 10px; cursor: pointer; min-width: 0; }
+  .st-hist-head:active { background: var(--surface-soft); }
+  .st-hist-l { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+  .st-hist-m { font-size: 0.8rem; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+  .st-hist-c { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+  .st-hist-item.now .st-hist-c:first-of-type { color: var(--sage); }
+  .st-hist-r { display: flex; align-items: baseline; gap: 5px; flex: 0 0 auto; }
+  .st-hist-total { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--sage); letter-spacing: -0.04em; white-space: nowrap; }
+  .st-hist-caret { font-size: 0.58rem; color: var(--ink-muted); display: inline-block; transition: transform 0.15s; }
+  .st-hist-item.open .st-hist-caret { transform: rotate(180deg); }
+  .st-hist-head .st-bar-track { grid-column: 1 / -1; height: 5px; margin-top: 6px; }
+  .st-hist-body { display: flex; flex-direction: column; gap: 9px; padding: 2px 11px 11px; }
+  .st-hist-body[hidden] { display: none; }
+  .st-hist-go { align-self: flex-start; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); border-radius: 999px; font-family: inherit; font-size: 0.63rem; font-weight: 800; padding: 4px 10px; cursor: pointer; }
+  .st-hist-go:active { transform: scale(0.97); }
   .st-cell { position: relative; border: 1px solid transparent; border-radius: 9px; background: var(--surface-soft); min-height: 46px; padding: 4px 1px 3px; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; font-family: inherit; color: var(--ink); min-width: 0; }
   .st-cell.blank { background: transparent; cursor: default; }
   .st-cell .d { font-size: 0.72rem; font-weight: 700; line-height: 1; }
@@ -1448,6 +1472,7 @@
 
   /* 무료 체험 · 정산 5건 안내 */
   .st-limit-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--lavender-soft); border: 1px solid var(--lavender); color: var(--lavender-deep); border-radius: 11px; padding: 8px 11px; font-size: 0.7rem; font-weight: 700; line-height: 1.4; }
+  .st-limit-note[hidden], .st-limit-note:empty { display: none !important; }
   .st-limit-note .stl-txt { min-width: 0; }
   .st-limit-note b { font-weight: 800; }
   .st-limit-btn { flex: 0 0 auto; border: 0; border-radius: 999px; background: var(--lavender); color: var(--btn-primary-text); font-family: inherit; font-size: 0.68rem; font-weight: 800; padding: 5px 11px; cursor: pointer; white-space: nowrap; }
@@ -1826,7 +1851,7 @@
         </div>
         <span class="nb-day-badge" id="nbSelBadge">시퀀스 미연결</span>
       </div>
-      <div class="nb-field"><label for="nbCenter">센터</label><input id="nbCenter" type="text" placeholder="예: 누마 요가 (장유)"></div>
+      <div class="nb-field"><label for="nbCenter">센터</label><input id="nbCenter" type="text" placeholder="예: OO 요가 스튜디오"></div>
       <div class="nb-field"><label for="nbTarget">대상 · 인원</label><input id="nbTarget" type="text" placeholder="예: 성인 8명 · 초급"></div>
       <div class="nb-field"><label for="nbMemo">특이사항</label><textarea id="nbMemo" rows="2" placeholder="예: 어깨 결림 많음 · 블록 준비"></textarea></div>
       <div class="nb-pick">
@@ -1866,6 +1891,7 @@
         <div class="st-kpi"><span>수업 횟수</span><b id="stCount">0회</b></div>
         <div class="st-kpi"><span>회당 평균</span><b id="stAvg">0원</b></div>
       </div>
+      <div class="st-sub-head"><span>센터별 수입</span><span id="stCenterMeta">기록 없음</span></div>
       <div class="st-bars" id="stBars"></div>
     </section>
 
@@ -1898,12 +1924,20 @@
 
     <section class="panel">
       <div class="section-head">
+        <h2 class="section-title">월별 수입 추이</h2>
+        <span class="section-meta" id="stHistMeta">기록 0개월</span>
+      </div>
+      <div class="st-hist" id="stHistory"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
         <h2 class="section-title">즐겨찾기 편집</h2>
         <span class="section-meta">센터 · 단가</span>
       </div>
       <div id="stFavRows"></div>
       <div class="st-fav-add">
-        <input id="stFavName" type="text" placeholder="예: 누마 새벽">
+        <input id="stFavName" type="text" placeholder="예: 센터4">
         <input id="stFavAmount" type="text" inputmode="numeric" placeholder="35000">
         <button type="button" id="stFavAddBtn">추가</button>
       </div>
@@ -4212,14 +4246,37 @@ setTimeout(recheckLicense, 600);
   if (!stData || typeof stData !== 'object' || Array.isArray(stData)) stData = {};
   if (!stData.entries || typeof stData.entries !== 'object' || Array.isArray(stData.entries)) stData.entries = {};
 
+  /* 기본 즐겨찾기 — 개인 센터명 대신 센터1 · 센터2 · 센터3 */
+  function stDefaultFavs() {
+    return [
+      { id: 'f1', label: '센터1', amount: 35000 },
+      { id: 'f2', label: '센터2', amount: 40000 },
+      { id: 'f3', label: '센터3', amount: 40000 }
+    ];
+  }
+  /* 예전 기본값(개인 센터명 3종)을 그대로 쓰던 브라우저만 1회 센터1~3으로 바꾼다.
+     개인 센터명이 페이지 소스에 남지 않도록 이름 대신 지문(서명)으로 알아본다. */
+  function stFavSignature(list) {
+    var s = list.map(function (f) {
+      return String((f && f.id) || '') + ':' + String(f && f.label == null ? '' : f.label).trim() + ':' + (Number(f && f.amount) || 0);
+    }).sort().join('|');
+    var h = 0;
+    for (var i = 0; i < s.length; i++) { h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; }
+    return h;
+  }
+  var ST_LEGACY_SIG = -1572346495;
+  function stIsLegacyDefaults(list) {
+    if (!Array.isArray(list) || list.length !== 3) return false;
+    var ok = list.every(function (f) { return f && typeof f === 'object'; });
+    return ok && stFavSignature(list) === ST_LEGACY_SIG;
+  }
   var stFavs;
   try { stFavs = JSON.parse(localStorage.getItem(K_SETTLE_FAV)); } catch (e) { stFavs = null; }
   if (!Array.isArray(stFavs)) {
-    stFavs = [
-      { id: 'f1', label: '누마 새벽', amount: 35000 },
-      { id: 'f2', label: '장유', amount: 40000 },
-      { id: 'f3', label: '내외동', amount: 40000 }
-    ];
+    stFavs = stDefaultFavs();
+    writeJSON(K_SETTLE_FAV, stFavs);
+  } else if (stIsLegacyDefaults(stFavs)) {
+    stFavs = stDefaultFavs();
     writeJSON(K_SETTLE_FAV, stFavs);
   }
 
@@ -4270,47 +4327,115 @@ setTimeout(recheckLicense, 600);
     stRenderMonth();
     stRenderGrid();
     stRenderDay();
+    stRenderHistory();
     stRenderFavRows();
     stRenderLimitNote();
   }
 
-  function stRenderSummary() {
-    var y = stViewDate.getFullYear(), m = stViewDate.getMonth();
-    var prefix = y + '-' + yPad(m + 1) + '-';
-    var total = 0, count = 0;
-    var byCenter = {};
+  /* 달(또는 연-월 접두사) 하나의 합계·센터별 내역 */
+  function stMonthStats(prefix) {
+    var total = 0, count = 0, by = {};
     Object.keys(stData.entries).forEach(function (k) {
       if (k.indexOf(prefix) !== 0) return;
       stEntries(k).forEach(function (e) {
         var amt = Number(e.amount) || 0;
+        var c = String(e.center || '기타').trim() || '기타';
         total += amt;
         count += 1;
-        var c = String(e.center || '기타').trim() || '기타';
-        if (!byCenter[c]) byCenter[c] = { amount: 0, count: 0 };
-        byCenter[c].amount += amt;
-        byCenter[c].count += 1;
+        if (!by[c]) by[c] = { amount: 0, count: 0 };
+        by[c].amount += amt;
+        by[c].count += 1;
       });
     });
-    if ($('stMonthLabel')) $('stMonthLabel').textContent = (m + 1) + '월 총수입';
-    if ($('stTotal')) $('stTotal').textContent = yNum(total) + '원';
-    if ($('stCount')) $('stCount').textContent = count + '회';
-    if ($('stAvg')) $('stAvg').textContent = count ? yNum(Math.round(total / count)) + '원' : '0원';
+    var centers = Object.keys(by).map(function (k) {
+      return { center: k, amount: by[k].amount, count: by[k].count };
+    }).sort(function (a, b) {
+      if (b.amount !== a.amount) return b.amount - a.amount;
+      return a.center < b.center ? -1 : a.center > b.center ? 1 : 0;
+    });
+    return { total: total, count: count, centers: centers };
+  }
 
-    var arr = Object.keys(byCenter).map(function (k) {
-      return { center: k, amount: byCenter[k].amount, count: byCenter[k].count };
-    }).sort(function (a, b) { return b.amount - a.amount; });
-    var max = arr.length ? arr[0].amount : 0;
+  /* 센터 한 줄: 이름 · 횟수 · 비중 · 금액 + 비율 막대 */
+  function stCenterRow(c, total) {
+    var share = total ? Math.round(c.amount / total * 100) : 0;
+    var w = total ? Math.max(3, share) : 0;
+    return '<div class="st-bar-row">'
+      + '<div class="st-bar-top"><span class="st-bar-name">' + yEsc(c.center) + '</span>'
+      + '<span class="st-bar-sub">' + c.count + '회 · ' + share + '%</span>'
+      + '<span class="st-bar-val">' + yNum(c.amount) + '원</span></div>'
+      + '<span class="st-bar-track"><span class="st-bar-fill" style="width:' + w + '%"></span></span>'
+      + '</div>';
+  }
+
+  function stRenderSummary() {
+    var y = stViewDate.getFullYear(), m = stViewDate.getMonth();
+    var s = stMonthStats(y + '-' + yPad(m + 1) + '-');
+    if ($('stMonthLabel')) $('stMonthLabel').textContent = (m + 1) + '월 총수입';
+    if ($('stTotal')) $('stTotal').textContent = yNum(s.total) + '원';
+    if ($('stCount')) $('stCount').textContent = s.count + '회';
+    if ($('stAvg')) $('stAvg').textContent = s.count ? yNum(Math.round(s.total / s.count)) + '원' : '0원';
+    if ($('stCenterMeta')) $('stCenterMeta').textContent = s.centers.length ? s.centers.length + '곳 · ' + s.count + '회' : '기록 없음';
+
     var bars = $('stBars');
     if (!bars) return;
-    if (!arr.length) {
-      bars.innerHTML = '<div class="st-empty-bars">이번 달 기록이 아직 없어요. 아래 즐겨찾기 버튼을 한 번 누르면 바로 기록돼요.</div>';
+    if (!s.centers.length) {
+      bars.innerHTML = '<div class="st-empty-bars">' + (m + 1) + '월 기록이 아직 없어요. 아래 달력에서 날짜를 고르고 즐겨찾기 버튼을 한 번 누르면 센터별 합계가 여기에 쌓여요.</div>';
       return;
     }
-    bars.innerHTML = arr.map(function (a) {
-      var pct = max ? Math.max(8, Math.round(a.amount / max * 100)) : 0;
-      return '<div class="st-bar-row"><span class="st-bar-name">' + yEsc(a.center) + ' <span style="color:var(--ink-muted);font-weight:600;">' + a.count + '회</span></span>'
-        + '<span class="st-bar-track"><span class="st-bar-fill" style="display:block;width:' + pct + '%"></span></span>'
-        + '<span class="st-bar-val">' + yMan(a.amount) + '</span></div>';
+    bars.innerHTML = s.centers.map(function (c) { return stCenterRow(c, s.total); }).join('');
+  }
+
+  /* 월별 수입 추이 + 월별 센터별 내역 (누르면 펼쳐지는 아코디언) */
+  var stHistOpen = {};
+  function stMonthsWithData() {
+    var seen = {};
+    Object.keys(stData.entries).forEach(function (k) {
+      if (!stEntries(k).length) return;
+      seen[k.slice(0, 7)] = true;
+    });
+    return Object.keys(seen).sort().reverse();
+  }
+  function stMonthTitle(ym) {
+    var p = String(ym).split('-');
+    return Number(p[0]) + '년 ' + Number(p[1]) + '월';
+  }
+  function stRenderHistory() {
+    var box = $('stHistory');
+    if (!box) return;
+    var months = stMonthsWithData();
+    var cur = stViewDate.getFullYear() + '-' + yPad(stViewDate.getMonth() + 1);
+    if ($('stHistMeta')) {
+      $('stHistMeta').textContent = months.length
+        ? (months.length > 12 ? '최근 12개월 · 전체 ' + months.length + '개월' : months.length + '개월 기록')
+        : '기록 0개월';
+    }
+    if (!months.length) {
+      box.innerHTML = '<div class="st-empty-bars" style="margin-top:0">아직 기록이 없어요. 달력에서 날짜를 고르고 즐겨찾기를 누르면 월별 추이와 센터별 내역이 여기에 쌓여요.</div>';
+      return;
+    }
+    var list = months.slice(0, 12).map(function (ym) {
+      return { month: ym, stat: stMonthStats(ym + '-') };
+    });
+    var max = list.reduce(function (a, x) { return Math.max(a, x.stat.total); }, 0);
+    box.innerHTML = list.map(function (x) {
+      var open = Object.prototype.hasOwnProperty.call(stHistOpen, x.month)
+        ? !!stHistOpen[x.month]
+        : (x.month === cur || x.month === list[0].month);
+      var pct = max ? Math.max(3, Math.round(x.stat.total / max * 100)) : 0;
+      var isNow = x.month === cur;
+      return '<div class="st-hist-item' + (open ? ' open' : '') + (isNow ? ' now' : '') + '">'
+        + '<button class="st-hist-head" type="button" data-hist="' + x.month + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+        + '<span class="st-hist-l"><span class="st-hist-m">' + stMonthTitle(x.month) + '</span>'
+        + (isNow ? '<span class="st-hist-c">이 달</span>' : '')
+        + '<span class="st-hist-c">' + x.stat.count + '회 · ' + x.stat.centers.length + '곳</span></span>'
+        + '<span class="st-hist-r"><span class="st-hist-total">' + yNum(x.stat.total) + '원</span><span class="st-hist-caret">▾</span></span>'
+        + '<span class="st-bar-track"><span class="st-bar-fill" style="width:' + pct + '%"></span></span>'
+        + '</button>'
+        + '<div class="st-hist-body"' + (open ? '' : ' hidden') + '>'
+        + x.stat.centers.map(function (c) { return stCenterRow(c, x.stat.total); }).join('')
+        + '<button class="st-hist-go" type="button" data-hist-go="' + x.month + '">이 달 달력 보기</button>'
+        + '</div></div>';
     }).join('');
   }
 
@@ -4424,6 +4549,25 @@ setTimeout(recheckLicense, 600);
     $('stLimitNote').addEventListener('click', function (e) {
       if (!e.target.closest('[data-settle-pass]')) return;
       openPass('settle');
+    });
+  }
+
+  if ($('stHistory')) {
+    $('stHistory').addEventListener('click', function (e) {
+      var go = e.target.closest('[data-hist-go]');
+      if (go) {
+        var ym = String(go.getAttribute('data-hist-go')).split('-');
+        stViewDate = new Date(Number(ym[0]), Number(ym[1]) - 1, 1);
+        stSel = yKey(stViewDate);
+        stRender();
+        if ($('stGrid')) { try { $('stGrid').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {} }
+        return;
+      }
+      var h = e.target.closest('[data-hist]');
+      if (!h) return;
+      var key = h.getAttribute('data-hist');
+      stHistOpen[key] = h.getAttribute('aria-expanded') !== 'true';
+      stRenderHistory();
     });
   }
 
