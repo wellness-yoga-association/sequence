@@ -1713,20 +1713,41 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   showToast('기본 플로우로 되돌렸어요');
 });
 
+// (웹 배포본 전용) 스프라이트 시트가 아직 내려받는 중이면,
+// 그림이 빠진 카드가 저장되지 않도록 준비될 때까지 기다렸다가 그린다.
+function whenSheetsReady(cats, cb, tries = 0) {
+  cats.forEach(cat => sheetImage(cat));
+  const ready = cats.every(cat => {
+    const img = sheetCache[cat];
+    return img && img.complete && img.naturalWidth;
+  });
+  if (ready || tries >= 120) return cb();
+  setTimeout(() => whenSheetsReady(cats, cb, tries + 1), 100);
+}
+
 document.getElementById('saveImgBtn').addEventListener('click', () => {
-  const canvas = document.getElementById('cardCanvas');
-  canvas.toBlob(blob => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'yelli-sequence-4x5.png';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('4:5 시퀀스 이미지를 저장했어요');
-  }, 'image/png');
+  const btn = document.getElementById('saveImgBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+
+  const cats = Array.from(new Set(stateItems.map(it => (POSE_BY_ID[it.poseId] || POSES[0]).cat)));
+  whenSheetsReady(cats, () => {
+    drawCard();
+    const canvas = document.getElementById('cardCanvas');
+    canvas.toBlob(blob => {
+      btn.disabled = false;
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'yelli-sequence-4x5.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('4:5 시퀀스 이미지를 저장했어요');
+    }, 'image/png');
+  });
 });
 
 spriteStyle(document.getElementById('brandThumb'), POSE_BY_ID['sukhasana'] || POSES[0]);
