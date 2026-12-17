@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>옐리 요가 시퀀스 빌더</title>
+<title>옐리노트 (YELLI NOTE)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="옐리 시퀀스">
-<meta name="description" content="옐리 아사나 178종 · 7포지션으로 수업 시퀀스를 짜고 4:5 카드로 저장하는 요가 시퀀스 빌더">
+<meta name="apple-mobile-web-app-title" content="옐리노트">
+<meta name="description" content="옐리 아사나 178종 · 시퀀스 빌더 · 수업노트 · 정산 · 강사 공고 — 요가 강사의 웰니스 워크스페이스 옐리노트">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="웰니스요가협회">
-<meta property="og:title" content="옐리 요가 시퀀스 빌더">
-<meta property="og:description" content="옐리 아사나 178종 · 7포지션 · 4:5 수업 카드 저장">
+<meta property="og:title" content="옐리노트 (YELLI NOTE)">
+<meta property="og:description" content="요가 강사의 웰니스 워크스페이스 · 아사나 178종 · 수업노트 · 정산 · 강사 공고">
 <meta property="og:image" content="https://wellness-yoga-association.github.io/sequence/icon-512.png">
 <meta property="og:url" content="https://wellness-yoga-association.github.io/sequence/">
 <meta name="twitter:card" content="summary">
@@ -1154,16 +1154,452 @@
   }
   .up-note b { font-weight: 800; color: var(--ink); }
   .up-note span { font-size: 0.68rem; opacity: 0.85; }
+
+  /* =========================================================
+     5탭 올인원 셸 · 아로마·명상 / 수업 노트 / 수업 정산 / 강사 공고
+     ========================================================= */
+  :root { --pay: #B2762F; --pay-soft: #F7EEE1; }
+  @media (prefers-color-scheme: dark) { :root { --pay: #DDA75F; --pay-soft: #33291C; } }
+
+  .view[hidden] { display: none !important; }
+  .app { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(98px + env(safe-area-inset-bottom)); }
+  .stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 22px rgba(31, 27, 24, 0.07);
+  }
+  .tabbar-inner { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; max-width: 560px; margin: 0 auto; }
+  .nav-btn {
+    position: relative; appearance: none; border: 0; background: transparent; color: var(--ink-muted);
+    font-family: inherit; font-size: 0.63rem; font-weight: 800; letter-spacing: -0.03em;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 8px 1px 6px; border-radius: 12px; cursor: pointer; min-width: 0; line-height: 1.15;
+  }
+  .nav-btn .nav-ico { font-size: 1.12rem; line-height: 1; opacity: 0.68; }
+  .nav-btn .nav-txt { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-btn.active { color: var(--sage); background: var(--sage-soft); }
+  .nav-btn.active .nav-ico { opacity: 1; }
+  .nav-btn:active { transform: scale(0.97); }
+
+  .tb-emoji { display: grid; place-items: center; font-size: 1.05rem; line-height: 1; background: var(--sage-soft); }
+  .btn-sage { background: var(--sage); border-color: var(--sage); color: var(--bg); }
+  .btn-sage:active { transform: scale(0.97); }
+
+  @media (min-width: 720px) {
+    #view-aroma, #view-notes, #view-settle, #view-jobs { max-width: 680px; }
+    .nb-cell { min-height: 54px; }
+    .st-cell { min-height: 58px; }
+  }
+
+  /* ---- 공통: 월 이동 바 · 요일 ---- */
+  .cal-bar { display: flex; align-items: center; gap: 5px; margin-bottom: 10px; }
+  .cal-nav { width: 30px; height: 30px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 9px; font-size: 1rem; line-height: 1; cursor: pointer; flex: 0 0 auto; display: grid; place-items: center; font-family: inherit; }
+  .cal-month { flex: 1; min-width: 0; text-align: center; font-size: 0.9rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-today { border: 1px solid var(--border); background: var(--surface); color: var(--sage); font-family: inherit; font-size: 0.68rem; font-weight: 800; padding: 6px 9px; border-radius: 9px; cursor: pointer; flex: 0 0 auto; }
+  .cal-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 4px; }
+  .cal-dow span { text-align: center; font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); }
+  .cal-dow span:first-child { color: var(--danger); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 9px; font-size: 0.64rem; color: var(--ink-muted); font-weight: 600; }
+  .cal-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 999px; margin-right: 4px; vertical-align: 1px; }
+  .dot-seq { background: var(--lavender); }
+  .dot-memo { background: var(--sage); }
+  .dot-pay { background: var(--pay); }
+
+  /* ---- 올인원 패키지 배지 ---- */
+  .pass-note { display: flex; align-items: flex-start; gap: 8px; background: var(--sage-soft); border: 1px solid var(--sage); border-radius: 13px; padding: 10px 11px; margin-bottom: 12px; }
+  .pass-note .pn-ico { font-size: 1.05rem; line-height: 1.2; flex: 0 0 auto; }
+  .pass-note .pn-body { flex: 1; min-width: 0; }
+  .pass-note .pn-t { font-size: 0.76rem; font-weight: 800; color: var(--sage); line-height: 1.35; }
+  .pass-note .pn-s { font-size: 0.68rem; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; }
+  .pass-note .pn-btn { flex: 0 0 auto; align-self: center; border: 1px solid var(--sage); background: var(--sage); color: var(--bg); font-family: inherit; font-size: 0.68rem; font-weight: 800; padding: 6px 9px; border-radius: 9px; cursor: pointer; }
+  .pass-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.62rem; font-weight: 800; color: var(--sage); background: var(--sage-soft); border-radius: 999px; padding: 2px 8px; }
+
+  /* ---- 아로마 매칭북 ---- */
+  .ar-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; margin-bottom: 10px; }
+  .ar-strip::-webkit-scrollbar { display: none; }
+  .ar-chip { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.76rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .ar-chip.active { background: var(--sage); border-color: var(--sage); color: var(--bg); }
+  .ar-mode { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .ar-mode-label { font-size: 0.83rem; font-weight: 800; color: var(--sage); }
+  .ar-mode-hint { font-size: 0.7rem; color: var(--ink-muted); margin-top: 1px; }
+  .ar-pills { display: flex; gap: 5px; margin-top: 9px; flex-wrap: wrap; min-width: 0; }
+  .ar-pill { border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.72rem; font-weight: 700; padding: 5px 9px; border-radius: 9px; cursor: pointer; }
+  .ar-pill.active { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+  .ar-calc { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+  .ar-calc label { font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); display: flex; flex-direction: column; gap: 3px; flex: 1 1 92px; min-width: 0; }
+  .ar-calc input, .ar-calc select { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.84rem; padding: 7px 9px; border-radius: 9px; min-width: 0; }
+  .ar-calc input[type="number"]::-webkit-outer-spin-button,
+  .ar-calc input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .ar-calc input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  .ar-calc-out { flex: 0 0 auto; display: flex; align-items: baseline; gap: 4px; font-size: 0.7rem; color: var(--ink-muted); padding-bottom: 5px; }
+  .ar-calc-out b { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; font-weight: 800; color: var(--sage); letter-spacing: -0.04em; }
+  .ar-calc-note { margin: 8px 0 0; font-size: 0.68rem; color: var(--ink-muted); line-height: 1.5; }
+  .ar-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  @media (min-width: 620px) { .ar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .ar-card.locked { background: var(--surface-soft); border-style: dashed; }
+  .ar-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .ar-card-top > div { min-width: 0; }
+  .ar-theme { display: inline-block; font-size: 0.64rem; font-weight: 800; color: var(--sage); background: var(--sage-soft); padding: 2px 8px; border-radius: 999px; }
+  .ar-title { margin: 5px 0 0; font-size: 0.92rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .ar-use { margin: 2px 0 0; font-size: 0.72rem; color: var(--ink-muted); }
+  .ar-fav { border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted); width: 32px; height: 32px; border-radius: 9px; font-size: 0.95rem; cursor: pointer; flex: 0 0 auto; display: grid; place-items: center; font-family: inherit; }
+  .ar-fav.on { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+  .ar-drops { background: var(--surface-soft); border-radius: 11px; padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; }
+  .ar-drop-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; min-width: 0; }
+  .ar-oil { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .ar-note { display: inline-block; font-size: 0.6rem; font-weight: 800; color: var(--ink-muted); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0 4px; margin-left: 4px; font-style: normal; vertical-align: 1px; }
+  .ar-count { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--sage); }
+  .ar-total { display: flex; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 5px; font-size: 0.7rem; color: var(--ink-muted); }
+  .ar-tip { margin: 0; font-size: 0.72rem; color: var(--ink-muted); line-height: 1.5; }
+  .ar-warn { font-size: 0.68rem; font-weight: 700; color: var(--danger); background: var(--surface-soft); border-radius: 9px; padding: 6px 9px; line-height: 1.45; }
+  .ar-del { align-self: flex-start; border: 0; background: transparent; color: var(--danger); font-family: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer; padding: 0; }
+  .ar-lock-line { display: flex; align-items: center; gap: 5px; justify-content: center; font-size: 0.74rem; font-weight: 800; color: var(--ink-muted); background: var(--surface-soft); border-radius: 10px; padding: 12px 8px; text-align: center; }
+  .ar-form { display: flex; flex-direction: column; gap: 7px; }
+  .ar-form label { font-size: 0.68rem; font-weight: 800; color: var(--ink-muted); display: flex; flex-direction: column; gap: 3px; }
+  .ar-form input, .ar-form select { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.82rem; padding: 8px 10px; border-radius: 9px; min-width: 0; }
+  .ar-form-actions { display: flex; gap: 6px; margin-top: 3px; }
+
+  /* ---- 명상 멘트 ---- */
+  .mn-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .mn-hint { margin: -4px 0 0; font-size: 0.66rem; color: var(--ink-muted); line-height: 1.5; }
+  .mn-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; min-width: 0; }
+  .mn-card.locked { background: var(--surface-soft); border-style: dashed; }
+  .mn-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .mn-top > div { min-width: 0; }
+  .mn-cat { display: inline-block; font-size: 0.62rem; font-weight: 800; color: var(--lavender); background: var(--lavender-soft); padding: 2px 7px; border-radius: 999px; }
+  .mn-title { margin: 5px 0 0; font-size: 0.88rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .mn-len { font-size: 0.64rem; font-weight: 700; color: var(--ink-muted); margin-top: 2px; }
+  .mn-body { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.75; color: var(--ink); white-space: pre-line; -webkit-user-select: text; user-select: text; }
+  .mn-body.fold { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mn-actions { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .mn-btn { border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.68rem; font-weight: 800; padding: 6px 10px; border-radius: 9px; cursor: pointer; }
+  .mn-btn.copy { border-color: var(--sage); background: var(--sage); color: var(--bg); }
+  .mn-lock { display: flex; align-items: center; gap: 5px; font-size: 0.68rem; color: var(--ink-muted); font-weight: 700; margin-top: 7px; }
+
+  /* ---- 수업 노트 ---- */
+  .nb-cell { position: relative; border: 1px solid transparent; border-radius: 9px; background: var(--surface-soft); color: var(--ink); font-family: inherit; min-height: 42px; padding: 5px 1px 3px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; min-width: 0; }
+  .nb-cell.blank { background: transparent; cursor: default; }
+  .nb-cell .nb-num { font-size: 0.74rem; font-weight: 700; line-height: 1; }
+  .nb-cell.sun .nb-num { color: var(--danger); }
+  .nb-cell.today { border-color: var(--sage); }
+  .nb-cell.sel { background: var(--sage); border-color: var(--sage); }
+  .nb-cell.sel .nb-num, .nb-cell.sel.sun .nb-num { color: var(--bg); }
+  .nb-dots { display: flex; align-items: center; gap: 2px; min-height: 4px; }
+  .nb-dots i { width: 4px; height: 4px; border-radius: 999px; display: block; }
+  .nb-cell.sel .nb-dots i { background: var(--bg) !important; opacity: 0.85; }
+  .nb-day-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .nb-day-date { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; }
+  .nb-day-sub { font-size: 0.68rem; color: var(--ink-muted); margin-top: 1px; }
+  .nb-day-badge { font-size: 0.64rem; font-weight: 800; color: var(--sage); background: var(--sage-soft); padding: 3px 8px; border-radius: 999px; flex: 0 0 auto; }
+  .nb-field { margin-bottom: 8px; }
+  .nb-field > label { display: block; font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 3px; }
+  .nb-field input, .nb-field textarea { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.8rem; padding: 8px 10px; border-radius: 10px; outline: none; resize: vertical; min-width: 0; line-height: 1.5; }
+  .nb-field input:focus, .nb-field textarea:focus { border-color: var(--sage); }
+  .nb-pick { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+  .nb-pick-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 6px; }
+  .nb-pick-head button { border: 0; background: transparent; color: var(--sage); font-family: inherit; font-size: 0.66rem; font-weight: 800; cursor: pointer; padding: 0; }
+  .nb-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .nb-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--sage-soft); color: var(--sage); border: 1px solid var(--sage); font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; max-width: 100%; }
+  .nb-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .nb-chip em { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; opacity: 0.75; }
+  .nb-empty { font-size: 0.7rem; color: var(--ink-muted); margin: 0 0 8px; }
+  .nb-opt-list { display: flex; flex-direction: column; gap: 4px; max-height: 190px; overflow-y: auto; padding-right: 2px; }
+  .nb-opt { display: flex; align-items: center; gap: 7px; width: 100%; text-align: left; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.74rem; font-weight: 600; padding: 6px 9px; border-radius: 9px; cursor: pointer; min-width: 0; }
+  .nb-opt .tick { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); flex: 0 0 auto; display: grid; place-items: center; font-size: 0.55rem; color: var(--bg); }
+  .nb-opt.on { border-color: var(--sage); background: var(--sage-soft); }
+  .nb-opt.on .tick { background: var(--sage); border-color: var(--sage); }
+  .nb-opt .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .nb-opt .cnt { font-size: 0.62rem; color: var(--ink-muted); flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; }
+  .nb-weeks { display: flex; flex-direction: column; gap: 6px; }
+  .nb-week { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 5px; align-items: center; }
+  .nb-week-label { font-size: 0.62rem; font-weight: 800; color: var(--ink-muted); text-align: right; line-height: 1.2; }
+  .nb-week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .nb-wd { border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--ink-muted); font-family: inherit; font-size: 0.62rem; font-weight: 700; padding: 3px 0 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+  .nb-wd.on { border-color: var(--sage); background: var(--surface); color: var(--ink); }
+  .nb-wd .wd-dot { width: 3px; height: 3px; border-radius: 999px; background: transparent; }
+  .nb-wd.has .wd-dot { background: var(--sage); }
+
+  /* ---- 수업 정산 ---- */
+  .st-sum-main { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .st-sum-main span { font-size: 0.7rem; font-weight: 800; color: var(--ink-muted); }
+  .st-sum-main b { font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; font-weight: 800; color: var(--sage); letter-spacing: -0.05em; }
+  .st-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .st-kpi { background: var(--surface-soft); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+  .st-kpi span { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); display: block; }
+  .st-kpi b { font-size: 0.84rem; font-weight: 800; letter-spacing: -0.02em; }
+  .st-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .st-bar-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 60px; gap: 6px; align-items: center; font-size: 0.68rem; }
+  .st-bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+  .st-bar-track { height: 7px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+  .st-bar-fill { height: 100%; border-radius: 999px; background: var(--sage); }
+  .st-bar-val { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--ink-muted); }
+  .st-empty-bars { font-size: 0.7rem; color: var(--ink-muted); margin-top: 10px; }
+  .st-cell { position: relative; border: 1px solid transparent; border-radius: 9px; background: var(--surface-soft); min-height: 46px; padding: 4px 1px 3px; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; font-family: inherit; color: var(--ink); min-width: 0; }
+  .st-cell.blank { background: transparent; cursor: default; }
+  .st-cell .d { font-size: 0.72rem; font-weight: 700; line-height: 1; }
+  .st-cell.sun .d { color: var(--danger); }
+  .st-cell.today { border-color: var(--sage); }
+  .st-cell.sel { background: var(--sage); border-color: var(--sage); }
+  .st-cell.sel .d, .st-cell.sel.sun .d { color: var(--bg); }
+  .st-cell .amt { font-family: 'JetBrains Mono', monospace; font-size: 0.54rem; font-weight: 700; color: var(--sage); letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+  .st-cell.sel .amt { color: var(--bg); }
+  .st-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .st-day-date { font-size: 0.92rem; font-weight: 800; letter-spacing: -0.01em; }
+  .st-day-total { font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; font-weight: 800; color: var(--sage); flex: 0 0 auto; }
+  .st-fav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .st-fav-btn { border: 1px solid var(--border); background: var(--surface-soft); border-radius: 12px; padding: 8px 10px; text-align: left; font-family: inherit; cursor: pointer; min-width: 0; display: flex; flex-direction: column; gap: 1px; color: var(--ink); }
+  .st-fav-btn:active { transform: scale(0.97); border-color: var(--sage); }
+  .st-fav-btn .fl { font-size: 0.76rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st-fav-btn .fa { font-size: 0.66rem; font-weight: 700; color: var(--sage); font-family: 'JetBrains Mono', monospace; }
+  .st-fav-btn.plus { align-items: center; justify-content: center; border-style: dashed; color: var(--ink-muted); font-size: 0.7rem; font-weight: 800; }
+  .st-manual { display: grid; grid-template-columns: minmax(0, 1fr) 84px auto; gap: 6px; margin-top: 9px; }
+  .st-manual input { border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.78rem; padding: 8px 9px; border-radius: 9px; min-width: 0; }
+  .st-manual button { border: 1px solid var(--sage); background: var(--sage); color: var(--bg); font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 8px 11px; border-radius: 9px; cursor: pointer; }
+  .st-entries { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+  .st-entry { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; font-size: 0.76rem; min-width: 0; }
+  .st-entry .ec { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+  .st-entry .ea { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--sage); flex: 0 0 auto; }
+  .st-entry .ex { border: 0; background: transparent; color: var(--ink-muted); font-size: 0.9rem; cursor: pointer; padding: 0 2px; flex: 0 0 auto; font-family: inherit; }
+  .st-none { font-size: 0.7rem; color: var(--ink-muted); margin-top: 10px; }
+  .st-fav-edit { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .st-fav-row { display: grid; grid-template-columns: minmax(0, 1fr) 78px 24px; gap: 5px; margin-bottom: 5px; }
+  .st-fav-row input { border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.76rem; padding: 6px 8px; border-radius: 8px; min-width: 0; }
+  .st-fav-row button { border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted); border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+  .st-fav-add { display: grid; grid-template-columns: minmax(0, 1fr) 78px auto; gap: 5px; margin-top: 6px; }
+  .st-fav-add input { border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.76rem; padding: 6px 8px; border-radius: 8px; min-width: 0; }
+  .st-fav-add button { border: 1px solid var(--sage); background: var(--sage); color: var(--bg); font-family: inherit; font-size: 0.72rem; font-weight: 800; padding: 6px 9px; border-radius: 8px; cursor: pointer; }
+
+  /* ---- 강사 공고 ---- */
+  .job-banner { display: flex; gap: 7px; align-items: flex-start; background: var(--sage-soft); border: 1px solid var(--sage); color: var(--sage); border-radius: 12px; padding: 9px 11px; font-size: 0.7rem; font-weight: 700; line-height: 1.45; margin-bottom: 12px; }
+  .job-search { position: relative; margin-bottom: 8px; }
+  .job-search input { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.82rem; padding: 9px 34px 9px 11px; border-radius: 11px; outline: none; min-width: 0; }
+  .job-search input:focus { border-color: var(--sage); }
+  .job-search button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: var(--surface-soft); color: var(--ink-muted); width: 22px; height: 22px; border-radius: 999px; font-size: 0.66rem; cursor: pointer; display: none; font-family: inherit; }
+  .job-search button.show { display: block; }
+  .job-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .job-filters select { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.78rem; padding: 8px 6px; border-radius: 10px; min-width: 0; }
+  .job-save-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+  .job-save-row .btn { font-size: 0.7rem; padding: 7px 11px; border-radius: 10px; }
+  .job-saved { font-size: 0.68rem; color: var(--ink-muted); font-weight: 700; min-width: 0; line-height: 1.4; }
+  .job-list { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+  .job-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .job-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .job-top > div { min-width: 0; }
+  .job-org { font-size: 0.66rem; font-weight: 800; color: var(--sage); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .job-title { margin: 3px 0 0; font-size: 0.88rem; font-weight: 800; line-height: 1.32; letter-spacing: -0.01em; }
+  .job-dday { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: var(--surface-soft); color: var(--ink-muted); }
+  .job-dday.soon { background: var(--sage-soft); color: var(--sage); }
+  .job-dday.urgent { background: var(--pay-soft); color: var(--pay); }
+  .job-meta { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 0.7rem; color: var(--ink-muted); }
+  .job-meta b { font-weight: 800; color: var(--ink); }
+  .job-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .job-tag { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); background: var(--surface-soft); border-radius: 6px; padding: 2px 6px; }
+  .job-empty { text-align: center; color: var(--ink-muted); font-size: 0.78rem; padding: 26px 10px; line-height: 1.6; }
+
+  .job-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .job-check { font-size: 0.6rem; font-weight: 800; color: var(--pay); background: var(--pay-soft); border: 1px solid var(--pay); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+  .job-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 0.68rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+  .job-link:active { transform: scale(0.97); }
+  .job-free-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--lavender-soft); border: 1px solid var(--lavender); color: var(--lavender-deep); border-radius: 11px; padding: 8px 11px; font-size: 0.69rem; font-weight: 700; line-height: 1.4; }
+  .job-free-note b { flex: 0 0 auto; font-size: 0.66rem; font-weight: 800; background: var(--surface); border-radius: 999px; padding: 2px 7px; }
+  .job-locked { position: relative; overflow: hidden; height: 102px; min-height: 102px; padding: 0; border-style: dashed; }
+  .job-lock-blur { filter: blur(4px); opacity: 0.55; pointer-events: none; user-select: none; display: flex; flex-direction: column; gap: 6px; padding: 12px 13px; min-width: 0; height: 102px; overflow: hidden; }
+  .job-lock-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 10px 12px; background: var(--surface); background: color-mix(in srgb, var(--surface) 76%, transparent); }
+  .job-lock-txt { font-size: 0.73rem; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.45; word-break: keep-all; }
+  .job-lock-btn { border: 0; border-radius: 999px; background: var(--lavender); color: var(--btn-primary-text); font-family: inherit; font-size: 0.7rem; font-weight: 800; padding: 6px 13px; cursor: pointer; }
+  .job-lock-btn:active { transform: scale(0.97); }
+  .up-price { border: 1px solid var(--lavender); background: var(--lavender-soft); border-radius: 14px; padding: 11px 11px 10px; margin-bottom: 14px; }
+  .up-price-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; margin-bottom: 8px; }
+  .up-crown { font-size: 0.78rem; font-weight: 800; color: var(--lavender-deep); white-space: nowrap; }
+  .up-price-sub { font-size: 0.64rem; font-weight: 700; color: var(--ink-muted); line-height: 1.35; word-break: keep-all; }
+  .up-price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .up-price-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 3px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .up-price-item span { font-size: 0.6rem; font-weight: 700; color: var(--ink-muted); }
+  .up-price-item b { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 800; color: var(--ink); letter-spacing: -0.04em; white-space: nowrap; }
+  .up-price-item.best { border-color: var(--lavender); }
+  .up-price-item.best b { color: var(--lavender-deep); }
+  .up-single { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border); font-size: 0.65rem; color: var(--ink-muted); line-height: 1.55; }
+  .up-single p { margin: 0; }
+  .up-single-k { font-weight: 800; color: var(--ink); margin-right: 4px; }
+  .up-single b { color: var(--ink); font-weight: 800; }
+
+  /* =========================================================
+     🏠 옐리노트 홈 대시보드
+     ========================================================= */
+  #view-home { max-width: 680px; }
+  .home-top { padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .hb { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .hb-thumb {
+    width: 44px; height: 48px; border-radius: 13px;
+    background-color: var(--lavender-soft); background-repeat: no-repeat;
+    border: 1px solid var(--border); flex: 0 0 auto;
+  }
+  .hb-txt { min-width: 0; flex: 1; }
+  .hb-name { display: flex; align-items: baseline; gap: 5px; min-width: 0; white-space: nowrap; }
+  .hb-en { font-family: 'Bodoni Moda', Georgia, serif; font-size: 1.04rem; font-weight: 700; letter-spacing: 0.09em; flex: 0 0 auto; }
+  .hb-dot { color: var(--ink-muted); font-size: 0.76rem; flex: 0 0 auto; }
+  .hb-ko { font-size: 0.94rem; font-weight: 800; letter-spacing: -0.04em; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .hb-sub { margin-top: 3px; font-size: 0.7rem; font-weight: 600; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .home-date { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 8px; }
+  .home-date b { font-size: 0.94rem; font-weight: 800; letter-spacing: -0.02em; }
+  .home-date span { flex: 0 0 auto; font-size: 0.64rem; font-weight: 800; color: var(--sage); background: var(--sage-soft); border-radius: 999px; padding: 2px 8px; }
+
+  .home-sum {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .hs-cell {
+    appearance: none; border: 0; border-left: 1px solid var(--border); background: transparent; color: var(--ink);
+    font-family: inherit; text-align: left; padding: 11px 9px 12px; cursor: pointer;
+    min-width: 0; display: flex; flex-direction: column; gap: 3px;
+  }
+  .hs-cell:first-child { border-left: 0; }
+  .hs-cell:active { background: var(--surface-soft); }
+  .hs-k { font-size: 0.62rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs-v {
+    font-size: 0.84rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.26; word-break: keep-all;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .hs-v.empty { font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); }
+  .hs-m { font-size: 0.61rem; font-weight: 600; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .home-sec { margin: 17px 2px 8px; font-size: 0.82rem; font-weight: 800; letter-spacing: -0.02em; }
+  .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hg-card {
+    appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: inherit; text-align: left; padding: 12px 11px; border-radius: 14px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    transition: border-color 0.15s ease, transform 0.1s ease;
+  }
+  .hg-card:active { transform: scale(0.985); border-color: var(--sage); }
+  .hg-ico { font-size: 1.04rem; line-height: 1.25; }
+  .hg-t { margin-top: 2px; font-size: 0.82rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hg-d { font-size: 0.63rem; font-weight: 600; color: var(--ink-muted); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .bonus-card {
+    width: 100%; appearance: none; font-family: inherit; text-align: left; color: var(--ink);
+    border: 1px solid var(--sage); border-radius: var(--radius); padding: 13px 12px; cursor: pointer;
+    background: linear-gradient(135deg, var(--sage-soft) 0%, var(--pay-soft) 100%);
+    display: flex; flex-direction: column; gap: 5px; min-width: 0;
+  }
+  .bonus-card:active { transform: scale(0.99); }
+  .bc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .bc-crown { font-size: 0.61rem; font-weight: 800; color: var(--sage); background: var(--surface); border: 1px solid var(--sage); border-radius: 999px; padding: 2px 8px; }
+  .bc-arrow { font-size: 0.78rem; font-weight: 800; color: var(--sage); }
+  .bc-title { font-size: 0.88rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.36; word-break: keep-all; }
+  .bc-desc { font-size: 0.67rem; font-weight: 600; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
+  .bc-cta { margin-top: 2px; font-size: 0.71rem; font-weight: 800; color: var(--sage); }
+
+  .back-row { margin-bottom: 9px; }
+  .ar-back {
+    display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.7rem;
+    font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .ar-back:active { transform: scale(0.97); }
 </style>
 </head>
 <body>
-<div class="app">
+<nav class="tabbar" role="tablist" aria-label="옐리노트 탭">
+  <div class="tabbar-inner">
+    <button class="nav-btn active" type="button" role="tab" data-tab="home" aria-selected="true" aria-controls="view-home"><span class="nav-ico">🏠</span><span class="nav-txt">홈</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="seq" aria-selected="false" aria-controls="view-seq"><span class="nav-ico">🧘‍♀️</span><span class="nav-txt">시퀀스</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="notes" aria-selected="false" aria-controls="view-notes"><span class="nav-ico">📅</span><span class="nav-txt">수업노트</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="settle" aria-selected="false" aria-controls="view-settle"><span class="nav-ico">💰</span><span class="nav-txt">정산</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="jobs" aria-selected="false" aria-controls="view-jobs"><span class="nav-ico">📢</span><span class="nav-txt">공고</span></button>
+  </div>
+</nav>
+
+<!-- ===================== 0. 홈 (기본 첫 화면) ===================== -->
+<div class="app view" id="view-home" data-view="home">
+  <div class="home-top">
+    <div class="hb">
+      <div class="hb-thumb" id="homeThumb" role="img" aria-label="옐리"></div>
+      <div class="hb-txt">
+        <div class="hb-name"><span class="hb-en">YELLI NOTE</span><span class="hb-dot">·</span><span class="hb-ko">옐리노트</span></div>
+        <div class="hb-sub">요가 강사의 웰니스 워크스페이스</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="license-bar">
+    <div class="license-badge" id="homeLicenseBadge">
+      <span class="license-dot" aria-hidden="true"></span>
+      <span class="license-text" id="homeLicenseText">무료 체험 중</span>
+    </div>
+    <button class="license-action primary" id="homeLicenseBtn" type="button">이용권 입력</button>
+  </div>
+
+  <div class="home-date">
+    <b>오늘 한눈에 보기</b>
+    <span id="homeDate">오늘</span>
+  </div>
+
+  <div class="home-sum">
+    <button class="hs-cell" type="button" data-go="notes" data-today="1">
+      <span class="hs-k">📅 오늘 수업</span>
+      <span class="hs-v" id="hsToday">오늘 기록 없음 · 눌러서 적기</span>
+      <span class="hs-m" id="hsTodayMeta"></span>
+    </button>
+    <button class="hs-cell" type="button" data-go="settle" data-today="1">
+      <span class="hs-k">💰 이번 달 정산</span>
+      <span class="hs-v" id="hsSettle">0원</span>
+      <span class="hs-m" id="hsSettleMeta">기록 없음</span>
+    </button>
+    <button class="hs-cell" type="button" data-go="jobs">
+      <span class="hs-k">📢 내 지역 공고</span>
+      <span class="hs-v" id="hsJobs">0건</span>
+      <span class="hs-m" id="hsJobsMeta">전체 지역</span>
+    </button>
+  </div>
+
+  <div class="home-sec">기능 바로가기</div>
+  <div class="home-grid">
+    <button class="hg-card" type="button" data-go="seq">
+      <span class="hg-ico">🧘‍♀️</span>
+      <span class="hg-t">시퀀스 빌더</span>
+      <span class="hg-d">178종 · 4:5 이미지 저장</span>
+    </button>
+    <button class="hg-card" type="button" data-go="notes">
+      <span class="hg-ico">📅</span>
+      <span class="hg-t">수업 노트</span>
+      <span class="hg-d">달력 · 시퀀스 연결</span>
+    </button>
+    <button class="hg-card" type="button" data-go="settle">
+      <span class="hg-ico">💰</span>
+      <span class="hg-t">수업 정산</span>
+      <span class="hg-d">즐겨찾기 원터치 · 월 통계</span>
+    </button>
+    <button class="hg-card" type="button" data-go="jobs">
+      <span class="hg-ico">📢</span>
+      <span class="hg-t">강사 공고</span>
+      <span class="hg-d">지역 필터 · 매일 9시</span>
+    </button>
+  </div>
+
+  <div class="home-sec">👑 올인원 전용 보너스</div>
+  <button class="bonus-card" type="button" data-go="aroma">
+    <span class="bc-top"><span class="bc-crown">👑 올인원 보너스</span><span class="bc-arrow" aria-hidden="true">↗</span></span>
+    <span class="bc-title">🌿 아로마 블렌딩 매칭북 &amp; 🧘‍♀️ 명상 멘트 9종</span>
+    <span class="bc-desc">테마별 블렌드 6종 · 용도별 방울 환산, 수업 시작부터 마무리까지 명상 멘트 9개</span>
+    <span class="bc-cta" id="homeBonusCta">🔒 올인원 구매 시 무료 제공 (샘플 보기)</span>
+  </button>
+</div>
+
+<div class="app view" id="view-seq" data-view="seq" hidden>
   <header class="header">
     <div class="brand">
       <div class="brand-thumb" id="brandThumb" role="img" aria-label="옐리"></div>
       <div>
-        <h1>YELLI 시퀀스 빌더</h1>
-        <p>옐리 아사나 178종 · 4:5 수업 카드 저장</p>
+        <h1>시퀀스 빌더</h1>
+        <p>아사나 178종 · 4:5 카드 저장</p>
       </div>
     </div>
   </header>
@@ -1236,6 +1672,250 @@
   </section>
 </div>
 
+<!-- ===================== 2. 아로마 · 명상 ===================== -->
+<div class="app view" id="view-aroma" data-view="aroma" hidden>
+  <div class="back-row"><button class="ar-back" type="button" id="arHomeBtn">← 홈으로</button></div>
+  <header class="header">
+    <div class="brand">
+      <div class="brand-thumb tb-emoji" role="img" aria-label="아로마">🌿</div>
+      <div>
+        <h1>아로마 · 명상</h1>
+        <p>블렌딩 매칭북 · 명상 멘트</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="pass-badge" id="arPassBadge">👑 올인원 전용</span>
+    </div>
+  </header>
+
+  <div class="pass-note" id="arPassNote">
+    <span class="pn-ico">👑</span>
+    <div class="pn-body">
+      <div class="pn-t">올인원 패키지 전용 보너스</div>
+      <div class="pn-s">아로마 블렌딩북 전체와 명상 멘트 전체가 올인원 패키지에 함께 들어 있어요. 지금은 샘플만 보여 드려요.</div>
+    </div>
+    <button type="button" class="pn-btn" id="arPassBtn">열기</button>
+  </div>
+
+  <div class="stack">
+    <section class="panel">
+      <div class="section-head">
+        <h2 class="section-title">아로마 블렌딩 매칭북</h2>
+        <div style="display:flex;align-items:center;gap:6px;flex:0 0 auto;">
+          <span class="section-meta" id="arCount">6블렌드</span>
+          <button class="btn" type="button" id="arAddOpen" style="padding:5px 9px;font-size:0.7rem;">+ 내 레시피</button>
+        </div>
+      </div>
+      <div class="ar-strip" id="arThemes"></div>
+      <div class="ar-mode">
+        <div class="ar-mode-label" id="arModeTitle">디퓨저 · 물 100ml</div>
+        <div class="ar-mode-hint" id="arModeHint">공간 발향 기준 총 6방울 내외</div>
+        <div class="ar-pills" id="arModePills"></div>
+      </div>
+      <div class="ar-calc" style="margin-top:12px;">
+        <label for="arCalcMl">용량 (ml)<input id="arCalcMl" type="number" inputmode="decimal" min="1" step="5" value="10"></label>
+        <label for="arCalcPct">희석 농도
+          <select id="arCalcPct">
+            <option value="1">1%</option>
+            <option value="1.5">1.5%</option>
+            <option value="2" selected>2%</option>
+            <option value="3">3%</option>
+            <option value="5">5%</option>
+          </select>
+        </label>
+        <div class="ar-calc-out"><b id="arCalcDrops">4</b>방울</div>
+      </div>
+      <p class="ar-calc-note">1ml ≈ 20방울 기준이에요. 디퓨저는 희석 없이 물 100ml에 5~6방울이 적당해요.</p>
+    </section>
+
+    <section class="panel" id="arAddPanel" hidden>
+      <div class="section-head">
+        <h2 class="section-title">내 레시피 추가</h2>
+        <button class="btn" type="button" id="arAddCancel" style="padding:5px 9px;font-size:0.7rem;">닫기</button>
+      </div>
+      <div class="ar-form">
+        <label for="arFTitle">레시피 이름<input id="arFTitle" type="text" placeholder="예: 저녁 리스토러티브 진정 블렌드"></label>
+        <label for="arFTheme">수업 테마
+          <select id="arFTheme">
+            <option>이완·수면</option>
+            <option>아침·집중</option>
+            <option>호흡·명상</option>
+            <option>근육·회복</option>
+            <option>기분전환</option>
+          </select>
+        </label>
+        <label for="arFUse">추천 수업 · 대상<input id="arFUse" type="text" placeholder="예: 저녁 인요가 · 사바아사나"></label>
+        <label for="arFOils">오일 구성<input id="arFOils" type="text" placeholder="라벤더 3, 베르가못 2, 시더우드 1"></label>
+        <label for="arFTip">티칭 메모<input id="arFTip" type="text" placeholder="예: 수업 15분 전 디퓨징"></label>
+      </div>
+      <div class="ar-form-actions">
+        <button class="btn btn-sage" type="button" id="arFSave" style="font-size:0.76rem;">저장</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="ar-grid" id="arGrid"></div>
+
+  <div class="section-head" style="margin-top:20px;">
+    <h2 class="section-title">🧘 명상 멘트</h2>
+    <span class="section-meta" id="mnCount">9개</span>
+  </div>
+  <p class="mn-hint">수업에서 바로 읽어 줄 수 있는 멘트예요. 길게 눌러 복사해도 돼요.</p>
+  <div class="mn-list" id="mnList"></div>
+</div>
+
+<!-- ===================== 3. 수업 노트 ===================== -->
+<div class="app view" id="view-notes" data-view="notes" hidden>
+  <header class="header">
+    <div class="brand">
+      <div class="brand-thumb tb-emoji" role="img" aria-label="수업 노트">📅</div>
+      <div>
+        <h1>수업 노트</h1>
+        <p>날짜별 수업 기록 · 시퀀스 연결</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="stack">
+    <section class="panel">
+      <div class="cal-bar">
+        <button class="cal-nav" type="button" id="nbPrev" aria-label="이전 달">‹</button>
+        <div class="cal-month" id="nbMonth">2026년 12월</div>
+        <button class="cal-nav" type="button" id="nbNext" aria-label="다음 달">›</button>
+        <button class="cal-today" type="button" id="nbToday">오늘</button>
+      </div>
+      <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="cal-grid" id="nbGrid"></div>
+      <div class="cal-legend">
+        <span><i class="dot-seq"></i>시퀀스 연결</span>
+        <span><i class="dot-memo"></i>수업 메모</span>
+        <span><i class="dot-pay"></i>정산</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="nb-day-head">
+        <div>
+          <div class="nb-day-date" id="nbSelDate">12월 17일 (목)</div>
+          <div class="nb-day-sub" id="nbSelSub">오늘</div>
+        </div>
+        <span class="nb-day-badge" id="nbSelBadge">시퀀스 미연결</span>
+      </div>
+      <div class="nb-field"><label for="nbCenter">센터</label><input id="nbCenter" type="text" placeholder="예: 누마 요가 (장유)"></div>
+      <div class="nb-field"><label for="nbTarget">대상 · 인원</label><input id="nbTarget" type="text" placeholder="예: 성인 8명 · 초급"></div>
+      <div class="nb-field"><label for="nbMemo">특이사항</label><textarea id="nbMemo" rows="2" placeholder="예: 어깨 결림 많음 · 블록 준비"></textarea></div>
+      <div class="nb-pick">
+        <div class="nb-pick-head"><span>연결한 시퀀스</span><button type="button" id="nbGoSeq">시퀀스 만들기 ›</button></div>
+        <div class="nb-chips" id="nbChips"></div>
+        <p class="nb-empty" id="nbEmpty">아직 연결한 시퀀스가 없어요. 아래에서 골라 주세요.</p>
+        <div class="nb-opt-list" id="nbOptions"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 class="section-title">3주 흐름</h2>
+        <span class="section-meta">지난 주 · 이번 주 · 다음 주</span>
+      </div>
+      <div class="nb-weeks" id="nbWeeks"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ===================== 4. 수업 정산 ===================== -->
+<div class="app view" id="view-settle" data-view="settle" hidden>
+  <header class="header">
+    <div class="brand">
+      <div class="brand-thumb tb-emoji" role="img" aria-label="수업 정산">💰</div>
+      <div>
+        <h1>수업 정산</h1>
+        <p>즐겨찾기 한 번으로 기록 · 월별 집계</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="stack">
+    <section class="panel">
+      <div class="st-sum-main"><span id="stMonthLabel">12월 총수입</span><b id="stTotal">0원</b></div>
+      <div class="st-kpis">
+        <div class="st-kpi"><span>수업 횟수</span><b id="stCount">0회</b></div>
+        <div class="st-kpi"><span>회당 평균</span><b id="stAvg">0원</b></div>
+      </div>
+      <div class="st-bars" id="stBars"></div>
+    </section>
+
+    <section class="panel">
+      <div class="cal-bar">
+        <button class="cal-nav" type="button" id="stPrev" aria-label="이전 달">‹</button>
+        <div class="cal-month" id="stMonth">2026년 12월</div>
+        <button class="cal-nav" type="button" id="stNext" aria-label="다음 달">›</button>
+        <button class="cal-today" type="button" id="stToday">오늘</button>
+      </div>
+      <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="cal-grid" id="stGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="st-day-head">
+        <div class="st-day-date" id="stSelDate">12월 17일 (목)</div>
+        <div class="st-day-total" id="stSelTotal">0원</div>
+      </div>
+      <div class="st-fav-grid" id="stFavs"></div>
+      <div class="st-manual">
+        <input id="stCenter" type="text" placeholder="센터명 직접 입력">
+        <input id="stAmount" type="text" inputmode="numeric" placeholder="금액">
+        <button type="button" id="stAdd">기록</button>
+      </div>
+      <div class="st-entries" id="stEntries"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 class="section-title">즐겨찾기 편집</h2>
+        <span class="section-meta">센터 · 단가</span>
+      </div>
+      <div id="stFavRows"></div>
+      <div class="st-fav-add">
+        <input id="stFavName" type="text" placeholder="예: 누마 새벽">
+        <input id="stFavAmount" type="text" inputmode="numeric" placeholder="35000">
+        <button type="button" id="stFavAddBtn">추가</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===================== 5. 강사 공고 ===================== -->
+<div class="app view" id="view-jobs" data-view="jobs" hidden>
+  <header class="header">
+    <div class="brand">
+      <div class="brand-thumb tb-emoji" role="img" aria-label="강사 공고">📢</div>
+      <div>
+        <h1>강사 공고</h1>
+        <p>요가 · 필라테스 모집 공고</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="job-banner"><span>🕘</span><span>매일 오전 9시 자동 업데이트 (마감 공고 자동 정리)</span></div>
+
+  <section class="panel">
+    <div class="job-search">
+      <input id="jobSearch" type="search" inputmode="search" placeholder="키워드 (예: 요가, 필라테스, 노인)" aria-label="공고 키워드 검색">
+      <button type="button" id="jobSearchClear" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="job-filters">
+      <select id="jobSido" aria-label="시·도"><option value="">시·도 전체</option></select>
+      <select id="jobSigungu" aria-label="시·군·구"><option value="">시·군·구 전체</option></select>
+    </div>
+    <div class="job-save-row">
+      <button class="btn btn-sage" type="button" id="jobSaveRegion">내 지역 저장</button>
+      <span class="job-saved" id="jobSavedRegion">저장된 지역 없음</span>
+    </div>
+  </section>
+
+  <div class="job-list" id="jobList"></div>
+</div>
+
 <div class="pose-modal-backdrop" id="poseModalBackdrop" aria-hidden="true">
   <div class="pose-modal" role="dialog" aria-modal="true">
     <div class="pose-modal-top">
@@ -1275,23 +1955,21 @@
     <h2 class="up-title" id="upTitle">전체 178종 열기</h2>
     <p class="up-sub" id="upSub">코드 하나로 178종 전체와 시퀀스 무제한이 열려요.</p>
 
-    <div class="up-compare">
-      <div class="up-col">
-        <div class="up-col-head">무료 체험</div>
-        <ul>
-          <li>기초 아사나 25종</li>
-          <li>시퀀스 1개 저장</li>
-          <li>4:5 카드 저장</li>
-        </ul>
+    <div class="up-price" id="upPriceTable">
+      <div class="up-price-head">
+        <span class="up-crown">👑 올인원</span>
+        <span class="up-price-sub">시퀀스+수업노트+정산+공고+아로마·명상 보너스</span>
       </div>
-      <div class="up-col pro">
-        <div class="up-col-head">전체 이용권<span class="up-tag">PRO</span></div>
-        <ul>
-          <li>아사나 178종 전체</li>
-          <li>시퀀스 무제한</li>
-          <li>4:5 카드 저장</li>
-          <li>앞으로 추가되는 동작도</li>
-        </ul>
+      <div class="up-price-grid">
+        <div class="up-price-item"><span>1개월</span><b>5,900원</b></div>
+        <div class="up-price-item"><span>3개월</span><b>14,900원</b></div>
+        <div class="up-price-item"><span>6개월</span><b>24,900원</b></div>
+        <div class="up-price-item best"><span>1년</span><b>39,000원</b></div>
+      </div>
+      <div class="up-single">
+        <p><span class="up-single-k">단품 안내</span></p>
+        <p>시퀀스+노트 <b>3,900~25,000원</b></p>
+        <p>수업정산 / 강사공고 각 <b>2,900~19,000원</b></p>
       </div>
     </div>
 
@@ -2184,45 +2862,24 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   showToast('기본 플로우로 되돌렸어요');
 });
 
-// (웹 배포본 전용) 스프라이트 시트가 아직 내려받는 중이면,
-// 그림이 빠진 카드가 저장되지 않도록 준비될 때까지 기다렸다가 그린다.
-function whenSheetsReady(cats, cb, tries = 0) {
-  cats.forEach(cat => sheetImage(cat));
-  const ready = cats.every(cat => {
-    const img = sheetCache[cat];
-    return img && img.complete && img.naturalWidth;
-  });
-  if (ready || tries >= 600) return cb();
-  if (tries === 0) showToast('아사나 그림을 불러오는 중이에요…');
-  setTimeout(() => whenSheetsReady(cats, cb, tries + 1), 100);
-}
-
 document.getElementById('saveImgBtn').addEventListener('click', () => {
-  const btn = document.getElementById('saveImgBtn');
-  if (btn.disabled) return;
-  btn.disabled = true;
-
-  const cats = Array.from(new Set(stateItems.map(it => (POSE_BY_ID[it.poseId] || POSES[0]).cat)));
-  whenSheetsReady(cats, () => {
-    drawCard();
-    const canvas = document.getElementById('cardCanvas');
-    canvas.toBlob(blob => {
-      btn.disabled = false;
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'yelli-sequence-4x5.png';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('4:5 시퀀스 이미지를 저장했어요');
-    }, 'image/png');
-  });
+  const canvas = document.getElementById('cardCanvas');
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'yelli-sequence-4x5.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('4:5 시퀀스 이미지를 저장했어요');
+  }, 'image/png');
 });
 
 spriteStyle(document.getElementById('brandThumb'), POSE_BY_ID['sukhasana'] || POSES[0]);
+spriteStyle(document.getElementById('homeThumb'), POSE_BY_ID['sukhasana'] || POSES[0]);
 
 renderTabs();
 renderPalette();
@@ -2574,6 +3231,9 @@ function openUpgrade(reason = 'cta', pose = null) {
   } else if (reason === 'pose' && pose) {
     titleEl.textContent = '전체 178종 열기';
     subEl.textContent = `${pose.name} · 전체 이용권에 담긴 동작이에요. 코드 하나로 ${LOCKED_POSE_COUNT}종이 더 열려요.`;
+  } else if (reason === 'jobs') {
+    titleEl.textContent = '강사 공고 전체 보기';
+    subEl.textContent = '무료 체험에서는 맨 위 1건만 볼 수 있어요. 올인원 또는 강사 공고 이용권으로 전체 공고가 열려요.';
   } else {
     titleEl.textContent = '전체 178종 열기';
     subEl.textContent = `코드 하나로 178종 전체와 시퀀스 무제한이 열려요.`;
@@ -2678,7 +3338,1421 @@ document.getElementById('licenseActionBtn').addEventListener('click', () => {
 renderLicenseBar();
 renderPalette();
 setTimeout(recheckLicense, 600);
+</script>
+<script>
+/* =========================================================
+   5탭 올인원 셸 — 아로마·명상 / 수업 노트 / 수업 정산 / 강사 공고
+   ========================================================= */
+(function () {
+  'use strict';
 
+  /* ---------- 공통 ---------- */
+  function $(id) { return document.getElementById(id); }
+  function yPad(n) { return n < 10 ? '0' + n : '' + n; }
+  function yKey(d) { return d.getFullYear() + '-' + yPad(d.getMonth() + 1) + '-' + yPad(d.getDate()); }
+  function yParse(k) { var p = String(k).split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function yEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function yNum(n) { return (Number(n) || 0).toLocaleString('ko-KR'); }
+  function yMan(v) {
+    var n = Number(v) || 0;
+    if (!n) return '';
+    if (n >= 10000) { var m = n / 10000; return (m === Math.round(m) ? String(m) : m.toFixed(1)) + '만'; }
+    return yNum(n);
+  }
+  function yToday() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function toast(msg, ms) { try { showToast(msg, ms || 2000); } catch (e) {} }
+  function readJSON(key, fallback) {
+    try { var raw = localStorage.getItem(key); if (!raw) return fallback; var v = JSON.parse(raw); return v == null ? fallback : v; }
+    catch (e) { return fallback; }
+  }
+  function writeJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+  function isPass() { try { return typeof isPro === 'function' ? isPro() : false; } catch (e) { return false; } }
+  function openPass() {
+    try {
+      if (typeof openUpgrade === 'function') openUpgrade('cta');
+      var t = $('upTitle'), s = $('upSub');
+      if (t) t.textContent = '👑 올인원 패키지로 열기';
+      if (s) s.textContent = '코드 하나로 아사나 178종 · 시퀀스 무제한 · 수업노트 · 정산 · 강사 공고 · 아로마·명상이 함께 열려요.';
+    } catch (e) {}
+  }
+  function copyNode(node) {
+    if (!node) return false;
+    try {
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (sel && document.createRange) {
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        var ok = false;
+        try { ok = document.execCommand && document.execCommand('copy'); } catch (e) { ok = false; }
+        if (ok) { return true; }
+      }
+    } catch (e) {}
+    try {
+      var text = node.innerText || node.textContent || '';
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok2 = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok2;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 탭 셸 ---------- */
+  var TABS = ['home', 'seq', 'notes', 'settle', 'jobs'];
+  var ALL_VIEWS = ['home', 'seq', 'aroma', 'notes', 'settle', 'jobs'];
+  var TAB_KEY = 'yelli_tab_v1';
+
+  function paintNav(active) {
+    TABS.forEach(function (n) {
+      var b = document.querySelector('.nav-btn[data-tab="' + n + '"]');
+      if (b) { b.classList.toggle('active', n === active); b.setAttribute('aria-selected', n === active ? 'true' : 'false'); }
+    });
+  }
+
+  /* 아로마·명상은 탭이 아니라 홈의 보너스 카드로 들어가는 페이지 */
+  function openAroma() {
+    ALL_VIEWS.forEach(function (n) { var v = $('view-' + n); if (v) v.hidden = (n !== 'aroma'); });
+    paintNav('home');
+    try { sessionStorage.setItem(TAB_KEY, 'aroma'); } catch (e) {}
+    try { window.scrollTo(0, 0); } catch (e) {}
+    arRender();
+  }
+
+  function switchTab(name, keepScroll) {
+    if (name === 'aroma') { openAroma(); return; }
+    if (TABS.indexOf(name) === -1) name = 'home';
+    ALL_VIEWS.forEach(function (n) { var v = $('view-' + n); if (v) v.hidden = (n !== name); });
+    paintNav(name);
+    try { sessionStorage.setItem(TAB_KEY, name); } catch (e) {}
+    if (!keepScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
+    if (name === 'home') homeRender();
+    if (name === 'notes') nbRender();
+    if (name === 'settle') stRender();
+    if (name === 'jobs') jobRender();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-btn'), function (b) {
+    b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+  });
+
+  /* =========================================================
+     아로마 블렌딩 매칭북
+     ========================================================= */
+  var AR_MODES = [
+    { id: 'diffuser', label: '디퓨저 · 물 100ml', pill: '디퓨저', target: 6, desc: '공간 발향 기준 총 6방울 내외' },
+    { id: 'rollon', label: '롤온 10ml (2%)', pill: '롤온', target: 4, desc: '캐리어 오일 10ml · 2% 희석 총 4방울' },
+    { id: 'mist', label: '룸미스트 50ml', pill: '미스트', target: 10, desc: '정제수+에탄올 50ml · 총 10방울' },
+    { id: 'body', label: '바디오일 30ml (1.5%)', pill: '바디', target: 9, desc: '호호바/스위트아몬드 30ml · 총 9방울' }
+  ];
+
+  var AR_RECIPES = [
+    {
+      id: 'r1', theme: '아침·집중', title: '새벽 깨움 · 클리어 모닝', use: '새벽 빈야사 · 호흡 집중',
+      oils: [{ name: '로즈마리', note: 'Top', ratio: 2 }, { name: '레몬', note: 'Top', ratio: 3 }, { name: '페퍼민트', note: 'Top', ratio: 1 }],
+      tip: '수업 시작 10분 전 발향하면 호흡이 시원하게 열려요.',
+      warn: '레몬(광독성) 피부 도포 시 12시간 직사광선 주의 · 고혈압 시 로즈마리 소량'
+    },
+    {
+      id: 'r2', theme: '이완·수면', title: '딥 릴렉스 · 사바아사나', use: '저녁 인요가 · 숙면 명상',
+      oils: [{ name: '라벤더', note: 'Mid', ratio: 3 }, { name: '베르가못 FCF', note: 'Top', ratio: 2 }, { name: '시더우드', note: 'Base', ratio: 1 }],
+      tip: '어깨 긴장 내려놓는 사바아사나 전 관자놀이·손목 롤온이나 미스트로 좋아요.', warn: ''
+    },
+    {
+      id: 'r3', theme: '호흡·명상', title: '숲의 정적 · 싱잉볼 명상', use: '싱잉볼 · 프라나야마 호흡',
+      oils: [{ name: '프랑킨센스', note: 'Base', ratio: 3 }, { name: '사이프러스', note: 'Mid', ratio: 2 }, { name: '샌달우드', note: 'Base', ratio: 1 }],
+      tip: '마음이 붕 뜨는 날 그라운딩에 좋아요. 복식호흡 가이드와 궁합이 최고예요.', warn: ''
+    },
+    {
+      id: 'r4', theme: '근육·회복', title: '근육 피로 · 리커버리', use: '하체·코어 강도 높은 수업 후',
+      oils: [{ name: '마조람 스위트', note: 'Mid', ratio: 3 }, { name: '라벤더', note: 'Mid', ratio: 2 }, { name: '유칼립투스', note: 'Top', ratio: 1 }],
+      tip: '바디오일 30ml로 만들어 종아리·승모근 셀프 마사지 워크숍에 활용해요.',
+      warn: '임신 초기에는 마조람·유칼립투스 사용을 피해 주세요'
+    },
+    {
+      id: 'r5', theme: '기분전환', title: '따뜻한 햇살 · 여성 웰니스', use: '원데이 아로마 · 여성 건강 클래스',
+      oils: [{ name: '스윗오렌지', note: 'Top', ratio: 3 }, { name: '제라늄', note: 'Mid', ratio: 2 }, { name: '일랑일랑', note: 'Base', ratio: 1 }],
+      tip: '호불호 적고 포근한 꽃·시트러스 향이라 기업 출강·체험 행사에서 인기예요.',
+      warn: '스윗오렌지 원액 피부 도포 후 강한 자외선 주의'
+    },
+    {
+      id: 'r6', theme: '호흡·명상', title: '맑은 공기 · 환기 클린', use: '비 오는 날 · 실내 공기 정화',
+      oils: [{ name: '유칼립투스 라디아타', note: 'Top', ratio: 3 }, { name: '티트리', note: 'Mid', ratio: 2 }, { name: '레몬그라스', note: 'Top', ratio: 1 }],
+      tip: '매트 클리너 룸미스트로 만들면 땀 냄새 잡는 데 효과적이에요.', warn: ''
+    }
+  ];
+
+  var AR_THEMES = ['전체', '즐겨찾기', '이완·수면', '아침·집중', '호흡·명상', '근육·회복', '기분전환'];
+  var AR_PREVIEW = ['r2', 'r1'];
+  var K_AR_FAV = 'aroma_fav_ids';
+  var K_AR_CUSTOM = 'aroma_custom_recipes';
+  var arTheme = '전체';
+  var arMode = 'diffuser';
+  var arFavs = readJSON(K_AR_FAV, []);
+  var arCustom = readJSON(K_AR_CUSTOM, []);
+  if (!Array.isArray(arFavs)) arFavs = [];
+  if (!Array.isArray(arCustom)) arCustom = [];
+
+  function arModeObj() {
+    for (var i = 0; i < AR_MODES.length; i++) if (AR_MODES[i].id === arMode) return AR_MODES[i];
+    return AR_MODES[0];
+  }
+
+  function arScaleDrops(oils, target) {
+    var sum = oils.reduce(function (a, o) { return a + (o.ratio || 0); }, 0) || 1;
+    var exact = oils.map(function (o) { return ((o.ratio || 0) / sum) * target; });
+    var base = exact.map(function (v) { return Math.floor(v); });
+    var left = target - base.reduce(function (a, b) { return a + b; }, 0);
+    var order = exact.map(function (v, i) { return { i: i, frac: v - base[i] }; }).sort(function (a, b) { return b.frac - a.frac; });
+    var k = 0;
+    while (left > 0 && order.length) { base[order[k % order.length].i] += 1; left--; k++; }
+    return base;
+  }
+
+  function arRender() {
+    if (!$('arGrid')) return;
+    arRenderPass();
+    arRenderThemes();
+    arRenderMode();
+    arRenderGrid();
+    arCalc();
+    mnRender();
+  }
+
+  function arRenderPass() {
+    var note = $('arPassNote'), badge = $('arPassBadge');
+    var ok = isPass();
+    if (note) note.style.display = ok ? 'none' : 'flex';
+    if (badge) badge.textContent = ok ? '👑 올인원 이용 중' : '👑 올인원 전용';
+  }
+
+  function arRenderThemes() {
+    var box = $('arThemes'); if (!box) return;
+    box.innerHTML = AR_THEMES.map(function (t) {
+      return '<button type="button" class="ar-chip' + (t === arTheme ? ' active' : '') + '" data-theme="' + yEsc(t) + '">' + yEsc(t) + '</button>';
+    }).join('');
+  }
+
+  function arRenderMode() {
+    var m = arModeObj();
+    if ($('arModeTitle')) $('arModeTitle').textContent = m.label;
+    if ($('arModeHint')) $('arModeHint').textContent = m.desc;
+    var box = $('arModePills'); if (!box) return;
+    box.innerHTML = AR_MODES.map(function (x) {
+      return '<button type="button" class="ar-pill' + (x.id === arMode ? ' active' : '') + '" data-mode="' + x.id + '">' + x.pill + '</button>';
+    }).join('');
+  }
+
+  function arRenderGrid() {
+    var grid = $('arGrid'); if (!grid) return;
+    var mode = arModeObj();
+    var pass = isPass();
+    var all = arCustom.concat(AR_RECIPES);
+    var list = all.filter(function (r) {
+      if (arTheme === '전체') return true;
+      if (arTheme === '즐겨찾기') return arFavs.indexOf(r.id) !== -1;
+      return r.theme === arTheme;
+    });
+    if ($('arCount')) $('arCount').textContent = list.length + '블렌드';
+    if (!list.length) {
+      grid.innerHTML = '<article class="ar-card" style="text-align:center;color:var(--ink-muted);font-size:0.78rem;">이 테마의 레시피가 아직 없어요.</article>';
+      return;
+    }
+    var html = '';
+    list.forEach(function (r) {
+      var unlocked = pass || r.custom || AR_PREVIEW.indexOf(r.id) !== -1;
+      var isFav = arFavs.indexOf(r.id) !== -1;
+      html += '<article class="ar-card' + (unlocked ? '' : ' locked') + '">';
+      html += '<div class="ar-card-top"><div>';
+      html += '<span class="ar-theme">' + yEsc(r.theme) + '</span>';
+      html += '<h3 class="ar-title">' + yEsc(r.title) + '</h3>';
+      html += '<p class="ar-use">' + yEsc(r.use) + '</p></div>';
+      if (unlocked) html += '<button class="ar-fav' + (isFav ? ' on' : '') + '" type="button" data-fav="' + yEsc(r.id) + '" aria-label="즐겨찾기">' + (isFav ? '★' : '☆') + '</button>';
+      html += '</div>';
+      if (unlocked) {
+        var drops = arScaleDrops(r.oils, mode.target);
+        var total = drops.reduce(function (a, b) { return a + b; }, 0);
+        html += '<div class="ar-drops">';
+        r.oils.forEach(function (o, i) {
+          html += '<div class="ar-drop-row"><span class="ar-oil">' + yEsc(o.name) + (o.note ? '<i class="ar-note">' + yEsc(o.note) + '</i>' : '') + '</span><span class="ar-count">' + drops[i] + '방울</span></div>';
+        });
+        html += '<div class="ar-total"><span>합계 (' + yEsc(mode.pill) + ')</span><span>총 ' + total + '방울</span></div></div>';
+        if (r.tip) html += '<p class="ar-tip">💡 ' + yEsc(r.tip) + '</p>';
+        if (r.warn) html += '<div class="ar-warn">⚠️ ' + yEsc(r.warn) + '</div>';
+        if (r.custom) html += '<button class="ar-del" type="button" data-del="' + yEsc(r.id) + '">내 레시피 삭제</button>';
+      } else {
+        html += '<div class="ar-lock-line">🔒 올인원 패키지에서 열려요</div>';
+      }
+      html += '</article>';
+    });
+    if (!pass) {
+      html += '<article class="ar-card locked" style="align-items:center;text-align:center;gap:9px;">'
+        + '<div style="font-size:0.78rem;font-weight:800;color:var(--sage);">👑 올인원 패키지 전용 보너스</div>'
+        + '<div style="font-size:0.7rem;color:var(--ink-muted);line-height:1.5;">블렌딩 ' + AR_RECIPES.length + '종 전체 · 용도별 환산 · 내 레시피 저장이 함께 열려요</div>'
+        + '<button class="btn btn-sage" type="button" data-pass="1" style="font-size:0.72rem;">전체 열기</button></article>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function arCalc() {
+    var mlEl = $('arCalcMl'), pctEl = $('arCalcPct'), out = $('arCalcDrops');
+    if (!mlEl || !pctEl || !out) return;
+    var ml = parseFloat(mlEl.value) || 0;
+    var pct = parseFloat(pctEl.value) || 0;
+    out.textContent = Math.round(ml * 20 * (pct / 100));
+  }
+
+  if ($('arThemes')) {
+    $('arThemes').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-theme]');
+      if (!b) return;
+      arTheme = b.getAttribute('data-theme');
+      arRenderThemes();
+      arRenderGrid();
+    });
+  }
+  if ($('arModePills')) {
+    $('arModePills').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mode]');
+      if (!b) return;
+      arMode = b.getAttribute('data-mode');
+      arRenderMode();
+      arRenderGrid();
+    });
+  }
+  if ($('arGrid')) {
+    $('arGrid').addEventListener('click', function (e) {
+      var passBtn = e.target.closest('[data-pass]');
+      if (passBtn) { openPass(); return; }
+      var favBtn = e.target.closest('[data-fav]');
+      if (favBtn) {
+        var id = favBtn.getAttribute('data-fav');
+        var i = arFavs.indexOf(id);
+        if (i === -1) arFavs.push(id); else arFavs.splice(i, 1);
+        writeJSON(K_AR_FAV, arFavs);
+        arRenderGrid();
+        return;
+      }
+      var delBtn = e.target.closest('[data-del]');
+      if (delBtn) {
+        var did = delBtn.getAttribute('data-del');
+        arCustom = arCustom.filter(function (c) { return c.id !== did; });
+        writeJSON(K_AR_CUSTOM, arCustom);
+        arRenderGrid();
+        toast('내 레시피를 지웠어요');
+      }
+    });
+  }
+  if ($('arCalcMl')) $('arCalcMl').addEventListener('input', arCalc);
+  if ($('arCalcPct')) $('arCalcPct').addEventListener('change', arCalc);
+  if ($('arPassBtn')) $('arPassBtn').addEventListener('click', openPass);
+
+  if ($('arAddOpen')) {
+    $('arAddOpen').addEventListener('click', function () {
+      if (!isPass()) { openPass(); return; }
+      var p = $('arAddPanel');
+      if (p) { p.hidden = false; try { $('arFTitle').focus({ preventScroll: true }); } catch (e) {} }
+    });
+  }
+  if ($('arAddCancel')) {
+    $('arAddCancel').addEventListener('click', function () { var p = $('arAddPanel'); if (p) p.hidden = true; });
+  }
+  if ($('arFSave')) {
+    $('arFSave').addEventListener('click', function () {
+      var title = ($('arFTitle').value || '').trim();
+      var oilsRaw = ($('arFOils').value || '').trim();
+      if (!title) { toast('레시피 이름을 적어 주세요'); return; }
+      if (!oilsRaw) { toast('오일 구성을 적어 주세요 (예: 라벤더 3, 시더우드 1)'); return; }
+      var oils = oilsRaw.split(',').map(function (part) {
+        var m = part.trim().match(/^(.+?)\s*(\d+)\s*$/);
+        if (m) return { name: m[1].trim(), note: '', ratio: Number(m[2]) || 1 };
+        return { name: part.trim(), note: '', ratio: 1 };
+      }).filter(function (o) { return o.name; });
+      if (!oils.length) { toast('오일 이름을 확인해 주세요'); return; }
+      arCustom.unshift({
+        id: 'c_' + Date.now(), custom: true,
+        theme: $('arFTheme').value,
+        title: title,
+        use: ($('arFUse').value || '').trim() || '개인 수업 · 워크숍',
+        oils: oils,
+        tip: ($('arFTip').value || '').trim(),
+        warn: ''
+      });
+      writeJSON(K_AR_CUSTOM, arCustom);
+      $('arFTitle').value = ''; $('arFUse').value = ''; $('arFOils').value = ''; $('arFTip').value = '';
+      $('arAddPanel').hidden = true;
+      arTheme = '전체';
+      arRenderThemes();
+      arRenderGrid();
+      toast('내 레시피에 저장했어요');
+    });
+  }
+
+  /* =========================================================
+     명상 멘트
+     ========================================================= */
+  var MN_DATA = [
+    {
+      id: 'm1', cat: '수업 시작', title: '수업 시작 · 호흡과 그라운딩', len: '약 2분',
+      body: `바닥에 편안하게 앉아 다리를 모아 주세요. 등은 길게, 어깨는 힘을 빼고 내려놓습니다.
+두 손을 무릎 위에 올리고, 눈을 감거나 시선을 바닥 한 곳에 부드럽게 두세요.
+코로 천천히 들이마시고 입으로 길게 내쉽니다. 세 번만, 내 속도로.
+들이마실 때 배가 부풀고, 내쉴 때 배가 내려앉는 걸 느껴 보세요.
+지금 이 자리, 이 매트 위에 온전히 도착했어요. 오늘 수업은 여기서 시작합니다.`
+    },
+    {
+      id: 'm2', cat: '수업 시작', title: '아침 빈야사 · 몸 깨우기 오프닝', len: '약 1분 30초',
+      body: `아침의 몸은 아직 잠들어 있어요. 서두르지 않고 하나씩 깨워 볼게요.
+어깨를 한 번 크게 올렸다가 툭 내려놓으세요. 목을 좌우로 천천히 기울여 목덜미를 풀어 줍니다.
+숨을 들이마시며 팔을 옆으로 크게 올리고, 내쉬며 손바닥을 가슴 앞에 모아 주세요.
+오늘 하루 첫 인사를 몸으로 하는 거예요. 숨이 조금 시원해지는 게 느껴지나요?`
+    },
+    {
+      id: 'm3', cat: '바디스캔', title: '바디스캔 · 10분 이완', len: '약 10분',
+      body: `등을 바닥에 대고 눕습니다. 팔은 몸에서 조금 떨어뜨리고 손바닥은 위로 향하게 해 주세요.
+한 번 깊게 들이마시고, 길게 내쉬면서 몸의 무게를 바닥에 맡깁니다.
+이제 발끝부터 천천히 올라옵니다. 발가락 하나하나, 발등, 발목의 긴장을 알아차리고 내려놓으세요.
+종아리, 무릎 뒤, 허벅지. 바닥에 닿는 면이 따뜻해지는 감각만 느껴 보세요. 판단하지 않아도 괜찮아요.
+골반과 허리, 등 아래쪽이 넓게 퍼지는 걸 느낍니다.
+배가 오르내리는 것만 지켜보세요. 생각이 떠오르면 알아차리고 다시 숨으로 돌아오면 됩니다.
+어깨, 목, 턱의 힘을 내려놓으세요. 이마의 주름도 펴 봅니다.
+온몸이 바닥과 하나가 된 느낌 속에 잠시 머물러 주세요.`
+    },
+    {
+      id: 'm4', cat: '인요가', title: '저녁 인요가 · 긴장 내려놓기', len: '약 3분',
+      body: `오늘 하루 몸이 많이 버텼어요. 이 시간만큼은 아무것도 해내지 않아도 됩니다.
+숨을 내쉴 때마다 몸의 무게가 조금씩 더 아래로 내려간다고 상상해 보세요.
+이완은 애쓰는 게 아니에요. 긴장을 알아차리고, 그냥 놓아두는 것.
+불편함이 오면 조금 물러나도 괜찮아요. 편안함과 뻐근함 사이, 딱 그 사이에서 머무릅니다.`
+    },
+    {
+      id: 'm5', cat: '사바아사나', title: '사바아사나 · 마무리 이완', len: '약 5분',
+      body: `이제 완전히 누워 주세요. 다리는 편하게 벌리고 손바닥은 하늘을 향합니다.
+오늘 수업에서 애쓴 몸을 머릿속으로 한 번 쓰다듬어 주세요.
+숨은 그대로 두고 소리만 듣습니다. 바람 소리, 옷 스치는 소리, 내 호흡 소리.
+지금 여기 있는 것 말고는 아무것도 필요하지 않아요.
+내쉴 때마다 몸이 매트 속으로 스며든다고 느껴 보세요.`
+    },
+    {
+      id: 'm6', cat: '싱잉볼', title: '싱잉볼 명상 · 마무리', len: '약 4분',
+      body: `싱잉볼의 울림이 몸을 통과하도록 두세요. 소리를 쫓지 않아도, 사라질 때까지 함께 있으면 됩니다.
+울림이 끝난 뒤의 고요를 한 번 들어 보세요. 소리보다 그 뒤의 조용함이 더 길게 남습니다.
+숨을 고르고, 손가락과 발가락을 천천히 움직여 봅니다.
+옆으로 누워 잠시 몸을 말아 주세요. 그러고 나서 천천히 일어나 앉습니다.`
+    },
+    {
+      id: 'm7', cat: '호흡·명상', title: '4-4-6 호흡 · 마음 가라앉히기', len: '약 3분',
+      body: `들이마시기 넷, 잠시 멈추기 넷, 내쉬기 여섯. 숫자를 세지 않아도 리듬만 기억하면 됩니다.
+내쉬는 숨이 들이쉬는 숨보다 길어지면 몸이 스스로 안정을 찾아갑니다.
+숨이 얕아지면 멈추고 자연스럽게 돌아오게 두세요. 억지로 채우지 않습니다.
+다섯 번 반복하고, 마지막엔 그냥 편하게 숨 쉬어 주세요.`
+    },
+    {
+      id: 'm8', cat: '호흡·명상', title: '프라나야마 · 나디 쇼다나 안내', len: '약 4분',
+      body: `오른손을 코 앞에 가져갑니다. 엄지로 오른쪽 콧구멍을 막고 왼쪽으로 들이마십니다.
+약지로 왼쪽을 막고 오른쪽으로 내쉽니다. 이번엔 오른쪽으로 들이마시고 왼쪽으로 내쉽니다.
+좌우가 번갈아 흐르는 감각을 느껴 보세요. 억지로 세지 않고, 내 숨의 길이에 맞춰서.
+어지러우면 바로 멈추고 자연 호흡으로 돌아오세요. 그게 더 좋은 선택입니다.`
+    },
+    {
+      id: 'm9', cat: '마무리', title: '수업 마무리 · 인사', len: '약 1분',
+      body: `두 손을 가슴 앞에 모아 주세요. 오늘 함께한 나와 옆 사람에게 작은 마음을 보냅니다.
+편안하고 안전하기를, 건강하기를, 오늘 하루도 좋은 기운으로 채워지기를.
+천천히 눈을 뜨고, 마지막으로 한 번 깊게 숨 쉬어 주세요.
+오늘 수업 함께해 주셔서 감사합니다. 다음에 또 만나요.`
+    }
+  ];
+
+  var mnOpen = {};
+
+  function mnRender() {
+    var list = $('mnList'); if (!list) return;
+    var pass = isPass();
+    if ($('mnCount')) $('mnCount').textContent = pass ? MN_DATA.length + '개' : '샘플 1 / ' + MN_DATA.length + '개';
+    var html = '';
+    MN_DATA.forEach(function (m, i) {
+      var unlocked = pass || i === 0;
+      if (!unlocked) {
+        html += '<article class="mn-card locked">'
+          + '<div class="mn-top"><div><span class="mn-cat">' + yEsc(m.cat) + '</span>'
+          + '<h3 class="mn-title">' + yEsc(m.title) + '</h3>'
+          + '<div class="mn-len">' + yEsc(m.len) + '</div></div>'
+          + '<span class="pass-badge">🔒</span></div>'
+          + '<div class="mn-lock">👑 올인원 패키지에서 전체 멘트가 열려요</div></article>';
+        return;
+      }
+      var open = !!mnOpen[m.id];
+      html += '<article class="mn-card">'
+        + '<div class="mn-top"><div><span class="mn-cat">' + yEsc(m.cat) + '</span>'
+        + '<h3 class="mn-title">' + yEsc(m.title) + '</h3>'
+        + '<div class="mn-len">' + yEsc(m.len) + '</div></div></div>'
+        + '<p class="mn-body' + (open ? '' : ' fold') + '">' + yEsc(m.body) + '</p>'
+        + '<div class="mn-actions">'
+        + '<button type="button" class="mn-btn" data-fold="' + m.id + '">' + (open ? '접기' : '전체 보기') + '</button>'
+        + '<button type="button" class="mn-btn copy" data-copy="' + m.id + '">멘트 복사</button>'
+        + '</div></article>';
+    });
+    if (!pass) {
+      html += '<div style="text-align:center;padding:4px 0 2px;"><button class="btn btn-sage" type="button" data-pass="1" style="font-size:0.74rem;">👑 명상 멘트 전체 열기</button></div>';
+    }
+    list.innerHTML = html;
+  }
+
+  if ($('mnList')) {
+    $('mnList').addEventListener('click', function (e) {
+      var passBtn = e.target.closest('[data-pass]');
+      if (passBtn) { openPass(); return; }
+      var fold = e.target.closest('[data-fold]');
+      if (fold) {
+        var id = fold.getAttribute('data-fold');
+        mnOpen[id] = !mnOpen[id];
+        mnRender();
+        return;
+      }
+      var cp = e.target.closest('[data-copy]');
+      if (cp) {
+        var mid = cp.getAttribute('data-copy');
+        var m = null;
+        MN_DATA.forEach(function (x) { if (x.id === mid) m = x; });
+        if (!m) return;
+        if (!mnOpen[mid]) { mnOpen[mid] = true; mnRender(); }
+        var btn = document.querySelector('#mnList [data-copy="' + mid + '"]');
+        var card = btn ? btn.closest('.mn-card') : null;
+        var body = card ? card.querySelector('.mn-body') : null;
+        var ok = copyNode(body);
+        toast(ok ? '멘트를 복사했어요' : '멘트를 길게 눌러 복사해 주세요', ok ? 1800 : 3200);
+      }
+    });
+  }
+
+  /* =========================================================
+     수업 노트
+     ========================================================= */
+  var K_NOTES = 'yelli_class_notes_v1';
+  var nbNotes = readJSON(K_NOTES, {});
+  if (!nbNotes || typeof nbNotes !== 'object' || Array.isArray(nbNotes)) nbNotes = {};
+  var nbViewDate = (function () { var d = yToday(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+  var nbSel = yKey(yToday());
+
+  function nbEnsure(k) {
+    var n = nbNotes[k];
+    if (!n || typeof n !== 'object' || Array.isArray(n)) { n = { seqIds: [], center: '', target: '', memo: '' }; nbNotes[k] = n; }
+    if (!Array.isArray(n.seqIds)) n.seqIds = [];
+    return n;
+  }
+  function nbNote(k) {
+    var n = nbNotes[k];
+    if (!n || typeof n !== 'object' || Array.isArray(n)) return { seqIds: [], center: '', target: '', memo: '' };
+    if (!Array.isArray(n.seqIds)) n.seqIds = [];
+    return n;
+  }
+  function nbHasContent(k) {
+    var n = nbNote(k);
+    return !!(n.seqIds.length || String(n.center || '').trim() || String(n.target || '').trim() || String(n.memo || '').trim());
+  }
+  function nbPersist() {
+    Object.keys(nbNotes).forEach(function (k) {
+      var n = nbNotes[k];
+      if (!n || typeof n !== 'object') { delete nbNotes[k]; return; }
+      var empty = !((n.seqIds || []).length) && !String(n.center || '').trim() && !String(n.target || '').trim() && !String(n.memo || '').trim();
+      if (empty) delete nbNotes[k];
+    });
+    writeJSON(K_NOTES, nbNotes);
+  }
+  function nbSeqList() {
+    var list = [];
+    try { if (typeof savedSeqs !== 'undefined' && Array.isArray(savedSeqs) && savedSeqs.length) list = savedSeqs; } catch (e) {}
+    if (!list.length) {
+      var raw = readJSON('yelli_seq_saved_v1', []);
+      if (Array.isArray(raw)) list = raw;
+    }
+    return list;
+  }
+
+  function nbRender() {
+    if (!$('nbGrid')) return;
+    nbRenderMonth();
+    nbRenderGrid();
+    nbRenderDay();
+    nbRenderWeeks();
+  }
+
+  function nbRenderMonth() {
+    var el = $('nbMonth');
+    if (el) el.textContent = nbViewDate.getFullYear() + '년 ' + (nbViewDate.getMonth() + 1) + '월';
+  }
+
+  function nbCellDots(k) {
+    var n = nbNote(k);
+    var hasMemo = !!(String(n.center || '').trim() || String(n.target || '').trim() || String(n.memo || '').trim());
+    return (n.seqIds.length ? '<i class="dot-seq"></i>' : '')
+      + (hasMemo ? '<i class="dot-memo"></i>' : '')
+      + (stDayTotal(k) > 0 ? '<i class="dot-pay"></i>' : '');
+  }
+
+  function nbRenderGrid() {
+    var grid = $('nbGrid'); if (!grid) return;
+    var y = nbViewDate.getFullYear(), m = nbViewDate.getMonth();
+    var start = new Date(y, m, 1).getDay();
+    var days = new Date(y, m + 1, 0).getDate();
+    var t = yToday();
+    var html = '';
+    for (var i = 0; i < start; i++) html += '<div class="nb-cell blank"></div>';
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(y, m, d), k = yKey(dt);
+      var cls = 'nb-cell' + (dt.getDay() === 0 ? ' sun' : '') + (sameDay(dt, t) ? ' today' : '') + (k === nbSel ? ' sel' : '');
+      html += '<button type="button" class="' + cls + '" data-k="' + k + '"><span class="nb-num">' + d + '</span><span class="nb-dots">' + nbCellDots(k) + '</span></button>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function nbPaintDots() {
+    var grid = $('nbGrid'); if (!grid) return;
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-k]'), function (c) {
+      var dots = c.querySelector('.nb-dots');
+      if (dots) dots.innerHTML = nbCellDots(c.getAttribute('data-k'));
+    });
+  }
+
+  function nbRenderBadge() {
+    var n = nbNote(nbSel);
+    if ($('nbSelBadge')) $('nbSelBadge').textContent = n.seqIds.length ? '시퀀스 ' + n.seqIds.length + '개 연결' : '시퀀스 미연결';
+  }
+
+  function nbRenderDay() {
+    var k = nbSel, n = nbNote(k);
+    var dt = yParse(k), t = yToday();
+    var dow = ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()];
+    if ($('nbSelDate')) $('nbSelDate').textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + dow + ')';
+    if ($('nbSelSub')) {
+      var diff = Math.round((dt - t) / 86400000);
+      $('nbSelSub').textContent = diff === 0 ? '오늘' : diff === 1 ? '내일' : diff === -1 ? '어제' : diff > 0 ? diff + '일 뒤' : Math.abs(diff) + '일 전';
+    }
+    nbRenderBadge();
+    if ($('nbCenter')) $('nbCenter').value = n.center || '';
+    if ($('nbTarget')) $('nbTarget').value = n.target || '';
+    if ($('nbMemo')) $('nbMemo').value = n.memo || '';
+
+    var seqs = nbSeqList();
+    var chips = $('nbChips');
+    if (chips) {
+      chips.innerHTML = n.seqIds.map(function (id) {
+        var s = null;
+        seqs.forEach(function (x) { if (x.id === id) s = x; });
+        var nm = s ? (s.title || '제목 없음') : '삭제된 시퀀스';
+        var c = s ? (s.items || []).length : 0;
+        return '<span class="nb-chip"><span>' + yEsc(nm) + '</span><em>' + c + '</em><button type="button" data-unlink="' + yEsc(id) + '" aria-label="연결 해제">×</button></span>';
+      }).join('');
+    }
+    if ($('nbEmpty')) $('nbEmpty').style.display = n.seqIds.length ? 'none' : 'block';
+
+    var opts = $('nbOptions');
+    if (opts) {
+      if (!seqs.length) {
+        opts.innerHTML = '<p class="nb-empty" style="margin:0;">저장된 시퀀스가 없어요. 시퀀스 탭에서 먼저 만들어 주세요.</p>';
+      } else {
+        opts.innerHTML = seqs.map(function (s) {
+          var on = n.seqIds.indexOf(s.id) !== -1;
+          return '<button type="button" class="nb-opt' + (on ? ' on' : '') + '" data-link="' + yEsc(s.id) + '">'
+            + '<span class="tick">' + (on ? '✓' : '') + '</span>'
+            + '<span class="nm">' + yEsc(s.title || '제목 없음') + '</span>'
+            + '<span class="cnt">' + ((s.items || []).length) + '동작</span></button>';
+        }).join('');
+      }
+    }
+  }
+
+  function nbRenderWeeks() {
+    var box = $('nbWeeks'); if (!box) return;
+    var t = yToday();
+    var mondayOffset = (t.getDay() + 6) % 7;
+    var thisMon = new Date(t.getFullYear(), t.getMonth(), t.getDate() - mondayOffset);
+    var labels = ['지난 주', '이번 주', '다음 주'];
+    var html = '';
+    for (var w = -1; w <= 1; w++) {
+      var mon = new Date(thisMon.getFullYear(), thisMon.getMonth(), thisMon.getDate() + w * 7);
+      html += '<div class="nb-week"><span class="nb-week-label">' + labels[w + 1] + '</span><div class="nb-week-days">';
+      for (var i = 0; i < 7; i++) {
+        var d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        var k = yKey(d);
+        html += '<button type="button" class="nb-wd' + (nbHasContent(k) ? ' has' : '') + (k === nbSel ? ' on' : '') + '" data-jump="' + k + '">' + d.getDate() + '<span class="wd-dot"></span></button>';
+      }
+      html += '</div></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function nbSelect(k) {
+    nbSel = k;
+    var dt = yParse(k);
+    nbViewDate = new Date(dt.getFullYear(), dt.getMonth(), 1);
+    nbRender();
+    var panel = $('nbChips');
+    if (panel) {
+      try { panel.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
+  }
+
+  function nbShiftMonth(delta) {
+    nbViewDate = new Date(nbViewDate.getFullYear(), nbViewDate.getMonth() + delta, 1);
+    var sd = yParse(nbSel);
+    if (sd.getFullYear() !== nbViewDate.getFullYear() || sd.getMonth() !== nbViewDate.getMonth()) {
+      nbSel = yKey(new Date(nbViewDate.getFullYear(), nbViewDate.getMonth(), 1));
+    }
+    nbRender();
+  }
+
+  if ($('nbGrid')) {
+    $('nbGrid').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-k]');
+      if (!c) return;
+      nbSelect(c.getAttribute('data-k'));
+    });
+  }
+  if ($('nbWeeks')) {
+    $('nbWeeks').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-jump]');
+      if (!c) return;
+      nbSelect(c.getAttribute('data-jump'));
+    });
+  }
+  if ($('nbPrev')) $('nbPrev').addEventListener('click', function () { nbShiftMonth(-1); });
+  if ($('nbNext')) $('nbNext').addEventListener('click', function () { nbShiftMonth(1); });
+  if ($('nbToday')) $('nbToday').addEventListener('click', function () { nbSelect(yKey(yToday())); });
+
+  ['nbCenter', 'nbTarget', 'nbMemo'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      var n = nbEnsure(nbSel);
+      n.center = id === 'nbCenter' ? el.value : n.center;
+      n.target = id === 'nbTarget' ? el.value : n.target;
+      n.memo = id === 'nbMemo' ? el.value : n.memo;
+      nbPersist();
+      nbPaintDots();
+      nbRenderWeeks();
+    });
+  });
+
+  if ($('nbChips')) {
+    $('nbChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-unlink]');
+      if (!b) return;
+      var n = nbEnsure(nbSel);
+      n.seqIds = n.seqIds.filter(function (x) { return x !== b.getAttribute('data-unlink'); });
+      nbPersist();
+      nbRenderDay();
+      nbPaintDots();
+      nbRenderWeeks();
+    });
+  }
+  if ($('nbOptions')) {
+    $('nbOptions').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-link]');
+      if (!b) return;
+      var id = b.getAttribute('data-link');
+      var n = nbEnsure(nbSel);
+      var i = n.seqIds.indexOf(id);
+      if (i === -1) n.seqIds.push(id); else n.seqIds.splice(i, 1);
+      nbPersist();
+      nbRenderDay();
+      nbPaintDots();
+      nbRenderWeeks();
+      toast(i === -1 ? '시퀀스를 연결했어요' : '연결을 해제했어요');
+    });
+  }
+  if ($('nbGoSeq')) $('nbGoSeq').addEventListener('click', function () { switchTab('seq'); });
+
+  /* =========================================================
+     수업 정산
+     ========================================================= */
+  var K_SETTLE = 'yelli_settlement_v1';
+  var K_SETTLE_FAV = 'yelli_settle_favs_v1';
+  var stData = readJSON(K_SETTLE, {});
+  if (!stData || typeof stData !== 'object' || Array.isArray(stData)) stData = {};
+  if (!stData.entries || typeof stData.entries !== 'object' || Array.isArray(stData.entries)) stData.entries = {};
+
+  var stFavs;
+  try { stFavs = JSON.parse(localStorage.getItem(K_SETTLE_FAV)); } catch (e) { stFavs = null; }
+  if (!Array.isArray(stFavs)) {
+    stFavs = [
+      { id: 'f1', label: '누마 새벽', amount: 35000 },
+      { id: 'f2', label: '장유', amount: 40000 },
+      { id: 'f3', label: '내외동', amount: 40000 }
+    ];
+    writeJSON(K_SETTLE_FAV, stFavs);
+  }
+
+  var stViewDate = (function () { var d = yToday(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+  var stSel = yKey(yToday());
+
+  function stEntries(k) {
+    var e = stData.entries[k];
+    return Array.isArray(e) ? e : [];
+  }
+  function stDayTotal(k) {
+    return stEntries(k).reduce(function (a, x) { return a + (Number(x.amount) || 0); }, 0);
+  }
+  function stPersist() {
+    Object.keys(stData.entries).forEach(function (k) {
+      if (!Array.isArray(stData.entries[k]) || !stData.entries[k].length) delete stData.entries[k];
+    });
+    writeJSON(K_SETTLE, stData);
+  }
+
+  function stRender() {
+    if (!$('stGrid')) return;
+    stRenderSummary();
+    stRenderMonth();
+    stRenderGrid();
+    stRenderDay();
+    stRenderFavRows();
+  }
+
+  function stRenderSummary() {
+    var y = stViewDate.getFullYear(), m = stViewDate.getMonth();
+    var prefix = y + '-' + yPad(m + 1) + '-';
+    var total = 0, count = 0;
+    var byCenter = {};
+    Object.keys(stData.entries).forEach(function (k) {
+      if (k.indexOf(prefix) !== 0) return;
+      stEntries(k).forEach(function (e) {
+        var amt = Number(e.amount) || 0;
+        total += amt;
+        count += 1;
+        var c = String(e.center || '기타').trim() || '기타';
+        if (!byCenter[c]) byCenter[c] = { amount: 0, count: 0 };
+        byCenter[c].amount += amt;
+        byCenter[c].count += 1;
+      });
+    });
+    if ($('stMonthLabel')) $('stMonthLabel').textContent = (m + 1) + '월 총수입';
+    if ($('stTotal')) $('stTotal').textContent = yNum(total) + '원';
+    if ($('stCount')) $('stCount').textContent = count + '회';
+    if ($('stAvg')) $('stAvg').textContent = count ? yNum(Math.round(total / count)) + '원' : '0원';
+
+    var arr = Object.keys(byCenter).map(function (k) {
+      return { center: k, amount: byCenter[k].amount, count: byCenter[k].count };
+    }).sort(function (a, b) { return b.amount - a.amount; });
+    var max = arr.length ? arr[0].amount : 0;
+    var bars = $('stBars');
+    if (!bars) return;
+    if (!arr.length) {
+      bars.innerHTML = '<div class="st-empty-bars">이번 달 기록이 아직 없어요. 아래 즐겨찾기 버튼을 한 번 누르면 바로 기록돼요.</div>';
+      return;
+    }
+    bars.innerHTML = arr.map(function (a) {
+      var pct = max ? Math.max(8, Math.round(a.amount / max * 100)) : 0;
+      return '<div class="st-bar-row"><span class="st-bar-name">' + yEsc(a.center) + ' <span style="color:var(--ink-muted);font-weight:600;">' + a.count + '회</span></span>'
+        + '<span class="st-bar-track"><span class="st-bar-fill" style="display:block;width:' + pct + '%"></span></span>'
+        + '<span class="st-bar-val">' + yMan(a.amount) + '</span></div>';
+    }).join('');
+  }
+
+  function stRenderMonth() {
+    var el = $('stMonth');
+    if (el) el.textContent = stViewDate.getFullYear() + '년 ' + (stViewDate.getMonth() + 1) + '월';
+  }
+
+  function stRenderGrid() {
+    var grid = $('stGrid'); if (!grid) return;
+    var y = stViewDate.getFullYear(), m = stViewDate.getMonth();
+    var start = new Date(y, m, 1).getDay();
+    var days = new Date(y, m + 1, 0).getDate();
+    var t = yToday();
+    var html = '';
+    for (var i = 0; i < start; i++) html += '<div class="st-cell blank"></div>';
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(y, m, d), k = yKey(dt);
+      var tot = stDayTotal(k);
+      var cls = 'st-cell' + (dt.getDay() === 0 ? ' sun' : '') + (sameDay(dt, t) ? ' today' : '') + (k === stSel ? ' sel' : '');
+      html += '<button type="button" class="' + cls + '" data-k="' + k + '"><span class="d">' + d + '</span>'
+        + (tot ? '<span class="amt">' + yMan(tot) + '</span>' : '') + '</button>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function stRenderDay() {
+    var k = stSel;
+    var dt = yParse(k);
+    var dow = ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()];
+    if ($('stSelDate')) $('stSelDate').textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + dow + ')';
+    var tot = stDayTotal(k);
+    if ($('stSelTotal')) $('stSelTotal').textContent = tot ? yNum(tot) + '원' : '0원';
+
+    var favBox = $('stFavs');
+    if (favBox) {
+      favBox.innerHTML = stFavs.map(function (f) {
+        return '<button type="button" class="st-fav-btn" data-fav-use="' + yEsc(f.id) + '"><span class="fl">' + yEsc(f.label) + '</span><span class="fa">' + yNum(f.amount) + '원</span></button>';
+      }).join('')
+        + '<button type="button" class="st-fav-btn plus" data-fav-edit="1">+ 센터 추가</button>';
+    }
+
+    var list = $('stEntries');
+    if (list) {
+      var es = stEntries(k);
+      if (!es.length) {
+        list.innerHTML = '<div class="st-none">이 날 기록이 없어요. 위 즐겨찾기를 누르면 바로 기록돼요.</div>';
+      } else {
+        list.innerHTML = es.map(function (e, i) {
+          return '<div class="st-entry"><span class="ec">' + yEsc(e.center || '기타') + '</span><span class="ea">' + yNum(e.amount) + '원</span>'
+            + '<button class="ex" type="button" data-entry-del="' + i + '" aria-label="삭제">✕</button></div>';
+        }).join('');
+      }
+    }
+  }
+
+  function stRenderFavRows() {
+    var box = $('stFavRows'); if (!box) return;
+    box.innerHTML = stFavs.map(function (f) {
+      return '<div class="st-fav-row">'
+        + '<input type="text" data-fav-label="' + yEsc(f.id) + '" value="' + yEsc(f.label) + '" aria-label="즐겨찾기 이름">'
+        + '<input type="text" inputmode="numeric" data-fav-amount="' + yEsc(f.id) + '" value="' + yEsc(f.amount) + '" aria-label="금액">'
+        + '<button type="button" data-fav-del="' + yEsc(f.id) + '" aria-label="삭제">✕</button></div>';
+    }).join('') || '<div class="st-none" style="margin:0 0 6px;">등록된 즐겨찾기가 없어요. 아래에서 추가해 주세요.</div>';
+  }
+
+  function stAddEntry(center, amount) {
+    var amt = Number(String(amount).replace(/[^0-9]/g, '')) || 0;
+    if (!amt) { toast('금액을 숫자로 적어 주세요'); return; }
+    var n = String(center || '').trim() || '기타';
+    if (!Array.isArray(stData.entries[stSel])) stData.entries[stSel] = [];
+    stData.entries[stSel].push({ id: 'e' + Date.now() + Math.random().toString(36).slice(2, 5), center: n, amount: amt });
+    stPersist();
+    stRender();
+    toast(n + ' ' + yNum(amt) + '원 기록');
+  }
+
+  function stShiftMonth(delta) {
+    stViewDate = new Date(stViewDate.getFullYear(), stViewDate.getMonth() + delta, 1);
+    var sd = yParse(stSel);
+    if (sd.getFullYear() !== stViewDate.getFullYear() || sd.getMonth() !== stViewDate.getMonth()) {
+      stSel = yKey(new Date(stViewDate.getFullYear(), stViewDate.getMonth(), 1));
+    }
+    stRender();
+  }
+
+  if ($('stGrid')) {
+    $('stGrid').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-k]');
+      if (!c) return;
+      stSel = c.getAttribute('data-k');
+      var dt = yParse(stSel);
+      stViewDate = new Date(dt.getFullYear(), dt.getMonth(), 1);
+      stRender();
+    });
+  }
+  if ($('stPrev')) $('stPrev').addEventListener('click', function () { stShiftMonth(-1); });
+  if ($('stNext')) $('stNext').addEventListener('click', function () { stShiftMonth(1); });
+  if ($('stToday')) $('stToday').addEventListener('click', function () {
+    stSel = yKey(yToday());
+    var dt = yParse(stSel);
+    stViewDate = new Date(dt.getFullYear(), dt.getMonth(), 1);
+    stRender();
+  });
+
+  if ($('stFavs')) {
+    $('stFavs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fav-use]');
+      if (b) {
+        var id = b.getAttribute('data-fav-use');
+        var f = null;
+        stFavs.forEach(function (x) { if (x.id === id) f = x; });
+        if (f) stAddEntry(f.label, f.amount);
+        return;
+      }
+      if (e.target.closest('[data-fav-edit]')) {
+        var box = $('stFavRows');
+        if (box) { try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {} }
+      }
+    });
+  }
+  if ($('stAdd')) {
+    $('stAdd').addEventListener('click', function () {
+      stAddEntry($('stCenter').value, $('stAmount').value);
+      $('stCenter').value = '';
+      $('stAmount').value = '';
+    });
+  }
+  if ($('stAmount')) {
+    $('stAmount').addEventListener('input', function () {
+      var v = this.value.replace(/[^0-9]/g, '');
+      this.value = v ? Number(v).toLocaleString('ko-KR') : '';
+    });
+  }
+  if ($('stEntries')) {
+    $('stEntries').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-entry-del]');
+      if (!b) return;
+      var i = Number(b.getAttribute('data-entry-del'));
+      var es = stEntries(stSel);
+      if (i >= 0 && i < es.length) {
+        es.splice(i, 1);
+        stPersist();
+        stRender();
+        toast('기록을 지웠어요');
+      }
+    });
+  }
+  if ($('stFavRows')) {
+    $('stFavRows').addEventListener('change', function (e) {
+      var t = e.target;
+      var id = t.getAttribute('data-fav-label') || t.getAttribute('data-fav-amount');
+      if (!id) return;
+      stFavs.forEach(function (f) {
+        if (f.id !== id) return;
+        if (t.hasAttribute('data-fav-label')) f.label = t.value.trim() || f.label;
+        if (t.hasAttribute('data-fav-amount')) f.amount = Number(String(t.value).replace(/[^0-9]/g, '')) || 0;
+      });
+      writeJSON(K_SETTLE_FAV, stFavs);
+      stRenderFavRows();
+      stRenderDay();
+      toast('즐겨찾기를 고쳤어요');
+    });
+    $('stFavRows').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fav-del]');
+      if (!b) return;
+      var id = b.getAttribute('data-fav-del');
+      stFavs = stFavs.filter(function (f) { return f.id !== id; });
+      writeJSON(K_SETTLE_FAV, stFavs);
+      stRenderFavRows();
+      stRenderDay();
+      toast('즐겨찾기를 지웠어요');
+    });
+  }
+  if ($('stFavAddBtn')) {
+    $('stFavAddBtn').addEventListener('click', function () {
+      var label = ($('stFavName').value || '').trim();
+      var amount = Number(String($('stFavAmount').value || '').replace(/[^0-9]/g, '')) || 0;
+      if (!label) { toast('센터 이름을 적어 주세요'); return; }
+      if (!amount) { toast('단가를 숫자로 적어 주세요'); return; }
+      stFavs.push({ id: 'f' + Date.now(), label: label, amount: amount });
+      writeJSON(K_SETTLE_FAV, stFavs);
+      $('stFavName').value = '';
+      $('stFavAmount').value = '';
+      stRenderFavRows();
+      stRenderDay();
+      toast(label + ' 즐겨찾기를 추가했어요');
+    });
+  }
+
+  /* =========================================================
+     강사 공고 — /api/jobs 실시간 연동 + 무료 체험 잠금
+     ========================================================= */
+  var K_JOB_REGION = 'yelli_job_region_v1';
+  var JOBS_API_URL = 'https://yelli-license-api.vercel.app/api/jobs?limit=100';
+  var JOB_LEGACY_SIDO = {
+    '경상남도': '경남', '경상북도': '경북', '부산광역시': '부산', '울산광역시': '울산', '대구광역시': '대구',
+    '서울특별시': '서울', '경기도': '경기', '전북특별자치도': '전북', '전라북도': '전북',
+    '제주특별자치도': '제주', '충청남도': '충남', '충청북도': '충북', '인천광역시': '인천',
+    '광주광역시': '광주', '대전광역시': '대전', '세종특별자치시': '세종', '강원특별자치도': '강원'
+  };
+  var JOB_SIDO_ORDER = ['경남', '부산', '울산', '대구', '경북', '충남', '충북', '서울', '경기', '인천', '광주', '대전', '전북', '제주', '강원'];
+  /* 네트워크가 막힌 환경에서도 화면이 비지 않도록 /api/jobs 21건 스냅샷을 기본값으로 내장 */
+  var JOB_FALLBACK = {"today":"2026-12-17","generatedAt":"2026-12-17T09:41:52.386Z","count":21,"jobs":[{"id":"j_9620f6c4561ad964","title":"2027년 프로그램 강사 모집 (주간·야간·실버요가 등 27개반 16명)","org":"창원시 의창구 의창동 주민자치센터","sido":"경남","sigungu":"창원시 의창구","pay":null,"schedule":"주간 A 화·목 08:50 / B 화·목 10:00 / C 금 12:20 · 야간 A·B 월·수·금 18:50·19:50 · 실버 A·B·C 08:50·10:00·11:10","deadline":"2026-12-17","dday":0,"url":"https://www.changwon.go.kr/cwportal/10310/10438/10439.web?amode=view&not_ancmt_mgt_no=214822&section=gosi","source":"창원시","tags":["요가","실버요가","주민자치센터"]},{"id":"j_14bc4dd86624e2f8","title":"2027년 프로그램 도급강사 공개경쟁모집 공고 (요가·플라잉요가·바레·필라테스)","org":"창원시설공단 내서스포츠센터","sido":"경남","sigungu":"창원시","pay":null,"schedule":"요가 월·수·금 11:00~11:50 / 화·목 11:00~11:50, 화·목 20:00~21:50 · 플라잉요가 3명 · 총 44명 모집","deadline":"2026-12-17","dday":0,"url":"https://www.cwsisul.or.kr/bbs/board.php?bo_table=sub06_04_04&wr_id=1724","source":"창원시설공단","tags":["요가","플라잉요가","필라테스","바레","도급강사"]},{"id":"j_c9b91f5419f6dea4","title":"2027년 프로그램 강사 모집 (요가 A·B·야간반 / 19개 프로그램 15명)","org":"창원시 의창구 북면 주민자치센터","sido":"경남","sigungu":"창원시 의창구","pay":null,"schedule":"요가 A 월·수·금 09:30 / B 10:40 / 야간반 월·수·금 19:50~20:50 · 면접 12-21, 합격발표 12-23","deadline":"2026-12-18","dday":1,"url":"https://www.changwon.go.kr/cwportal/10310/10438/10439.web?amode=view&not_ancmt_mgt_no=215032&section=gosi","source":"창원시","tags":["요가","주민자치센터"]},{"id":"j_c1cf47595076621d","title":"2027년 건강생활지원사업 슬로우필라테스 강사 채용","org":"부산 중구노인복지관 분관","sido":"부산","sigungu":"중구","pay":"시간당 40,000원","schedule":"매주 목요일 13:00~14:00 · 2027-01-04~12-24 · 1명","deadline":"2026-12-18","dday":1,"url":"https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=KF11272611250001","source":"고용24","tags":["필라테스","슬로우필라테스","노인복지관"]},{"id":"j_14ba0f4133b3806d","title":"2027년 도급강사 모집 공고 (요가·플라잉요가)","org":"창원시설공단 마산회원체육센터","sido":"경남","sigungu":"창원시 마산회원구","pay":null,"schedule":null,"deadline":"2026-12-21","dday":4,"url":"https://www.cwsisul.or.kr/bbs/board.php?bo_table=sub06_04_04&wr_id=1752","source":"창원시설공단","tags":["요가","플라잉요가","도급강사"]},{"id":"j_963c198fc1fa9d4b","title":"2027년 프로그램 강사 공개모집 공고 (스트레칭요가 오전·저녁)","org":"부산 강서구 여성센터","sido":"부산","sigungu":"강서구","pay":null,"schedule":"스트레칭요가 오전반·저녁반","deadline":"2026-12-23","dday":6,"url":"https://eminwon.bsgangseo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=41866&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01,04,05&list_gubun=A","source":"부산 강서구","tags":["요가","스트레칭요가","여성센터"]},{"id":"j_0b452a969d416e46","title":"2027년 외래강사 채용 재공고 (요가 A·B)","org":"김해시서부장애인종합복지관","sido":"경남","sigungu":"김해시","pay":null,"schedule":null,"deadline":"2026-12-24","dday":7,"url":"https://www.ghwf.or.kr/00085.web?amode=view&idx=219095&gcode=1013","source":"김해시복지재단","tags":["요가","외래강사"]},{"id":"j_fb3925cc1a23ad48","title":"2027년 노년사회화교육 강사 모집 공고 (요가 초급반·중급반 / 56강좌)","org":"마산회원노인종합복지관","sido":"경남","sigungu":"창원시 마산회원구","pay":"1시간 30,000원 (2시간 45,000원)","schedule":"초급반 월·금 09:00~09:50 / 중급반 월·수 14:00~14:50 · 활동 2027-02-01~12-17","deadline":"2026-12-24","dday":7,"url":"https://www.mhswc.or.kr/bbs/board.php?bo_table=05_01&wr_id=1099","source":"마산회원노인종합복지관","tags":["요가","노년사회화교육"]},{"id":"j_34f6a7ebf6ea68e7","title":"2027년 외래강사 추가 채용 공고 (필라테스 A·B반)","org":"(재)김해시복지재단 김해시여성센터","sido":"경남","sigungu":"김해시","pay":null,"schedule":null,"deadline":"2026-12-28","dday":11,"url":"https://www.ghwf.or.kr/00085.web?amode=view&idx=219098&gcode=1013","source":"김해시복지재단","tags":["필라테스","외래강사"]},{"id":"j_b64f143a62e63b78","title":"2026년 학산공원국민체육센터 GX 프로그램 강사(명상) 위촉공고(변경)","org":null,"sido":"경북","sigungu":"포항시","pay":null,"schedule":null,"deadline":"2026-12-31","dday":14,"url":"https://iljarion.com/job/2026%eb%85%84-%ed%95%99%ec%82%b0%ea%b3%b5%ec%9b%90%ea%b5%ad%eb%af%bc%ec%b2%b4%ec%9c%a1%ec%84%bc%ed%84%b0-gx-%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ea%b0%95%ec%82%ac%eb%aa%85%ec%83%81-%ec%9c%84","source":"일자리온","tags":["명상"]},{"id":"j_aa3ae3b677dcbbfa","title":"2027년 울산 북구 염포동 주민자치센터 프로그램 강사 모집공고","org":"울산 북구","sido":"울산","sigungu":"북구","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/2027%eb%85%84-%ec%9a%b8%ec%82%b0-%eb%b6%81%ea%b5%ac-%ec%97%bc%ed%8f%ac%eb%8f%99-%ec%a3%bc%eb%af%bc%ec%9e%90%ec%b9%98%ec%84%bc%ed%84%b0-%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ea%b0%95%ec%82%ac-%eb%aa%a8","source":"일자리온","tags":["종목확인"]},{"id":"j_57c81d7e5b49fd0","title":"2027년 가락동 주민자치회 프로그램 강사 모집 공고","org":"부산 강서구","sido":"부산","sigungu":"강서구","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/2027%eb%85%84-%ea%b0%80%eb%9d%bd%eb%8f%99-%ec%a3%bc%eb%af%bc%ec%9e%90%ec%b9%98%ed%9a%8c-%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ea%b0%95%ec%82%ac-%eb%aa%a8%ec%a7%91-%ea%b3%b5%ea%b3%a0","source":"일자리온","tags":["종목확인"]},{"id":"j_f244dda49bdb612e","title":"2027년 대저2동 주민자치 프로그램 강사 모집 공고","org":"부산 강서구","sido":"부산","sigungu":"강서구","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/2027%eb%85%84-%eb%8c%80%ec%a0%802%eb%8f%99-%ec%a3%bc%eb%af%bc%ec%9e%90%ec%b9%98-%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ea%b0%95%ec%82%ac-%eb%aa%a8%ec%a7%91-%ea%b3%b5%ea%b3%a0","source":"일자리온","tags":["종목확인"]},{"id":"j_c26f040ffc73c92b","title":"2027년 상반기 명지1동 주민자치프로그램 강사 모집 공고","org":"부산 강서구","sido":"부산","sigungu":"강서구","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/2027%eb%85%84-%ec%83%81%eb%b0%98%ea%b8%b0-%eb%aa%85%ec%a7%801%eb%8f%99-%ec%a3%bc%eb%af%bc%ec%9e%90%ec%b9%98%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ea%b0%95%ec%82%ac-%eb%aa%a8%ec%a7%91-%ea%b3%b5%ea%b3%a0","source":"일자리온","tags":["종목확인"]},{"id":"j_cd2fdae8ba18b726","title":"2027년 울산 북구 염포동 주민자치센터 특강프로그램 강사 모집공고","org":"울산 북구","sido":"울산","sigungu":"북구","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/2027%eb%85%84-%ec%9a%b8%ec%82%b0-%eb%b6%81%ea%b5%ac-%ec%97%bc%ed%8f%ac%eb%8f%99-%ec%a3%bc%eb%af%bc%ec%9e%90%ec%b9%98%ec%84%bc%ed%84%b0-%ed%8a%b9%ea%b0%95%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ea%b0%95","source":"일자리온","tags":["종목확인"]},{"id":"j_c92b1d338e547f0f","title":"2027년 명지2동 주민자치 프로그램 강사 모집 공고","org":"부산 강서구","sido":"부산","sigungu":"강서구","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/2027%eb%85%84-%eb%aa%85%ec%a7%802%eb%8f%99-%ec%a3%bc%eb%af%bc%ec%9e%90%ec%b9%98-%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ea%b0%95%ec%82%ac-%eb%aa%a8%ec%a7%91-%ea%b3%b5%ea%b3%a0","source":"일자리온","tags":["종목확인"]},{"id":"j_47f69f2d735477b9","title":"2027년 상반기 신호동 주민자치프로그램 강사 모집 공고","org":"부산 강서구","sido":"부산","sigungu":"강서구","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/2027%eb%85%84-%ec%83%81%eb%b0%98%ea%b8%b0-%ec%8b%a0%ed%98%b8%eb%8f%99-%ec%a3%bc%eb%af%bc%ec%9e%90%ec%b9%98%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ea%b0%95%ec%82%ac-%eb%aa%a8%ec%a7%91-%ea%b3%b5%ea%b3%a0","source":"일자리온","tags":["종목확인"]},{"id":"j_95329d40a86bad6e","title":"공공체육시설(동부체육센터) 스포츠강사 모집공고 알림","org":"울산 동구","sido":"울산","sigungu":"동구","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/%ea%b3%b5%ea%b3%b5%ec%b2%b4%ec%9c%a1%ec%8b%9c%ec%84%a4%eb%8f%99%eb%b6%80%ec%b2%b4%ec%9c%a1%ec%84%bc%ed%84%b0-%ec%8a%a4%ed%8f%ac%ec%b8%a0%ea%b0%95%ec%82%ac-%eb%aa%a8%ec%a7%91%ea%b3%b5%ea%b3%a0","source":"일자리온","tags":["종목확인"]},{"id":"j_1ea6dc2ebe30aaa4","title":"2027년 상반기 비인면 주민자치센터 프로그램 요가 강사 모집 공고","org":"충남 서천군","sido":"충남","sigungu":"서천군","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://iljarion.com/job/2027%eb%85%84-%ec%83%81%eb%b0%98%ea%b8%b0-%eb%b9%84%ec%9d%b8%eb%a9%b4-%ec%a3%bc%eb%af%bc%ec%9e%90%ec%b9%98%ec%84%bc%ed%84%b0-%ed%94%84%eb%a1%9c%ea%b7%b8%eb%9e%a8-%ec%9a%94%ea%b0%80-%ea%b0%95%ec%82%ac","source":"일자리온","tags":["요가"]},{"id":"j_96bf591519381989","title":"[성산스포츠센터] 2027년 프로그램 도급강사 경력경쟁모집 공고","org":"창원시설공단","sido":"경남","sigungu":"창원시","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://www.cwsisul.or.kr/bbs/board.php?bo_table=sub06_04_04&wr_id=1738","source":"창원시설공단","tags":["종목확인"]},{"id":"j_14b7d0aab332684a","title":"[의창스포츠센터] 2027년 프로그램 도급강사 공개 모집 공고","org":"창원시설공단","sido":"경남","sigungu":"창원시","pay":null,"schedule":null,"deadline":null,"dday":null,"url":"https://www.cwsisul.or.kr/bbs/board.php?bo_table=sub06_04_04&wr_id=1748","source":"창원시설공단","tags":["종목확인"]}]};
+  var JOBS = [];
+  var jobRegions = {};
+  var jobState = { sido: '', sigungu: '', q: '' };
+  var jobSaved = readJSON(K_JOB_REGION, null);
+
+  function jobSetData(list) {
+    JOBS = (Array.isArray(list) ? list : []).slice();
+    JOBS.sort(function (a, b) {
+      if (!a.deadline && !b.deadline) return 0;
+      if (!a.deadline) return 1;
+      if (!b.deadline) return -1;
+      return a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : 0;
+    });
+    jobRegions = {};
+    JOBS.forEach(function (j) {
+      var s = j.sido || '기타';
+      if (!jobRegions[s]) jobRegions[s] = [];
+      if (j.sigungu && jobRegions[s].indexOf(j.sigungu) === -1) jobRegions[s].push(j.sigungu);
+    });
+    Object.keys(jobRegions).forEach(function (s) {
+      jobRegions[s].sort(function (a, b) { return String(a).localeCompare(String(b), 'ko'); });
+    });
+    jobNormalizeSaved();
+  }
+
+  function jobNormalizeSaved() {
+    if (!jobSaved || !jobSaved.sido) { if (jobSaved) jobSaved = null; return; }
+    var s = JOB_LEGACY_SIDO[jobSaved.sido] || jobSaved.sido;
+    var sg = jobSaved.sigungu || '';
+    if (!jobRegions[s]) {
+      jobSaved = null;
+      try { localStorage.removeItem(K_JOB_REGION); } catch (e) {}
+      return;
+    }
+    var changed = (s !== jobSaved.sido);
+    if (sg && jobRegions[s].indexOf(sg) === -1) { sg = ''; changed = true; }
+    if (changed) {
+      jobSaved = { sido: s, sigungu: sg, savedAt: jobSaved.savedAt || new Date().toISOString() };
+      writeJSON(K_JOB_REGION, jobSaved);
+    } else {
+      jobSaved.sido = s;
+      jobSaved.sigungu = sg;
+    }
+  }
+
+  function jobSidoList() {
+    return Object.keys(jobRegions).sort(function (a, b) {
+      var ia = JOB_SIDO_ORDER.indexOf(a), ib = JOB_SIDO_ORDER.indexOf(b);
+      if (ia === -1) ia = 100;
+      if (ib === -1) ib = 100;
+      return ia - ib || String(a).localeCompare(String(b), 'ko');
+    });
+  }
+
+  function jobFillSido() {
+    var sel = $('jobSido'); if (!sel) return;
+    sel.innerHTML = '<option value="">시·도 전체</option>' + jobSidoList().map(function (s) {
+      return '<option value="' + yEsc(s) + '">' + yEsc(s) + '</option>';
+    }).join('');
+  }
+
+  function jobFillSigungu(sido, keep) {
+    var sel = $('jobSigungu'); if (!sel) return;
+    var list = jobRegions[sido] || [];
+    sel.innerHTML = '<option value="">시·군·구 전체</option>' + list.map(function (s) {
+      return '<option value="' + yEsc(s) + '">' + yEsc(s) + '</option>';
+    }).join('');
+    sel.value = (keep && list.indexOf(keep) !== -1) ? keep : '';
+    sel.disabled = !list.length;
+  }
+
+  function jobRefreshFilterUI() {
+    jobFillSido();
+    if (jobState.sido && !jobRegions[jobState.sido]) { jobState.sido = ''; jobState.sigungu = ''; }
+    if ($('jobSido')) $('jobSido').value = jobState.sido || '';
+    jobFillSigungu(jobState.sido || '', jobState.sigungu || '');
+    jobState.sigungu = $('jobSigungu') ? ($('jobSigungu').value || '') : '';
+  }
+
+  function jobDday(deadline) {
+    if (!deadline) return { txt: '마감 확인', cls: '' };
+    var d = yParse(deadline); d.setHours(0, 0, 0, 0);
+    var diff = Math.round((d - yToday()) / 86400000);
+    if (diff === 0) return { txt: 'D-DAY', cls: 'urgent' };
+    if (diff < 0) return { txt: '마감', cls: '' };
+    return { txt: 'D-' + diff, cls: diff <= 7 ? 'urgent' : diff <= 14 ? 'soon' : '' };
+  }
+
+  function jobCardHtml(j) {
+    var dd = jobDday(j.deadline);
+    var allTags = j.tags || [];
+    var isCheck = allTags.indexOf('종목확인') !== -1;
+    var tags = allTags.filter(function (t) { return t !== '종목확인'; });
+    var meta = '<span>' + yEsc(j.sido || '') + (j.sigungu ? ' <b>' + yEsc(j.sigungu) + '</b>' : '') + '</span>';
+    if (j.pay) meta += '<span><b>' + yEsc(j.pay) + '</b></span>';
+    if (j.schedule) meta += '<span>' + yEsc(j.schedule) + '</span>';
+    meta += '<span>' + (j.deadline ? ('마감 ' + yEsc(String(j.deadline).slice(5).replace('-', '.'))) : '마감일 원문 확인') + '</span>';
+    var url = /^https?:\/\//i.test(j.url || '') ? j.url : '';
+    var foot = '';
+    if (isCheck || tags.length || url) {
+      foot = '<div class="job-foot"><div class="job-tags">'
+        + (isCheck ? '<span class="job-check">종목확인</span>' : '')
+        + tags.map(function (t) { return '<span class="job-tag">#' + yEsc(t) + '</span>'; }).join('')
+        + '</div>'
+        + (url ? '<a class="job-link" href="' + yEsc(url) + '" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>' : '')
+        + '</div>';
+    }
+    return '<article class="job-card">'
+      + '<div class="job-top"><div>'
+      + '<div class="job-org">' + yEsc(j.org || j.source || '공고') + '</div>'
+      + '<h3 class="job-title">' + yEsc(j.title) + '</h3></div>'
+      + '<span class="job-dday ' + dd.cls + '">' + dd.txt + '</span></div>'
+      + '<div class="job-meta">' + meta + '</div>'
+      + foot
+      + '</article>';
+  }
+
+  function jobLockedHtml(j) {
+    return '<article class="job-card job-locked" aria-label="잠긴 공고">'
+      + '<div class="job-lock-blur" aria-hidden="true">'
+      + '<div class="job-org">' + yEsc(j.org || j.source || '공고') + '</div>'
+      + '<h3 class="job-title">' + yEsc(j.title) + '</h3>'
+      + '<div class="job-meta"><span>' + yEsc(j.sido || '') + ' <b>' + yEsc(j.sigungu || '') + '</b></span>'
+      + (j.schedule ? '<span>' + yEsc(j.schedule) + '</span>' : '') + '</div>'
+      + '</div>'
+      + '<div class="job-lock-cover">'
+      + '<div class="job-lock-txt">🔒 공고 전체 보기 · 올인원/공고 이용권 필요</div>'
+      + '<button class="job-lock-btn" type="button" data-open-pass="1">이용권 입력</button>'
+      + '</div></article>';
+  }
+
+  function jobFilteredRows() {
+    var q = jobState.q.trim().toLowerCase();
+    return JOBS.filter(function (j) {
+      if (jobState.sido && j.sido !== jobState.sido) return false;
+      if (jobState.sigungu && j.sigungu !== jobState.sigungu) return false;
+      if (!q) return true;
+      var hay = [j.org, j.title, j.sido, j.sigungu, (j.tags || []).join(' '), j.schedule, j.source, j.pay]
+        .filter(Boolean).join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }).sort(function (a, b) {
+      if (!a.deadline && !b.deadline) return 0;
+      if (!a.deadline) return 1;
+      if (!b.deadline) return -1;
+      return a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : 0;
+    });
+  }
+
+  function jobRender() {
+    var list = $('jobList'); if (!list) return;
+    var rows = jobFilteredRows();
+    var saved = $('jobSavedRegion');
+    if (saved) saved.textContent = (jobSaved && jobSaved.sido) ? ('저장됨 · ' + jobSaved.sido + (jobSaved.sigungu ? ' ' + jobSaved.sigungu : '')) : '저장된 지역 없음';
+
+    if (!rows.length) {
+      list.innerHTML = '<div class="job-empty">조건에 맞는 공고가 없어요.<br>지역이나 키워드를 바꿔 보세요.</div>';
+      return;
+    }
+    var pass = isPass();
+    var html = '';
+    if (!pass) {
+      html += '<div class="job-free-note"><span>무료 체험 · 맨 위 1건만 열람할 수 있어요</span><b>' + rows.length + '건 중 1건</b></div>';
+    }
+    rows.forEach(function (j, idx) {
+      if (!pass && idx >= 1) html += jobLockedHtml(j);
+      else html += jobCardHtml(j);
+    });
+    list.innerHTML = html;
+  }
+
+  function jobInit() {
+    jobSetData(JOB_FALLBACK && JOB_FALLBACK.jobs ? JOB_FALLBACK.jobs : []);
+    if (jobSaved && jobSaved.sido && jobRegions[jobSaved.sido]) {
+      jobState.sido = jobSaved.sido;
+      jobState.sigungu = jobSaved.sigungu || '';
+    }
+    jobRefreshFilterUI();
+    jobRender();
+  }
+
+  function jobLoadLive() {
+    if (typeof fetch !== 'function') return;
+    var controller = null;
+    try { controller = typeof AbortController !== 'undefined' ? new AbortController() : null; } catch (e) { controller = null; }
+    var timer = setTimeout(function () { if (controller) { try { controller.abort(); } catch (e) {} } }, 7000);
+    fetch(JOBS_API_URL, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res && res.ok ? res.json() : null;
+    }).then(function (data) {
+      clearTimeout(timer);
+      var incoming = data && Array.isArray(data.jobs) ? data.jobs : null;
+      if (!incoming || !incoming.length) return;
+      jobSetData(incoming);
+      if (!jobState.sido && !jobState.sigungu && jobSaved && jobSaved.sido) {
+        jobState.sido = jobSaved.sido;
+        jobState.sigungu = jobSaved.sigungu || '';
+      }
+      jobRefreshFilterUI();
+      jobRender();
+      homeRender();
+    }).catch(function () { clearTimeout(timer); });
+  }
+
+  function jobOpenPass() {
+    try {
+      if (typeof openUpgrade === 'function') openUpgrade('jobs');
+    } catch (e) {}
+  }
+
+  if ($('jobSido')) {
+    $('jobSido').addEventListener('change', function () {
+      jobState.sido = this.value;
+      jobFillSigungu(jobState.sido, '');
+      jobState.sigungu = '';
+      jobRender();
+    });
+  }
+  if ($('jobSigungu')) {
+    $('jobSigungu').addEventListener('change', function () {
+      jobState.sigungu = this.value;
+      jobRender();
+    });
+  }
+  if ($('jobSearch')) {
+    $('jobSearch').addEventListener('input', function () {
+      jobState.q = this.value;
+      var c = $('jobSearchClear');
+      if (c) c.classList.toggle('show', !!this.value);
+      jobRender();
+    });
+  }
+  if ($('jobSearchClear')) {
+    $('jobSearchClear').addEventListener('click', function () {
+      jobState.q = '';
+      if ($('jobSearch')) $('jobSearch').value = '';
+      this.classList.remove('show');
+      jobRender();
+    });
+  }
+  if ($('jobSaveRegion')) {
+    $('jobSaveRegion').addEventListener('click', function () {
+      if (!jobState.sido) { toast('시·도를 먼저 골라 주세요'); return; }
+      jobSaved = { sido: jobState.sido, sigungu: jobState.sigungu || '', savedAt: new Date().toISOString() };
+      writeJSON(K_JOB_REGION, jobSaved);
+      jobRender();
+      homeRender();
+      toast(jobSaved.sido + (jobSaved.sigungu ? ' ' + jobSaved.sigungu : '') + ' 공고를 기본으로 볼게요');
+    });
+  }
+  if ($('jobList')) {
+    $('jobList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-open-pass]');
+      if (!b) return;
+      jobOpenPass();
+    });
+  }
+
+  /* =========================================================
+     🏠 홈 대시보드
+     ========================================================= */
+  function homeRegionLabel() {
+    if (!jobSaved || !jobSaved.sido) return '전체 지역';
+    return jobSaved.sigungu ? jobSaved.sigungu : jobSaved.sido;
+  }
+
+  function homeJobCount() {
+    return JOBS.filter(function (j) {
+      if (jobSaved && jobSaved.sido) {
+        if (j.sido !== jobSaved.sido) return false;
+        if (jobSaved.sigungu && j.sigungu !== jobSaved.sigungu) return false;
+      }
+      return jobDday(j.deadline).txt !== '마감';
+    }).length;
+  }
+
+  function homeTodayInfo() {
+    var k = yKey(yToday());
+    var n = nbNote(k);
+    var seqs = nbSeqList();
+    var names = (n.seqIds || []).map(function (id) {
+      var s = null;
+      seqs.forEach(function (x) { if (x.id === id) s = x; });
+      return s ? (s.title || '제목 없음') : '';
+    }).filter(function (x) { return !!x; });
+    return { center: String(n.center || '').trim(), names: names, any: nbHasContent(k) };
+  }
+
+  function homeMonthInfo() {
+    var d = yToday();
+    var prefix = d.getFullYear() + '-' + yPad(d.getMonth() + 1) + '-';
+    var total = 0, count = 0;
+    Object.keys(stData.entries).forEach(function (k) {
+      if (k.indexOf(prefix) !== 0) return;
+      stEntries(k).forEach(function (e) { total += Number(e.amount) || 0; count += 1; });
+    });
+    return { total: total, count: count };
+  }
+
+  function homeLicense() {
+    var badge = $('homeLicenseBadge'), text = $('homeLicenseText');
+    if (!badge || !text) return;
+    var pass = isPass();
+    badge.classList.toggle('pro', pass);
+    if (pass) {
+      var exp = '';
+      try { exp = typeof fmtExpiry === 'function' ? fmtExpiry(licenseExpires) : ''; } catch (e) { exp = ''; }
+      text.textContent = '👑 올인원 이용 중' + (exp ? ' · ~' + exp : '');
+    } else {
+      text.textContent = '무료 체험 중';
+    }
+  }
+
+  function homeRender() {
+    var d = yToday();
+    var dow = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    if ($('homeDate')) $('homeDate').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + dow + '요일';
+    homeLicense();
+
+    var tc = homeTodayInfo();
+    var tv = $('hsToday'), tm = $('hsTodayMeta');
+    if (tv) {
+      tv.classList.remove('empty');
+      if (tc.center) tv.textContent = tc.center;
+      else if (tc.names.length) tv.textContent = tc.names[0];
+      else if (tc.any) tv.textContent = '메모만 적힌 날';
+      else { tv.textContent = '오늘 기록 없음 · 눌러서 적기'; tv.classList.add('empty'); }
+    }
+    if (tm) {
+      if (tc.center && tc.names.length) tm.textContent = '시퀀스 ' + tc.names.length + '개';
+      else if (tc.center) tm.textContent = '시퀀스 미연결';
+      else if (tc.names.length) tm.textContent = tc.names.length > 1 ? '시퀀스 ' + tc.names.length + '개' : '오늘 수업';
+      else if (tc.any) tm.textContent = '눌러서 보기';
+      else tm.textContent = '';
+    }
+
+    var mo = homeMonthInfo();
+    if ($('hsSettle')) $('hsSettle').textContent = yNum(mo.total) + '원';
+    if ($('hsSettleMeta')) $('hsSettleMeta').textContent = mo.count ? mo.count + '회 수업' : '기록 없음';
+
+    if ($('hsJobs')) $('hsJobs').textContent = homeJobCount() + '건';
+    if ($('hsJobsMeta')) $('hsJobsMeta').textContent = homeRegionLabel();
+
+    if ($('homeBonusCta')) $('homeBonusCta').textContent = isPass() ? '열기 →' : '🔒 올인원 구매 시 무료 제공 (샘플 보기)';
+  }
+
+  if ($('view-home')) {
+    $('view-home').addEventListener('click', function (e) {
+      var t = e.target.closest('[data-go]');
+      if (!t) return;
+      var go = t.getAttribute('data-go');
+      if (t.getAttribute('data-today') === '1') {
+        var td = yToday();
+        nbViewDate = new Date(td.getFullYear(), td.getMonth(), 1);
+        nbSel = yKey(td);
+        stViewDate = new Date(td.getFullYear(), td.getMonth(), 1);
+        stSel = yKey(td);
+      }
+      switchTab(go);
+    });
+  }
+  if ($('homeLicenseBtn')) $('homeLicenseBtn').addEventListener('click', function () { openPass(); });
+  if ($('arHomeBtn')) $('arHomeBtn').addEventListener('click', function () { switchTab('home'); });
+
+  /* ---------- 이용권 상태가 바뀌면 아로마 탭 다시 그리기 ---------- */
+  try {
+    if (typeof window.refreshLicenseUI === 'function') {
+      var _refreshLicenseUI = window.refreshLicenseUI;
+      window.refreshLicenseUI = function () {
+        var r = _refreshLicenseUI.apply(this, arguments);
+        try { arRender(); } catch (e) {}
+        try { jobRender(); } catch (e) {}
+        try { homeRender(); } catch (e) {}
+        return r;
+      };
+    }
+  } catch (e) {}
+
+  /* ---------- 시작 ---------- */
+  jobInit();
+  arRender();
+  nbRender();
+  stRender();
+  homeRender();
+  jobLoadLive();
+
+  var startTab = 'home';
+  try { startTab = sessionStorage.getItem(TAB_KEY) || 'home'; } catch (e) {}
+  switchTab(startTab, true);
+})();
+</script>
+<script>
 // ---- PWA (홈 화면 설치 · 오프라인 실행 · 새 버전 자동 반영) ----
 if ('serviceWorker' in navigator) {
   const hadController = !!navigator.serviceWorker.controller;
