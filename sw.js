@@ -1,5 +1,5 @@
 /* 옐리 요가 시퀀스 빌더 오프라인 캐시 */
-const CACHE = 'yelli-sequence-builder-v1';
+const CACHE = 'yelli-sequence-builder-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -36,21 +36,34 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(req)
+  // 페이지(HTML)는 네트워크 우선: 새로 배포한 버전이 바로 보이게 하고,
+  // 인터넷이 없을 때만 캐시로 연다.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
         .then((res) => {
-          if (res && res.ok && res.type === 'basic') {
+          if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(req, copy));
+            caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
           }
           return res;
         })
-        .catch(() => {
-          if (req.mode === 'navigate') return caches.match('./index.html');
-          throw new Error('offline');
-        });
+        .catch(() => caches.match('./index.html', { ignoreSearch: true }))
+    );
+    return;
+  }
+
+  // 그림·아이콘 등 정적 파일은 캐시 우선
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      });
     })
   );
 });

@@ -5,43 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>옐리 요가 시퀀스 빌더</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#8D73A8">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="옐리 시퀀스">
+<meta name="description" content="옐리 아사나 158종 · 7포지션으로 수업 시퀀스를 짜고 4:5 카드로 저장하는 요가 시퀀스 빌더">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웰니스요가협회">
+<meta property="og:title" content="옐리 요가 시퀀스 빌더">
+<meta property="og:description" content="옐리 아사나 158종 · 7포지션 · 4:5 수업 카드 저장">
+<meta property="og:image" content="https://wellness-yoga-association.github.io/sequence/icon-512.png">
+<meta property="og:url" content="https://wellness-yoga-association.github.io/sequence/">
+<meta name="twitter:card" content="summary">
 <style>
   :root {
     --bg: #FAF7F2;
     --surface: #FFFFFF;
-    --surface-soft: #F3EEE6;
-    --ink: #2C2724;
-    --ink-muted: #766D65;
-    --lavender: #8D73A8;
+    --surface-soft: #F1ECE4;
+    --ink: #1F1B18;
+    --ink-muted: #5C544D;
+    --lavender: #6D528C;
     --lavender-soft: #EFEAF5;
-    --lavender-deep: #6E548B;
-    --sage: #4F6B4E;
+    --lavender-deep: #533B6E;
+    --btn-primary-text: #FFFFFF;
+    --sage: #3D5A3C;
     --sage-soft: #EBF1EA;
-    --border: #E8E1D8;
-    --danger: #C0564B;
+    --border: #E4DDD3;
+    --danger: #B8453A;
     --radius: 16px;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1B1918;
-      --surface: #252220;
-      --surface-soft: #2E2A27;
-      --ink: #F3EFEA;
-      --ink-muted: #A99F95;
-      --lavender: #A78EC2;
-      --lavender-soft: #31293A;
-      --lavender-deep: #C4AFE0;
-      --sage: #8FB08E;
-      --sage-soft: #253025;
+      --bg: #141312;
+      --surface: #1E1C1A;
+      --surface-soft: #292623;
+      --ink: #F5F2ED;
+      --ink-muted: #BEB5AB;
+      --lavender: #B89FD4;
+      --lavender-soft: #2F2638;
+      --lavender-deep: #D8C6EE;
+      --btn-primary-text: #18131E;
+      --sage: #9DC09C;
+      --sage-soft: #222D22;
       --border: #38332E;
-      --danger: #E07A6E;
+      --danger: #EA857A;
     }
   }
 
@@ -50,62 +62,83 @@
   html, body {
     margin: 0;
     padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     line-height: 1.45;
   }
 
   .app {
     max-width: 1040px;
+    width: 100%;
     margin: 0 auto;
-    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+    padding: 14px 12px calc(32px + env(safe-area-inset-bottom));
+    overflow-x: clip;
+  }
+
+  @media (min-width: 520px) {
+    .app { padding: 18px 16px calc(36px + env(safe-area-inset-bottom)); }
   }
 
   .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 14px;
+    gap: 8px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 18px;
+    margin-bottom: 14px;
+    min-width: 0;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     min-width: 0;
+    flex: 1;
   }
 
   .brand-thumb {
-    width: 38px;
-    height: 42px;
-    border-radius: 12px;
+    width: 34px;
+    height: 38px;
+    border-radius: 10px;
     background-color: var(--lavender-soft);
     background-repeat: no-repeat;
     border: 1px solid var(--border);
     flex-shrink: 0;
   }
 
+  .brand > div {
+    min-width: 0;
+    flex: 1;
+  }
+
   .brand h1 {
     margin: 0;
-    font-family: 'Hahmlet', 'Pretendard', serif;
-    font-size: 1.15rem;
+    font-family: inherit;
+    font-size: 1.02rem;
     font-weight: 700;
     letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .brand p {
-    margin: 2px 0 0;
-    font-size: 0.78rem;
+    margin: 1px 0 0;
+    font-size: 0.72rem;
     color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .header-actions {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
   }
 
@@ -114,17 +147,25 @@
     background: var(--surface);
     color: var(--ink);
     font-family: inherit;
-    font-size: 0.84rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    padding: 9px 13px;
-    border-radius: 12px;
+    padding: 8px 11px;
+    border-radius: 11px;
     cursor: pointer;
     text-decoration: none;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  @media (min-width: 520px) {
+    .btn { font-size: 0.84rem; padding: 9px 13px; border-radius: 12px; }
+    .brand h1 { font-size: 1.12rem; }
+    .brand p { font-size: 0.78rem; }
+    .brand-thumb { width: 38px; height: 42px; border-radius: 12px; }
   }
 
   .btn:active { transform: scale(0.97); }
@@ -132,7 +173,7 @@
   .btn-primary {
     background: var(--lavender);
     border-color: var(--lavender);
-    color: #fff;
+    color: var(--btn-primary-text);
   }
 
   .btn-soft {
@@ -143,14 +184,19 @@
 
   .layout {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .layout > div {
+    min-width: 0;
   }
 
   @media (min-width: 820px) {
     .layout {
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       align-items: start;
+      gap: 18px;
     }
   }
 
@@ -158,8 +204,12 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 14px 12px;
     min-width: 0;
+  }
+
+  @media (min-width: 520px) {
+    .panel { padding: 16px; }
   }
 
   .section-head {
@@ -264,20 +314,27 @@
   .tab.active {
     background: var(--lavender);
     border-color: var(--lavender);
-    color: #fff;
+    color: var(--btn-primary-text);
   }
   .tab.active .tab-count { opacity: 0.85; }
 
   /* ---- 아사나 팔레트 ---- */
   .palette-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
     max-height: 58vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding: 2px 2px 4px;
+    padding: 2px 1px 4px;
     min-width: 0;
+  }
+
+  @media (min-width: 520px) {
+    .palette-grid {
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+    }
   }
 
   .pose-chip {
@@ -360,20 +417,21 @@
   .seq-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 10px;
+    padding: 9px 8px;
+    min-width: 0;
   }
 
   .seq-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
     background: var(--lavender-soft);
     color: var(--lavender-deep);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -382,8 +440,8 @@
   }
 
   .seq-img {
-    width: 46px;
-    height: 58px;
+    width: 42px;
+    height: 52px;
     border-radius: 10px;
     background-color: #FAF7F2;
     background-repeat: no-repeat;
@@ -428,7 +486,7 @@
     border-radius: 8px;
     outline: none;
   }
-  .mini-input.dur { width: 72px; }
+  .mini-input.dur { width: 58px; }
   .mini-input.cue { flex: 1; min-width: 0; }
 
   .seq-btns {
@@ -521,6 +579,358 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+  .seq-order-select {
+    width: 34px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-align: center;
+    text-align-last: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0 2px;
+  }
+  .seq-img, .seq-title-row { cursor: pointer; }
+  .pose-chip { position: relative; }
+  .pose-info-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    opacity: 0.85;
+  }
+  .pose-info-btn:hover { color: var(--accent); border-color: var(--accent); opacity: 1; }
+  .pose-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 13, 24, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 90;
+  }
+  .pose-modal-backdrop.open { display: flex; }
+  .pose-modal {
+    width: 100%;
+    max-width: 380px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  }
+  .pose-modal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .pose-modal-pos {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .pose-modal-title { font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
+  .pose-modal-sub { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+  .pose-modal-close {
+    width: 30px; height: 30px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    font-size: 1rem; cursor: pointer; flex-shrink: 0;
+  }
+  .pose-modal-img-wrap {
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--bg);
+    background-repeat: no-repeat;
+    border: 1px solid var(--border);
+  }
+  .pose-modal-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .pose-modal-box strong { color: var(--accent); font-size: 0.76rem; display: block; margin-bottom: 2px; }
+  .pose-modal-edit { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .pose-modal-edit label { font-size: 0.75rem; font-weight: 700; color: var(--ink-muted); display: flex; flex-direction: column; gap: 4px; }
+  .pose-modal-edit input, .pose-modal-edit select {
+    width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    border-radius: 10px; padding: 8px 10px; font-family: inherit; font-size: 0.85rem;
+  }
+  .pose-modal-btn {
+    width: 100%; border: 0; border-radius: 12px; padding: 11px;
+    background: var(--accent); color: var(--on-accent, #fff);
+    font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  }
+  .interactive-frame {
+    background: #F6F0FA;
+    color: #261D30;
+    padding: 16px 14px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ic-head { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(111, 79, 145, 0.16); }
+  .ic-title { font-size: 1rem; font-weight: 800; color: #261D30; line-height: 1.25; }
+  .ic-sub { font-size: 0.75rem; color: #6E5D7E; margin-top: 2px; }
+  .ic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1;
+    align-content: start;
+  }
+  .ic-tile {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid rgba(111, 79, 145, 0.16);
+    border-radius: 12px;
+    padding: 6px 5px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .ic-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .ic-tile-num {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #6F4F91;
+    background: #EFE7F7;
+    border-radius: 999px;
+    padding: 1px 6px;
+    line-height: 1.3;
+  }
+  .ic-tile-moves {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    display: flex;
+    gap: 2px;
+  }
+  .ic-mv {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    border: 1px solid rgba(111, 79, 145, 0.22);
+    background: rgba(255, 255, 255, 0.92);
+    color: #4A385E;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ic-mv:disabled { opacity: 0.3; cursor: default; }
+  .ic-tile-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 8px;
+    background-repeat: no-repeat;
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+  .ic-tile-name {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #261D30;
+    line-height: 1.22;
+    word-break: keep-all;
+  }
+  .ic-tile-dur {
+    font-size: 0.62rem;
+    color: #7B698C;
+    margin-top: 2px;
+  }
+  .pose-modal-btn-row { display: flex; gap: 8px; }
+  .pose-modal-del {
+    border: 1px solid var(--danger, #c94a4a);
+    background: transparent;
+    color: var(--danger, #c94a4a);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .seq-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    margin-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .seq-bar::-webkit-scrollbar { display: none; }
+  .seq-pill {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .seq-pill.active {
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+    border-color: var(--accent);
+  }
+  .seq-pill.new-btn {
+    border-style: dashed;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .saved-panel { margin-top: 16px; }
+  .saved-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .saved-card {
+    cursor: pointer;
+    transition: border-color 0.15s;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .saved-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .saved-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .saved-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .saved-title { font-size: 0.92rem; font-weight: 800; line-height: 1.3; }
+  .saved-sub { font-size: 0.74rem; color: var(--ink-muted); margin-top: 2px; }
+  .saved-thumbs {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .saved-thumb {
+    width: 34px;
+    height: 42px;
+    border-radius: 6px;
+    background-repeat: no-repeat;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .saved-more { font-size: 0.72rem; color: var(--ink-muted); font-weight: 700; margin-left: 4px; }
+  .saved-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+  }
+  .saved-actions button {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .saved-actions button.primary {
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+    border-color: var(--accent);
+  }
+  .saved-actions button.danger { color: var(--danger, #c94a4a); }
+  #palette {
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .palette-collapsed #palette,
+  .palette-collapsed .tabs,
+  .palette-collapsed .search-box { display: none; }
+  .toggle-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink-muted);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -530,20 +940,21 @@
       <div class="brand-thumb" id="brandThumb" role="img" aria-label="옐리"></div>
       <div>
         <h1>YELLI 시퀀스 빌더</h1>
-        <p>옐리 아사나 101종 · 4:5 수업 카드 저장</p>
+        <p>옐리 아사나 158종 · 4:5 수업 카드 저장</p>
       </div>
-    </div>
-    <div class="header-actions">
-      <a class="btn btn-soft" href="prompt:옐리 시퀀스 빌더에 새 아사나 동작 추가해 줘">+ 동작 추가 요청</a>
     </div>
   </header>
 
+  <div class="seq-bar" id="seqBar"></div>
   <div class="layout">
     <div>
       <section class="panel" style="margin-bottom: 16px;">
         <div class="section-head">
           <h2 class="section-title">1. 옐리 아사나 고르기</h2>
-          <span class="section-meta" id="paletteCount">101동작</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="section-meta" id="paletteCount">158동작</span>
+            <button class="toggle-btn" id="togglePaletteBtn" type="button">접기</button>
+          </div>
         </div>
 
         <div class="search-wrap">
@@ -557,29 +968,25 @@
         <div class="palette-grid" id="palette"></div>
       </section>
 
-      <section class="panel">
-        <div class="section-head">
-          <h2 class="section-title">2. 내 시퀀스 순서</h2>
-          <span class="section-meta" id="seqCount">0동작</span>
-        </div>
-
-        <div class="meta-inputs">
-          <input class="input" id="seqTitle" type="text" placeholder="수업 제목 (예: 모닝 빈야사 베이직)">
-          <input class="input" id="seqSub" type="text" placeholder="부제 · 강사명 (예: 김해요가크루 · 라트나)">
-        </div>
-
-        <div class="seq-list" id="seqList"></div>
-      </section>
     </div>
 
     <section class="panel">
       <div class="section-head">
-        <h2 class="section-title">3. 4:5 시퀀스 카드 미리보기</h2>
-        <span class="section-meta">인스타 · 교재용</span>
+        <h2 class="section-title" id="seqCardPanel">2. 4:5 시퀀스 카드</h2>
+        <span class="section-meta" id="seqCount">0동작 · 탭해서 순서/상세 수정</span>
+      </div>
+      <div class="meta-inputs">
+        <input class="input" id="seqTitle" type="text" placeholder="수업 제목 (예: 모닝 빈야사 베이직)">
+        <input class="input" id="seqSub" type="text" placeholder="부제 · 강사명 (예: 김해요가크루 · 라트나)">
       </div>
       <div class="preview-wrap">
-        <div class="preview-frame">
-          <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+        <div class="preview-frame interactive-frame" id="interactiveCard">
+          <div class="ic-head">
+            <div class="ic-title" id="icTitle">모닝 빈야사 베이직</div>
+            <div class="ic-sub" id="icSub">김해요가크루 · 라트나</div>
+          </div>
+          <div class="ic-grid" id="icGrid"></div>
+          <canvas id="cardCanvas" width="1080" height="1350" style="display:none;"></canvas>
         </div>
         <div class="preview-actions">
           <button class="btn" id="resetBtn" type="button">기본 플로우로</button>
@@ -589,129 +996,309 @@
       <p class="footer-note">저장한 시퀀스는 앱을 닫아도 그대로 유지돼요.</p>
     </section>
   </div>
+  <section class="panel saved-panel">
+    <div class="section-head">
+      <h2 class="section-title">3. 저장한 시퀀스 모음</h2>
+      <button class="btn" id="newSeqBtn" type="button" style="padding:6px 11px;font-size:0.78rem;">+ 새 시퀀스</button>
+    </div>
+    <div class="saved-list" id="savedList"></div>
+  </section>
 </div>
 
+<div class="pose-modal-backdrop" id="poseModalBackdrop" aria-hidden="true">
+  <div class="pose-modal" role="dialog" aria-modal="true">
+    <div class="pose-modal-top">
+      <div>
+        <span class="pose-modal-pos" id="pmPos"></span>
+        <div class="pose-modal-title" id="pmTitle"></div>
+        <div class="pose-modal-sub" id="pmSanskrit"></div>
+      </div>
+      <button class="pose-modal-close" id="pmClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="pose-modal-img-wrap" id="pmImg"></div>
+    <div class="pose-modal-box">
+      <strong>기본 호흡 · 티칭 포인트</strong>
+      <div id="pmDefault"></div>
+    </div>
+    <div class="pose-modal-edit" id="pmEditArea" style="display:none;">
+      <label>시퀀스 순서
+        <select id="pmOrder"></select>
+      </label>
+      <label>호흡 / 시간
+        <input id="pmDur" type="text">
+      </label>
+      <label>티칭 큐 메모
+        <input id="pmCue" type="text">
+      </label>
+    </div>
+    <div class="pose-modal-btn-row">
+      <button class="pose-modal-del" id="pmDelBtn" type="button" style="display:none;">삭제</button>
+      <button class="pose-modal-btn" id="pmActionBtn" type="button"></button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
 const POSES = [
   { id: "sukhasana", name: "수카아사나", sanskrit: "Sukhasana", cat: "seated", dur: "3분", cue: "어깨 힘 빼고 호흡 고르기" },
-  { id: "cat-cow", name: "고양이-소", sanskrit: "Bitilasana", cat: "seated", dur: "5 호흡", cue: "호흡에 맞춰 척추 분절하기" },
-  { id: "child", name: "아기 자세", sanskrit: "Balasana", cat: "seated", dur: "5 호흡", cue: "이마 바닥에 두고 어깨 이완" },
-  { id: "downward-dog", name: "다운독", sanskrit: "Adho Mukha Svanasana", cat: "standing", dur: "5 호흡", cue: "손바닥 밀고 꼬리뼈 천장" },
-  { id: "plank", name: "플랭크", sanskrit: "Phalakasana", cat: "core", dur: "5 호흡", cue: "복부 당기고 뒤꿈치 뒤로 밀기" },
-  { id: "cobra", name: "코브라", sanskrit: "Bhujangasana", cat: "backbend", dur: "5 호흡", cue: "가슴 앞쪽 부드럽게 열기" },
-  { id: "warrior-1", name: "전사 1번", sanskrit: "Virabhadrasana I", cat: "standing", dur: "좌우 5호흡", cue: "골반 정면, 두 팔 하늘로" },
-  { id: "warrior-2", name: "전사 2번", sanskrit: "Virabhadrasana II", cat: "standing", dur: "좌우 5호흡", cue: "시선은 앞 손끝, 골반 중앙" },
-  { id: "tree", name: "나무 자세", sanskrit: "Vrksasana", cat: "standing", dur: "좌우 5호흡", cue: "발바닥 뿌리내리고 중심 잡기" },
-  { id: "pigeon", name: "비둘기 자세", sanskrit: "Kapotasana", cat: "hips", dur: "좌우 1분", cue: "좌골 균형 맞추고 골반 이완" },
+  { id: "cat-cow", name: "마르자리아사나 · 비틸라아사나", sanskrit: "Marjaryasana · Bitilasana", cat: "seated", dur: "5 호흡", cue: "호흡에 맞춰 척추 분절하기" },
+  { id: "bitilasana", name: "비틸라아사나", sanskrit: "Bitilasana", cat: "seated", dur: "5 호흡", cue: "배 내리고 가슴·시선 들어 올리기" },
+  { id: "child", name: "발라아사나", sanskrit: "Balasana", cat: "seated", dur: "5 호흡", cue: "이마 바닥에 두고 어깨 이완" },
+  { id: "downward-dog", name: "아도 무카 스바나아사나", sanskrit: "Adho Mukha Svanasana", cat: "standing", dur: "5 호흡", cue: "손바닥 밀고 꼬리뼈 천장" },
+  { id: "plank", name: "팔라카아사나", sanskrit: "Phalakasana", cat: "core", dur: "5 호흡", cue: "복부 당기고 뒤꿈치 뒤로 밀기" },
+  { id: "cobra", name: "부장가아사나", sanskrit: "Bhujangasana", cat: "backbend", dur: "5 호흡", cue: "가슴 앞쪽 부드럽게 열기" },
+  { id: "warrior-1", name: "비라바드라아사나 I", sanskrit: "Virabhadrasana I", cat: "standing", dur: "좌우 5호흡", cue: "골반 정면, 두 팔 하늘로" },
+  { id: "warrior-2", name: "비라바드라아사나 II", sanskrit: "Virabhadrasana II", cat: "standing", dur: "좌우 5호흡", cue: "시선은 앞 손끝, 골반 중앙" },
+  { id: "tree", name: "브륵샤아사나", sanskrit: "Vrksasana", cat: "standing", dur: "좌우 5호흡", cue: "발바닥 뿌리내리고 중심 잡기" },
+  { id: "pigeon", name: "아르다 카포타아사나", sanskrit: "Ardha Kapotasana", cat: "hips", dur: "좌우 1분", cue: "좌골 균형 맞추고 골반 이완" },
   { id: "savasana", name: "사바아사나", sanskrit: "Savasana", cat: "hips", dur: "5분", cue: "온몸의 긴장 완전히 내려놓기" },
-  { id: "sukhasana-side-right", name: "수카사나 사이드밴드 (오른쪽)", sanskrit: "Parighasana (Seated)", cat: "seated", dur: "좌우 5호흡", cue: "오른팔 머리 위로, 몸통 옆으로 길게" },
-  { id: "sukhasana-side-left", name: "수카사나 사이드밴드 (왼쪽)", sanskrit: "Parighasana (Seated)", cat: "seated", dur: "좌우 5호흡", cue: "왼팔 머리 위로, 몸통 옆으로 길게" },
-  { id: "sukhasana-twist", name: "수카사나 트위스트", sanskrit: "Parivrtta Sukhasana", cat: "seated", dur: "좌우 5호흡", cue: "배꼽부터 뒤로, 어깨는 끝까지" },
-  { id: "sukhasana-urdhva-hasta", name: "수카사나 깍지 기지개", sanskrit: "Urdhva Hastasana", cat: "seated", dur: "5 호흡", cue: "손 깍지 끼우고 옆구리 길게" },
-  { id: "sukhasana-back-clasp", name: "수카사나 손 등 뒤 깍지", sanskrit: "Paschima Namaskarasana", cat: "seated", dur: "5 호흡", cue: "어깨 뒤로, 가슴 앞으로 열기" },
-  { id: "sukhasana-fold", name: "수카사나 전굴", sanskrit: "Adho Mukha Sukhasana", cat: "seated", dur: "5 호흡", cue: "등 긴장 내려놓고 이마 바닥으로" },
-  { id: "neck-side", name: "목 측면 스트레칭", sanskrit: "Neck Side Stretch", cat: "seated", dur: "좌우 30초", cue: "반대쪽 어깨 무겁게 내리기" },
-  { id: "marjaryasana", name: "고양이 자세", sanskrit: "Marjaryasana", cat: "seated", dur: "5 호흡", cue: "배 당기고 등 둥글게" },
-  { id: "thread-needle", name: "바늘 꿰기", sanskrit: "Urdhva Mukha Pasasana", cat: "seated", dur: "좌우 5호흡", cue: "어깨·경추 완전히 놓기" },
-  { id: "anahatasana", name: "강아지 자세", sanskrit: "Anahatasana", cat: "seated", dur: "1분", cue: "가슴·겨드랑이 바닥에 녹이기" },
+  { id: "sukhasana-side-right", name: "오른쪽 사이드밴드 수카아사나", sanskrit: "Parsva Sukhasana (Right)", cat: "seated", dur: "좌우 5호흡", cue: "오른팔 머리 위로, 몸통 옆으로 길게" },
+  { id: "sukhasana-side-left", name: "왼쪽 사이드밴드 수카아사나", sanskrit: "Parsva Sukhasana (Left)", cat: "seated", dur: "좌우 5호흡", cue: "왼팔 머리 위로, 몸통 옆으로 길게" },
+  { id: "sukhasana-twist", name: "트위스트 수카아사나", sanskrit: "Parivrtta Sukhasana", cat: "seated", dur: "좌우 5호흡", cue: "배꼽부터 뒤로, 어깨는 끝까지" },
+  { id: "sukhasana-urdhva-hasta", name: "우르드바 하스타 수카아사나", sanskrit: "Urdhva Hastasana in Sukhasana", cat: "seated", dur: "5 호흡", cue: "손 깍지 끼우고 옆구리 길게" },
+  { id: "sukhasana-back-clasp", name: "등 뒤 합장 수카아사나", sanskrit: "Paschima Namaskarasana in Sukhasana", cat: "seated", dur: "5 호흡", cue: "어깨 뒤로, 가슴 앞으로 열기" },
+  { id: "sukhasana-fold", name: "아도 무카 수카아사나", sanskrit: "Adho Mukha Sukhasana", cat: "seated", dur: "5 호흡", cue: "등 긴장 내려놓고 이마 바닥으로" },
+  { id: "neck-side", name: "목 측면 이완 수카아사나", sanskrit: "Parsva Griva Sukhasana", cat: "seated", dur: "좌우 30초", cue: "반대쪽 어깨 무겁게 내리기" },
+  { id: "marjaryasana", name: "마르자리아사나", sanskrit: "Marjaryasana", cat: "seated", dur: "5 호흡", cue: "배 당기고 등 둥글게" },
+  { id: "thread-needle", name: "우르드바 무카 파사아사나", sanskrit: "Urdhva Mukha Pasasana", cat: "seated", dur: "좌우 5호흡", cue: "어깨·경추 완전히 놓기" },
+  { id: "anahatasana", name: "우타나 시소사나", sanskrit: "Uttana Shishosana", cat: "seated", dur: "1분", cue: "가슴·겨드랑이 바닥에 녹이기" },
   { id: "vajrasana", name: "바즈라아사나", sanskrit: "Vajrasana", cat: "seated", dur: "1분", cue: "정강이·발등으로 바닥 누르기" },
   { id: "virasana", name: "비라아사나", sanskrit: "Virasana", cat: "seated", dur: "1분", cue: "무릎 모으고 골반 아래로" },
   { id: "supta-virasana", name: "숩타 비라아사나", sanskrit: "Supta Virasana", cat: "seated", dur: "1분", cue: "무릎이 들리지 않게 천천히" },
-  { id: "ardha-padmasana", name: "반연꽃좌", sanskrit: "Ardha Padmasana", cat: "seated", dur: "좌우 1분", cue: "골반 양쪽 뿌리로 바닥 누르기" },
-  { id: "padmasana", name: "연꽃좌", sanskrit: "Padmasana", cat: "seated", dur: "3분", cue: "허리 세우고 호흡 깊게" },
-  { id: "sasangasana", name: "토끼 자세", sanskrit: "Sasangasana", cat: "seated", dur: "5 호흡", cue: "등 둥글게, 정수리 바닥으로" },
+  { id: "ardha-padmasana", name: "아르다 파드마아사나", sanskrit: "Ardha Padmasana", cat: "seated", dur: "좌우 1분", cue: "골반 양쪽 뿌리로 바닥 누르기" },
+  { id: "padmasana", name: "파드마아사나", sanskrit: "Padmasana", cat: "seated", dur: "3분", cue: "허리 세우고 호흡 깊게" },
+  { id: "sasangasana", name: "사상가아사나", sanskrit: "Sasangasana", cat: "seated", dur: "5 호흡", cue: "등 둥글게, 정수리 바닥으로" },
   { id: "tadasana", name: "타다아사나", sanskrit: "Tadasana", cat: "standing", dur: "5 호흡", cue: "발바닥으로 바닥 밀며 서기" },
-  { id: "urdhva-hastasana", name: "우르드바 하스타", sanskrit: "Urdhva Hastasana", cat: "standing", dur: "5 호흡", cue: "옆구리 길게, 어깨 아래로" },
-  { id: "standing-side-bend", name: "선 사이드밴드", sanskrit: "Standing Side Bend", cat: "standing", dur: "좌우 5호흡", cue: "오른팔 머리 위로, 골반은 중앙" },
-  { id: "uttanasana", name: "웃타나아사나", sanskrit: "Uttanasana", cat: "standing", dur: "5 호흡", cue: "상체 무겁게 매달리기" },
-  { id: "ardha-uttanasana", name: "아르다 웃타나아사나", sanskrit: "Ardha Uttanasana", cat: "standing", dur: "5 호흡", cue: "척추 길게, 가슴 앞으로" },
+  { id: "urdhva-hastasana", name: "우르드바 하스타아사나", sanskrit: "Urdhva Hastasana", cat: "standing", dur: "5 호흡", cue: "옆구리 길게, 어깨 아래로" },
+  { id: "standing-side-bend", name: "사이드밴드 타다아사나", sanskrit: "Indudalasana", cat: "standing", dur: "좌우 5호흡", cue: "오른팔 머리 위로, 골반은 중앙" },
+  { id: "uttanasana", name: "우타나아사나", sanskrit: "Uttanasana", cat: "standing", dur: "5 호흡", cue: "상체 무겁게 매달리기" },
+  { id: "ardha-uttanasana", name: "아르다 우타나아사나", sanskrit: "Ardha Uttanasana", cat: "standing", dur: "5 호흡", cue: "척추 길게, 가슴 앞으로" },
   { id: "utkatasana", name: "웃카타아사나", sanskrit: "Utkatasana", cat: "standing", dur: "5 호흡", cue: "무릎 뒤로, 팔 하늘로" },
-  { id: "warrior-3", name: "전사 3번", sanskrit: "Virabhadrasana III", cat: "standing", dur: "좌우 5호흡", cue: "몸통·뒷다리 한 줄로" },
-  { id: "reverse-warrior", name: "리버스 워리어", sanskrit: "Viparita Virabhadrasana", cat: "standing", dur: "좌우 5호흡", cue: "앞 무릎 굽히고 가슴 열기" },
-  { id: "parsvakonasana", name: "측면 각도 자세", sanskrit: "Parsvakonasana", cat: "standing", dur: "좌우 5호흡", cue: "옆구리 길게, 위 팔 뻗기" },
-  { id: "trikonasana", name: "삼각 자세", sanskrit: "Trikonasana", cat: "standing", dur: "좌우 5호흡", cue: "두 다리 힘 있게, 위 팔 하늘로" },
-  { id: "parivrtta-trikonasana", name: "회전 삼각 자세", sanskrit: "Parivrtta Trikonasana", cat: "standing", dur: "좌우 5호흡", cue: "배 길게 비틀고 위 팔 하늘로" },
-  { id: "ardha-chandrasana", name: "반달 자세", sanskrit: "Ardha Chandrasana", cat: "standing", dur: "좌우 5호흡", cue: "골반을 위로 열기" },
-  { id: "high-lunge", name: "하이 런지", sanskrit: "Anjaneyasana", cat: "standing", dur: "좌우 5호흡", cue: "뒷무릎 들고 두 팔 하늘로" },
-  { id: "low-lunge", name: "로우 런지", sanskrit: "Anjaneyasana", cat: "standing", dur: "좌우 1분", cue: "뒷무릎 내리고 골반 앞으로" },
-  { id: "low-lunge-backbend", name: "로우 런지 후굴", sanskrit: "Anjaneyasana (Backbend)", cat: "standing", dur: "좌우 5호흡", cue: "가슴 열고 두 팔 위로" },
-  { id: "lizard", name: "도마뱀 자세", sanskrit: "Utthan Pristhasana", cat: "standing", dur: "좌우 1분", cue: "팔꿈치 바닥, 골반 아래로" },
+  { id: "warrior-3", name: "비라바드라아사나 III", sanskrit: "Virabhadrasana III", cat: "standing", dur: "좌우 5호흡", cue: "몸통·뒷다리 한 줄로" },
+  { id: "reverse-warrior", name: "비파리타 비라바드라아사나", sanskrit: "Viparita Virabhadrasana", cat: "standing", dur: "좌우 5호흡", cue: "앞 무릎 굽히고 가슴 열기" },
+  { id: "parsvakonasana", name: "우티타 파르스바코나아사나", sanskrit: "Utthita Parsvakonasana", cat: "standing", dur: "좌우 5호흡", cue: "옆구리 길게, 위 팔 뻗기" },
+  { id: "trikonasana", name: "트리코나아사나", sanskrit: "Trikonasana", cat: "standing", dur: "좌우 5호흡", cue: "두 다리 힘 있게, 위 팔 하늘로" },
+  { id: "parivrtta-trikonasana", name: "파리브리타 트리코나아사나", sanskrit: "Parivrtta Trikonasana", cat: "standing", dur: "좌우 5호흡", cue: "배 길게 비틀고 위 팔 하늘로" },
+  { id: "ardha-chandrasana", name: "아르다 찬드라아사나", sanskrit: "Ardha Chandrasana", cat: "standing", dur: "좌우 5호흡", cue: "골반을 위로 열기" },
+  { id: "high-lunge", name: "하이 런지 안자네야아사나", sanskrit: "Ashta Chandrasana", cat: "standing", dur: "좌우 5호흡", cue: "뒷무릎 들고 두 팔 하늘로" },
+  { id: "low-lunge", name: "로우 런지 안자네야아사나", sanskrit: "Anjaneyasana", cat: "standing", dur: "좌우 1분", cue: "뒷무릎 내리고 골반 앞으로" },
+  { id: "low-lunge-backbend", name: "후굴 안자네야아사나", sanskrit: "Anjaneyasana (Backbend)", cat: "standing", dur: "좌우 5호흡", cue: "가슴 열고 두 팔 위로" },
+  { id: "lizard", name: "우탄 프리스타아사나", sanskrit: "Utthan Pristhasana", cat: "standing", dur: "좌우 1분", cue: "팔꿈치 바닥, 골반 아래로" },
   { id: "skandasana", name: "스칸다아사나", sanskrit: "Skandasana", cat: "standing", dur: "좌우 5호흡", cue: "한쪽 무릎 깊게, 골반 낮게" },
   { id: "prasarita-padottanasana", name: "프라사리타 파도타나아사나", sanskrit: "Prasarita Padottanasana", cat: "standing", dur: "5 호흡", cue: "다리 넓게, 정수리 바닥으로" },
-  { id: "garudasana", name: "독수리 자세", sanskrit: "Garudasana", cat: "standing", dur: "좌우 5호흡", cue: "한 점 응시, 팔·다리 감기" },
-  { id: "natarajasana", name: "춤추는 시바", sanskrit: "Natarajasana", cat: "standing", dur: "좌우 5호흡", cue: "한 손으로 발 잡고 앞으로 뻗기" },
-  { id: "vasisthasana", name: "사이드 플랭크", sanskrit: "Vasisthasana", cat: "core", dur: "좌우 5호흡", cue: "골반 들어 옆으로 한 줄" },
-  { id: "forearm-plank", name: "포암 플랭크", sanskrit: "Dolphin Plank", cat: "core", dur: "5 호흡", cue: "팔꿈치 아래, 몸통 한 줄" },
-  { id: "dolphin", name: "돌고래 자세", sanskrit: "Ardha Pincha Mayurasana", cat: "core", dur: "5 호흡", cue: "팔꿈치 밀고 꼬리뼈 천장" },
+  { id: "garudasana", name: "가루다아사나", sanskrit: "Garudasana", cat: "standing", dur: "좌우 5호흡", cue: "한 점 응시, 팔·다리 감기" },
+  { id: "natarajasana", name: "나타라자아사나", sanskrit: "Natarajasana", cat: "standing", dur: "좌우 5호흡", cue: "한 손으로 발 잡고 앞으로 뻗기" },
+  { id: "vasisthasana", name: "바시스타아사나", sanskrit: "Vasisthasana", cat: "core", dur: "좌우 5호흡", cue: "골반 들어 옆으로 한 줄" },
+  { id: "forearm-plank", name: "포암 팔라카아사나", sanskrit: "Makara Adho Mukha Svanasana", cat: "core", dur: "5 호흡", cue: "팔꿈치 아래, 몸통 한 줄" },
+  { id: "dolphin", name: "아르다 핀차 마유라아사나", sanskrit: "Ardha Pincha Mayurasana", cat: "core", dur: "5 호흡", cue: "팔꿈치 밀고 꼬리뼈 천장" },
   { id: "chaturanga", name: "차투랑가 단다아사나", sanskrit: "Chaturanga Dandasana", cat: "core", dur: "5 호흡", cue: "팔꿈치 몸통에 붙이고 낮게" },
-  { id: "three-legged-dog", name: "쓰리레그 다운독", sanskrit: "Tri Pada Adho Mukha Svanasana", cat: "core", dur: "좌우 5호흡", cue: "한 다리 높이 들고 골반 유지" },
-  { id: "knee-to-nose", name: "니 투 노즈", sanskrit: "Knee to Nose", cat: "core", dur: "5 호흡", cue: "복부 당겨 무릎 코로" },
-  { id: "navasana", name: "보트 자세", sanskrit: "Navasana", cat: "core", dur: "5 호흡", cue: "가슴 열고 다리 뻗기" },
-  { id: "ardha-navasana", name: "로우 보트", sanskrit: "Ardha Navasana", cat: "core", dur: "5 호흡", cue: "배 힘으로 등 살짝 말기" },
-  { id: "bird-dog", name: "테이블탑 밸런스", sanskrit: "Bird Dog", cat: "core", dur: "좌우 5호흡", cue: "반대 팔·다리 길게, 골반 수평" },
-  { id: "bakasana", name: "까마귀 자세", sanskrit: "Bakasana", cat: "core", dur: "5 호흡", cue: "손바닥 밀고 무릎 팔 뒤로" },
-  { id: "sirsasana", name: "머리 서기", sanskrit: "Sirsasana", cat: "core", dur: "10 호흡", cue: "정수리 조금만, 팔꿈치 단단히" },
-  { id: "sarvangasana", name: "어깨 서기", sanskrit: "Sarvangasana", cat: "core", dur: "10 호흡", cue: "어깨로 지지, 목 길게" },
-  { id: "halasana", name: "쟁기 자세", sanskrit: "Halasana", cat: "core", dur: "5 호흡", cue: "다리 머리 너머로, 목 편하게" },
+  { id: "three-legged-dog", name: "트리 파다 아도 무카 스바나아사나", sanskrit: "Tri Pada Adho Mukha Svanasana", cat: "core", dur: "좌우 5호흡", cue: "한 다리 높이 들고 골반 유지" },
+  { id: "knee-to-nose", name: "니 투 노즈 팔라카아사나", sanskrit: "Phalakasana Variation", cat: "core", dur: "5 호흡", cue: "복부 당겨 무릎 코로" },
+  { id: "navasana", name: "나바아사나", sanskrit: "Navasana", cat: "core", dur: "5 호흡", cue: "가슴 열고 다리 뻗기" },
+  { id: "ardha-navasana", name: "아르다 나바아사나", sanskrit: "Ardha Navasana", cat: "core", dur: "5 호흡", cue: "배 힘으로 등 살짝 말기" },
+  { id: "bird-dog", name: "밸런스 바르마나아사나", sanskrit: "Utthita Bharmanasana", cat: "core", dur: "좌우 5호흡", cue: "반대 팔·다리 길게, 골반 수평" },
+  { id: "bakasana", name: "바카아사나", sanskrit: "Bakasana", cat: "core", dur: "5 호흡", cue: "손바닥 밀고 무릎 팔 뒤로" },
+  { id: "sirsasana", name: "시르사아사나", sanskrit: "Sirsasana", cat: "core", dur: "10 호흡", cue: "정수리 조금만, 팔꿈치 단단히" },
+  { id: "sarvangasana", name: "살람바 사르방가아사나", sanskrit: "Salamba Sarvangasana", cat: "core", dur: "10 호흡", cue: "어깨로 지지, 목 길게" },
+  { id: "halasana", name: "할라아사나", sanskrit: "Halasana", cat: "core", dur: "5 호흡", cue: "다리 머리 너머로, 목 편하게" },
   { id: "viparita-karani", name: "비파리타 카라니", sanskrit: "Viparita Karani", cat: "core", dur: "3분", cue: "다리 수직, 어깨 무겁게" },
-  { id: "dead-bug", name: "데드버그", sanskrit: "Dead Bug", cat: "core", dur: "좌우 5호흡", cue: "허리 바닥에 붙이고 천천히" },
+  { id: "dead-bug", name: "숩타 코어 변형 단다아사나", sanskrit: "Supta Dandasana Variation", cat: "core", dur: "좌우 5호흡", cue: "허리 바닥에 붙이고 천천히" },
   { id: "dandasana", name: "단다아사나", sanskrit: "Dandasana", cat: "fold", dur: "1분", cue: "다리 붙이고 척추 세우기" },
   { id: "paschimottanasana", name: "파스치모타나아사나", sanskrit: "Paschimottanasana", cat: "fold", dur: "1분", cue: "골반에서 접고 등 길게" },
   { id: "janu-sirsasana", name: "자누 시르사아사나", sanskrit: "Janu Sirsasana", cat: "fold", dur: "좌우 1분", cue: "편 다리로 길게 접기" },
   { id: "parivrtta-janu-sirsasana", name: "파리브리타 자누 시르사아사나", sanskrit: "Parivrtta Janu Sirsasana", cat: "fold", dur: "좌우 1분", cue: "옆구리 길게, 가슴 열기" },
   { id: "upavistha-konasana", name: "우파비스타 코나아사나", sanskrit: "Upavistha Konasana", cat: "fold", dur: "1분", cue: "다리 넓게, 배로 내려가기" },
-  { id: "trianga-mukhaikapada", name: "트리아앙가 무카이카파다", sanskrit: "Trianga Mukhaikapada Paschimottanasana", cat: "fold", dur: "좌우 1분", cue: "한 무릎 접어 골반 옆으로" },
+  { id: "trianga-mukhaikapada", name: "트리앙가 무카이카파다 파스치모타나아사나", sanskrit: "Trianga Mukhaikapada Paschimottanasana", cat: "fold", dur: "좌우 1분", cue: "한 무릎 접어 골반 옆으로" },
   { id: "marichyasana-a", name: "마리치아사나 A", sanskrit: "Marichyasana A", cat: "fold", dur: "좌우 1분", cue: "팔로 정강이 감고 앞으로" },
   { id: "marichyasana-c", name: "마리치아사나 C", sanskrit: "Marichyasana C", cat: "fold", dur: "좌우 5호흡", cue: "배부터 비틀고 어깨는 끝까지" },
+  { id: "marichyasana-b", name: "마리치아사나 B", sanskrit: "Marichyasana B", cat: "fold", dur: "좌우 1분", cue: "반연꽃·바인드 후 앞으로 숙이기" },
+  { id: "marichyasana-d", name: "마리치아사나 D", sanskrit: "Marichyasana D", cat: "fold", dur: "좌우 5호흡", cue: "반연꽃·바인드로 깊게 비틀기" },
   { id: "ardha-matsyendrasana", name: "아르다 마첸드라아사나", sanskrit: "Ardha Matsyendrasana", cat: "fold", dur: "좌우 5호흡", cue: "척추 아래부터 한 칸씩 비틀기" },
   { id: "gomukhasana", name: "고무카아사나", sanskrit: "Gomukhasana", cat: "fold", dur: "좌우 1분", cue: "무릎 포개고 팔 뒤로 깍지" },
-  { id: "gomukhasana-fold", name: "고무카 전굴", sanskrit: "Gomukhasana (Forward Fold)", cat: "fold", dur: "좌우 1분", cue: "무릎 포갠 채 가슴 아래로" },
+  { id: "gomukhasana-fold", name: "전굴 고무카아사나", sanskrit: "Adho Mukha Gomukhasana", cat: "fold", dur: "좌우 1분", cue: "무릎 포갠 채 가슴 아래로" },
   { id: "purvottanasana", name: "푸르보타나아사나", sanskrit: "Purvottanasana", cat: "fold", dur: "5 호흡", cue: "손으로 밀어 가슴 열기" },
-  { id: "kraunchasana", name: "크라운차아사나", sanskrit: "Kraunchasana", cat: "fold", dur: "좌우 1분", cue: "한 발 반대 골반에, 비틀어 잡기" },
+  { id: "ardha-purvottanasana", name: "아르다 푸르보타나아사나", sanskrit: "Ardha Purvottanasana", cat: "fold", dur: "5 호흡", cue: "역테이블 자세 · 손바닥 발바닥 밀며 골반 들어 올리기" },
+  { id: "kraunchasana", name: "크라운차아사나", sanskrit: "Kraunchasana", cat: "fold", dur: "좌우 1분", cue: "한 다리 곧게 들어 발 잡기" },
+  { id: "hindolasana", name: "힌돌라아사나", sanskrit: "Hindolasana", cat: "fold", dur: "좌우 1분", cue: "한 다리 품에 안고 골반 이완" },
   { id: "tolasana", name: "툴라아사나", sanskrit: "Tolasana", cat: "fold", dur: "5 호흡", cue: "복부 힘으로 온몸 들어올리기" },
-  { id: "supta-padangusthasana", name: "수프타 파당구스타아사나", sanskrit: "Supta Padangusthasana", cat: "fold", dur: "좌우 1분", cue: "골반 양쪽 바닥, 다리 당기기" },
-  { id: "sphinx", name: "스핑크스 자세", sanskrit: "Salamba Bhujangasana", cat: "backbend", dur: "1분", cue: "팔꿈치 아래, 어깨 뒤로" },
-  { id: "upward-dog", name: "업독", sanskrit: "Urdhva Mukha Svanasana", cat: "backbend", dur: "5 호흡", cue: "손바닥 밀어 가슴 앞으로" },
-  { id: "salabhasana", name: "메뚜기 자세", sanskrit: "Salabhasana", cat: "backbend", dur: "5 호흡", cue: "팔·다리 동시에 들기" },
-  { id: "dhanurasana", name: "활 자세", sanskrit: "Dhanurasana", cat: "backbend", dur: "5 호흡", cue: "발목 잡고 가슴 활처럼" },
-  { id: "ustrasana", name: "낙타 자세", sanskrit: "Ustrasana", cat: "backbend", dur: "5 호흡", cue: "골반 앞으로, 가슴 하늘로" },
-  { id: "ustrasana-one-hand", name: "낙타 한 손 변형", sanskrit: "Ustrasana Variation", cat: "backbend", dur: "좌우 5호흡", cue: "한 손은 하늘로, 옆구리 열기" },
-  { id: "bridge", name: "브릿지 자세", sanskrit: "Setu Bandha Sarvangasana", cat: "backbend", dur: "5 호흡", cue: "발바닥 밀어 골반 들어올리기" },
-  { id: "wheel", name: "휠 자세", sanskrit: "Urdhva Dhanurasana", cat: "backbend", dur: "5 호흡", cue: "손·발로 밀어 가슴 활짝" },
-  { id: "wild-thing", name: "와일드 씽", sanskrit: "Camatkarasana", cat: "backbend", dur: "좌우 5호흡", cue: "가슴 하늘로, 엉덩이 들어" },
-  { id: "king-pigeon", name: "킹 피전", sanskrit: "Eka Pada Rajakapotasana", cat: "backbend", dur: "좌우 1분", cue: "발 잡고 가슴 열기" },
-  { id: "prone-butterfly", name: "엎드린 나비 자세", sanskrit: "Baddha Konasana (Prone)", cat: "backbend", dur: "1분", cue: "발바닥 붙이고 배로 길게" },
-  { id: "supported-heart-opener", name: "가슴 열기 이완 후굴", sanskrit: "Supported Backbend", cat: "backbend", dur: "3분", cue: "블록 위에 등을 얹고 호흡" },
-  { id: "baddha-konasana", name: "바다코나아사나", sanskrit: "Baddha Konasana", cat: "hips", dur: "1분", cue: "발바닥 붙이고 무릎 열기" },
-  { id: "baddha-konasana-fold", name: "바다코나 전굴", sanskrit: "Baddha Konasana (Fold)", cat: "hips", dur: "1분", cue: "무릎 이완, 등 길게 숙이기" },
-  { id: "supta-baddha-konasana", name: "숩타 바다코나아사나", sanskrit: "Supta Baddha Konasana", cat: "hips", dur: "3분", cue: "완전히 놓고 고관절 열기" },
+  { id: "supta-padangusthasana", name: "숩타 파당구스타아사나", sanskrit: "Supta Padangusthasana", cat: "fold", dur: "좌우 1분", cue: "골반 양쪽 바닥, 다리 당기기" },
+  { id: "sphinx", name: "살람바 부장가아사나", sanskrit: "Salamba Bhujangasana", cat: "backbend", dur: "1분", cue: "팔꿈치 아래, 어깨 뒤로" },
+  { id: "upward-dog", name: "우르드바 무카 스바나아사나", sanskrit: "Urdhva Mukha Svanasana", cat: "backbend", dur: "5 호흡", cue: "손바닥 밀어 가슴 앞으로" },
+  { id: "salabhasana", name: "살라바아사나", sanskrit: "Salabhasana", cat: "backbend", dur: "5 호흡", cue: "팔·다리 동시에 들기" },
+  { id: "dhanurasana", name: "다누라아사나", sanskrit: "Dhanurasana", cat: "backbend", dur: "5 호흡", cue: "발목 잡고 가슴 활처럼" },
+  { id: "ustrasana", name: "우스트라아사나", sanskrit: "Ustrasana", cat: "backbend", dur: "5 호흡", cue: "골반 앞으로, 가슴 하늘로" },
+  { id: "ustrasana-one-hand", name: "한 손 우스트라아사나", sanskrit: "Eka Hasta Ustrasana", cat: "backbend", dur: "좌우 5호흡", cue: "한 손은 하늘로, 옆구리 열기" },
+  { id: "bridge", name: "세투 반다 사르방가아사나", sanskrit: "Setu Bandha Sarvangasana", cat: "backbend", dur: "5 호흡", cue: "발바닥 밀어 골반 들어올리기" },
+  { id: "wheel", name: "우르드바 다누라아사나", sanskrit: "Urdhva Dhanurasana", cat: "backbend", dur: "5 호흡", cue: "손·발로 밀어 가슴 활짝" },
+  { id: "wild-thing", name: "차마트카라아사나", sanskrit: "Camatkarasana", cat: "backbend", dur: "좌우 5호흡", cue: "가슴 하늘로, 엉덩이 들어" },
+  { id: "king-pigeon", name: "에카 파다 라자카포타아사나", sanskrit: "Eka Pada Rajakapotasana", cat: "backbend", dur: "좌우 1분", cue: "발 잡고 가슴 열기" },
+  { id: "prone-butterfly", name: "프론 받다 코나아사나", sanskrit: "Adho Mukha Baddha Konasana", cat: "backbend", dur: "1분", cue: "발바닥 붙이고 배로 길게" },
+  { id: "supported-heart-opener", name: "서포티드 마츠야아사나", sanskrit: "Supported Matsyasana", cat: "backbend", dur: "3분", cue: "블록 위에 등을 얹고 호흡" },
+  { id: "baddha-konasana", name: "받다 코나아사나", sanskrit: "Baddha Konasana", cat: "hips", dur: "1분", cue: "발바닥 붙이고 무릎 열기" },
+  { id: "baddha-konasana-fold", name: "전굴 받다 코나아사나", sanskrit: "Adho Mukha Baddha Konasana", cat: "hips", dur: "1분", cue: "무릎 이완, 등 길게 숙이기" },
+  { id: "supta-baddha-konasana", name: "숩타 받다 코나아사나", sanskrit: "Supta Baddha Konasana", cat: "hips", dur: "3분", cue: "완전히 놓고 고관절 열기" },
   { id: "malasana", name: "말라아사나", sanskrit: "Malasana", cat: "hips", dur: "1분", cue: "발바닥 전체로 바닥 밀기" },
-  { id: "mandukasana", name: "개구리 자세", sanskrit: "Mandukasana", cat: "hips", dur: "1분", cue: "무릎 넓게, 사타구니 열기" },
-  { id: "double-pigeon", name: "더블 피전", sanskrit: "Agnistambhasana", cat: "hips", dur: "좌우 1분", cue: "정강이 포개고 척추 세우기" },
-  { id: "happy-baby", name: "해피 베이비", sanskrit: "Ananda Balasana", cat: "hips", dur: "1분", cue: "무릎 겨드랑이로, 발바닥 하늘로" },
+  { id: "mandukasana", name: "만두카아사나", sanskrit: "Mandukasana", cat: "hips", dur: "1분", cue: "무릎 넓게, 사타구니 열기" },
+  { id: "double-pigeon", name: "아그니스탐바아사나", sanskrit: "Agnistambhasana", cat: "hips", dur: "좌우 1분", cue: "정강이 포개고 척추 세우기" },
+  { id: "happy-baby", name: "아난다 발라아사나", sanskrit: "Ananda Balasana", cat: "hips", dur: "1분", cue: "무릎 겨드랑이로, 발바닥 하늘로" },
   { id: "apanasana", name: "아파나아사나", sanskrit: "Apanasana", cat: "hips", dur: "1분", cue: "무릎 끌어안고 허리 이완" },
-  { id: "supine-twist", name: "누운 트위스트", sanskrit: "Jathara Parivartanasana", cat: "hips", dur: "좌우 1분", cue: "어깨 양쪽 바닥, 호흡 편하게" },
-  { id: "figure-four", name: "바늘구멍 자세", sanskrit: "Supta Kapotasana", cat: "hips", dur: "좌우 1분", cue: "발목 무릎 위로, 허벅지 당기기" },
-  { id: "matsyasana", name: "물고기 자세", sanskrit: "Matsyasana", cat: "hips", dur: "1분", cue: "정수리 가볍게, 가슴 열기" },
-  { id: "meditation", name: "좌선 · 명상", sanskrit: "Dhyana", cat: "hips", dur: "5분", cue: "눈 감고 호흡만 남기기" }
+  { id: "supine-twist", name: "자타라 파리바르타나아사나", sanskrit: "Jathara Parivartanasana", cat: "hips", dur: "좌우 1분", cue: "어깨 양쪽 바닥, 호흡 편하게" },
+  { id: "figure-four", name: "숩타 카포타아사나", sanskrit: "Supta Kapotasana", cat: "hips", dur: "좌우 1분", cue: "발목 무릎 위로, 허벅지 당기기" },
+  { id: "matsyasana", name: "마츠야아사나", sanskrit: "Matsyasana", cat: "hips", dur: "1분", cue: "정수리 가볍게, 가슴 열기" },
+  { id: "meditation", name: "디아나 수카아사나", sanskrit: "Dhyana", cat: "hips", dur: "5분", cue: "눈 감고 호흡만 남기기" },
+
+  // ── 2단계: 교재에만 있던 본동작 10종 추가 ──
+  { id: "parivrtta-parsvakonasana", name: "파리브리타 파르스바코나아사나", sanskrit: "Parivrtta Parsvakonasana", cat: "standing", dur: "좌우 5호흡", cue: "상체 비틀어 팔 한 줄로, 골반 정면" },
+  { id: "parsvottanasana", name: "파르스보타나아사나", sanskrit: "Parsvottanasana", cat: "standing", dur: "좌우 5호흡", cue: "두 다리 곧게, 골반 정면 유지하고 접기" },
+  { id: "utthita-hasta-padangusthasana", name: "우티타 하스타 파당구쉬타아사나", sanskrit: "Utthita Hasta Padangusthasana", cat: "standing", dur: "좌우 5호흡", cue: "시선 고정, 뻗은 다리 힘 있게" },
+  { id: "ardha-baddha-padmottanasana-standing", name: "아르다 받다 파드모타나아사나 (서서)", sanskrit: "Ardha Baddha Padmottanasana", cat: "standing", dur: "좌우 5호흡", cue: "반연꽃 발 등 뒤로 잡고 전굴" },
+  { id: "utkata-konasana", name: "웃카타코나아사나", sanskrit: "Utkata Konasana", cat: "standing", dur: "5 호흡", cue: "발 45° 밖으로, 무릎 바깥으로 밀기" },
+  { id: "bharmanasana", name: "바르마나사나", sanskrit: "Bharmanasana", cat: "core", dur: "5 호흡", cue: "손목 어깨 아래, 등 수평으로" },
+  { id: "parighasana", name: "파리가아사나", sanskrit: "Parighasana", cat: "hips", dur: "좌우 5호흡", cue: "옆구리 길게, 골반 위로 열기" },
+  { id: "siddhasana", name: "싣다아사나", sanskrit: "Siddhasana", cat: "seated", dur: "3분", cue: "발 포개고 척추 세우기" },
+  { id: "ardha-baddha-padma-paschimottanasana", name: "아르다 받다 파드마 파스치모타나아사나", sanskrit: "Ardha Baddha Padma Paschimottanasana", cat: "fold", dur: "좌우 1분", cue: "반연꽃 바인드 후 깊게 전굴" },
+  { id: "hanumanasana", name: "하누만아사나", sanskrit: "Hanumanasana", cat: "hips", dur: "좌우 1분", cue: "골반 내리고 앞뒤 다리 곧게" },
+
+  // ── 3단계-1: 핵심 변형·도구·사이드라이잉 15종 추가 ──
+  { id: "anantasana", name: "아난타아사나", sanskrit: "Anantasana", cat: "hips", dur: "좌우 1분", cue: "옆으로 누워 한 손으로 머리 받치고 엄지발가락 잡기" },
+  { id: "side-lying-quad-stretch", name: "사이드 라이잉 대퇴사두 스트레칭", sanskrit: "Parsva Ardha Bhekasana", cat: "hips", dur: "좌우 1분", cue: "옆으로 누워 발목 뒤로 잡고 허벅지 앞면 늘리기" },
+  { id: "side-lying-twist", name: "사이드 라이잉 오픈 트위스트", sanskrit: "Parsva Jathara Parivartanasana", cat: "hips", dur: "좌우 1분", cue: "무릎 포갠 채 위쪽 팔 열어 가슴 펼치기" },
+  { id: "block-gomukhasana", name: "블록을 사용한 고무카아사나", sanskrit: "Block Gomukhasana", cat: "fold", dur: "좌우 1분", cue: "블록 위에 앉아 무릎 포개고 팔 뒤로 깍지" },
+  { id: "block-uttanasana", name: "블록을 사용한 우타나아사나", sanskrit: "Block Uttanasana", cat: "standing", dur: "5 호흡", cue: "블록 2개 위에 손바닥 대고 서서 전굴" },
+  { id: "block-ardha-chandrasana", name: "블록을 사용한 아르다 찬드라아사나", sanskrit: "Block Ardha Chandrasana", cat: "standing", dur: "좌우 5호흡", cue: "블록 짚고 반달 자세로 균형" },
+  { id: "strap-paschimottanasana", name: "스트랩을 사용한 파스치모타나아사나", sanskrit: "Strap Paschimottanasana", cat: "fold", dur: "1분", cue: "스트랩 걸어 잡고 척추 길게 전굴" },
+  { id: "block-bridge", name: "블록을 사용한 세투 반다 사르방가아사나", sanskrit: "Supported Setu Bandha Sarvangasana", cat: "backbend", dur: "1분", cue: "천골 아래 블록 받쳐 이완하며 버티기" },
+  { id: "prayer-parivrtta-parsvakonasana", name: "합장 파리브리타 파르스바코나아사나", sanskrit: "Parivrtta Parsvakonasana (Prayer)", cat: "standing", dur: "좌우 5호흡", cue: "반대 팔꿈치 무릎 바깥에 걸고 가슴 앞 합장" },
+  { id: "humble-warrior", name: "험블 비라바드라아사나 I", sanskrit: "Baddha Virabhadrasana I", cat: "standing", dur: "좌우 5호흡", cue: "전사 1 다리에서 등 뒤 손 깍지 끼고 앞무릎 안쪽으로 숙이기" },
+  { id: "eagle-arm-utkatasana", name: "가루다 암 웃카타아사나", sanskrit: "Garudasana Arms Utkatasana", cat: "standing", dur: "5 호흡", cue: "의자 자세에서 팔만 독수리 팔로 꼬아 어깨 후면 늘리기" },
+  { id: "twisted-anjaneyasana", name: "트위스트 안자네야아사나", sanskrit: "Parivrtta Anjaneyasana", cat: "standing", dur: "좌우 5호흡", cue: "로우 런지에서 가슴 앞 합장하고 앞무릎 쪽으로 비틀기" },
+  { id: "open-wing-sphinx", name: "오픈 윙 살람바 부장가아사나", sanskrit: "Parsva Bhujangasana", cat: "backbend", dur: "좌우 5호흡", cue: "엎드려 한 팔 옆으로 T자로 뻗어 가슴 옆 열기" },
+  { id: "thread-needle-kneeling-twist", name: "레그 익스텐드 우르드바 무카 파사아사나", sanskrit: "Utthita Urdhva Mukha Pasasana", cat: "seated", dur: "좌우 5호흡", cue: "바늘 꿰기에서 반대 다리 옆으로 길게 뻗기" },
+  { id: "reclined-twist-eagle", name: "가루다 레그 자타라 파리바르타나아사나", sanskrit: "Garuda Jathara Parivartanasana", cat: "hips", dur: "좌우 1분", cue: "누워서 두 다리 독수리 다리로 꼬아 깊게 비틀기" },
+
+  // ── 3단계-2: 도구(볼스터·블록·스트랩)·바인드·핵심 변형 15종 추가 ──
+  { id: "bolster-balasana", name: "볼스터를 사용한 발라아사나", sanskrit: "Supported Balasana", cat: "seated", dur: "1분", cue: "가슴·배를 볼스터에 얹고 무릎 벌려 쉬기" },
+  { id: "bolster-supta-baddha-konasana", name: "볼스터를 사용한 숩타 받다 코나아사나", sanskrit: "Supported Supta Baddha Konasana", cat: "hips", dur: "2분", cue: "볼스터에 등 받치고 발바닥 맞대어 가슴 열기" },
+  { id: "block-malasana", name: "블록을 사용한 말라아사나", sanskrit: "Block Malasana", cat: "hips", dur: "1분", cue: "블록 위에 앉아 스쿼트로 가슴 앞 합장" },
+  { id: "block-janu-sirsasana", name: "블록을 사용한 자누 시르사아사나", sanskrit: "Block Janu Sirsasana", cat: "fold", dur: "좌우 1분", cue: "블록 두 손으로 짚고 척추 길게 전굴" },
+  { id: "strap-supta-padangusthasana", name: "스트랩을 사용한 숩타 파당구스타아사나", sanskrit: "Strap Supta Padangusthasana", cat: "fold", dur: "좌우 1분", cue: "스트랩 걸어 다리 당기고 골반은 바닥에" },
+  { id: "bind-parsvakonasana", name: "바인드 우티타 파르스바코나아사나", sanskrit: "Baddha Utthita Parsvakonasana", cat: "standing", dur: "좌우 5호흡", cue: "앞허벅지 아래로 팔 감아 등 뒤에서 맞잡기" },
+  { id: "skandasana-bind", name: "바인드 스칸다아사나", sanskrit: "Baddha Skandasana", cat: "standing", dur: "좌우 5호흡", cue: "무릎 깊게 굽히고 굽힌 다리 감싸 안기" },
+  { id: "eagle-warrior-1", name: "가루다 암 비라바드라아사나 I", sanskrit: "Garudasana Arms Virabhadrasana I", cat: "standing", dur: "좌우 5호흡", cue: "전사 1 다리에서 팔만 독수리 팔로 꼬기" },
+  { id: "revolved-utkatasana", name: "파리브리타 웃카타아사나", sanskrit: "Parivrtta Utkatasana", cat: "standing", dur: "좌우 5호흡", cue: "의자 자세에서 합장하고 옆으로 비틀기" },
+  { id: "chapasana", name: "차파아사나", sanskrit: "Chapasana", cat: "standing", dur: "좌우 5호흡", cue: "반달 자세에서 위쪽 무릎 접어 발등 잡기" },
+  { id: "quad-stretch-anjaneyasana", name: "뒷발 잡기 안자네야아사나", sanskrit: "Ardha Bhekasana in Anjaneyasana", cat: "standing", dur: "좌우 1분", cue: "로우 런지에서 뒷발 잡고 허벅지 앞 늘리기" },
+  { id: "twisted-navasana", name: "파리브리타 나바아사나", sanskrit: "Parivrtta Navasana", cat: "core", dur: "좌우 5호흡", cue: "보트 자세에서 두 팔 앞뒤로 펼쳐 비틀기" },
+  { id: "one-leg-bridge", name: "에카 파다 세투 반다 사르방가아사나", sanskrit: "Eka Pada Setu Bandha Sarvangasana", cat: "backbend", dur: "좌우 5호흡", cue: "브릿지에서 한 다리 천장으로 곧게 뻗기" },
+  { id: "parsva-bakasana", name: "파르스바 바카아사나", sanskrit: "Parsva Bakasana", cat: "core", dur: "좌우 5호흡", cue: "손바닥 짚고 무릎 모아 한팔 위에서 균형" },
+  { id: "ardha-shalabhasana", name: "아르다 살라바아사나", sanskrit: "Ardha Salabhasana", cat: "backbend", dur: "좌우 5호흡", cue: "엎드려 가슴 살짝 들고 한 다리만 올리기" },
+
+  // ── 3단계-3: 새 변형 12종 추가 (기존 3종은 그림만 정밀 보완) ──
+  { id: "block-trikonasana", name: "블록을 사용한 트리코나아사나", sanskrit: "Block Trikonasana", cat: "standing", dur: "좌우 5호흡", cue: "블록 짚고 옆구리 길게, 위 팔 하늘로" },
+  { id: "wall-viparita-karani", name: "벽을 사용한 비파리타 카라니", sanskrit: "Wall Viparita Karani", cat: "core", dur: "3분", cue: "엉덩이 벽에 대고 두 다리 걸쳐 이완" },
+  { id: "strap-gomukhasana", name: "스트랩을 사용한 고무카아사나", sanskrit: "Strap Gomukhasana", cat: "fold", dur: "좌우 1분", cue: "등 뒤 스트랩 팽팽히 잡고 어깨 열기" },
+  { id: "bolster-setu-bandha", name: "볼스터를 사용한 세투 반다 사르방가아사나", sanskrit: "Bolster Supported Bridge", cat: "backbend", dur: "1분", cue: "천골 아래 볼스터 가로로 받치고 편히 쉬기" },
+  { id: "chair-parivrtta-sukhasana", name: "의자를 사용한 파리브리타 수카아사나", sanskrit: "Chair Seated Twist", cat: "seated", dur: "좌우 5호흡", cue: "의자 등받이 잡고 상체 깊게 비틀기" },
+  { id: "eagle-arms-gomukhasana", name: "가루다 암 고무카아사나", sanskrit: "Garudasana Arms Gomukhasana", cat: "seated", dur: "좌우 1분", cue: "소머리 다리에서 팔만 독수리 팔로 꼬기" },
+  { id: "thread-needle-kneeling", name: "파르스바 발라아사나", sanskrit: "Parsva Balasana", cat: "seated", dur: "좌우 5호흡", cue: "한 팔 겨드랑이 아래로 깊게 넣어 어깨 놓기" },
+  { id: "anantasana-strap", name: "스트랩을 사용한 아난타아사나", sanskrit: "Strap Anantasana", cat: "hips", dur: "좌우 1분", cue: "옆으로 누워 스트랩 걸고 위쪽 다리 당기기" },
+  { id: "puppy-on-blocks", name: "블록을 사용한 우타나 시소사아사나", sanskrit: "Block Uttana Shishosana", cat: "seated", dur: "1분", cue: "손·팔꿈치 블록에 올리고 가슴 낮추기" },
+  { id: "dolphin-one-leg", name: "에카 파다 아르다 핀차 마유라아사나", sanskrit: "Eka Pada Ardha Pincha Mayurasana", cat: "core", dur: "좌우 5호흡", cue: "돌고래 자세에서 한 다리 천장으로" },
+  { id: "mermaid-rajakapotasana", name: "인어공주 에카 파다 라자카포타아사나", sanskrit: "Mermaid Pose", cat: "hips", dur: "좌우 1분", cue: "비둘기에서 뒷발 걸고 두 손 머리 뒤로" },
+  { id: "locust-bind", name: "등 뒤 깍지 살라바아사나", sanskrit: "Baddha Salabhasana", cat: "backbend", dur: "5 호흡", cue: "엎드려 손 깍지 끼고 가슴·다리 들기" }
 ];
+
+const POS_MAP = {
+  // 시팅 (Sitting)
+  "sukhasana": "sitting", "sukhasana-side-right": "sitting", "sukhasana-side-left": "sitting",
+  "sukhasana-twist": "sitting", "sukhasana-urdhva-hasta": "sitting", "sukhasana-back-clasp": "sitting",
+  "sukhasana-fold": "sitting", "neck-side": "sitting", "ardha-padmasana": "sitting", "padmasana": "sitting",
+  "navasana": "sitting", "ardha-navasana": "sitting", "dandasana": "sitting", "paschimottanasana": "sitting",
+  "janu-sirsasana": "sitting", "parivrtta-janu-sirsasana": "sitting", "upavistha-konasana": "sitting",
+  "trianga-mukhaikapada": "sitting", "marichyasana-a": "sitting", "marichyasana-c": "sitting",
+  "marichyasana-b": "sitting", "marichyasana-d": "sitting", "hindolasana": "sitting",
+  "ardha-purvottanasana": "arm-balance",
+  "ardha-matsyendrasana": "sitting", "gomukhasana": "sitting", "gomukhasana-fold": "sitting",
+  "kraunchasana": "sitting", "pigeon": "sitting", "king-pigeon": "sitting",
+  "baddha-konasana": "sitting", "baddha-konasana-fold": "sitting", "double-pigeon": "sitting",
+  "meditation": "sitting", "siddhasana": "sitting", "ardha-baddha-padma-paschimottanasana": "sitting",
+  "hanumanasana": "sitting",
+  // 스탠딩 (Standing)
+  "downward-dog": "standing", "three-legged-dog": "standing", "dolphin": "standing",
+  "tadasana": "standing", "urdhva-hastasana": "standing", "standing-side-bend": "standing",
+  "uttanasana": "standing", "ardha-uttanasana": "standing", "utkatasana": "standing",
+  "warrior-1": "standing", "warrior-2": "standing", "warrior-3": "standing",
+  "reverse-warrior": "standing", "parsvakonasana": "standing", "trikonasana": "standing",
+  "parivrtta-trikonasana": "standing", "ardha-chandrasana": "standing", "high-lunge": "standing",
+  "lizard": "standing", "skandasana": "standing", "prasarita-padottanasana": "standing",
+  "tree": "standing", "garudasana": "standing", "natarajasana": "standing",
+  "malasana": "standing", "parivrtta-parsvakonasana": "standing", "parsvottanasana": "standing",
+  "utthita-hasta-padangusthasana": "standing", "ardha-baddha-padmottanasana-standing": "standing",
+  "utkata-konasana": "standing",
+  // 닐링 (Kneeling)
+  "cat-cow": "kneeling", "child": "kneeling", "marjaryasana": "kneeling", "thread-needle": "kneeling",
+  "anahatasana": "kneeling", "vajrasana": "kneeling", "virasana": "kneeling", "sasangasana": "kneeling",
+  "low-lunge": "kneeling", "low-lunge-backbend": "kneeling", "bird-dog": "kneeling",
+  "bharmanasana": "kneeling", "ustrasana": "kneeling", "ustrasana-one-hand": "kneeling",
+  "bitilasana": "kneeling",
+  "mandukasana": "kneeling", "parighasana": "kneeling",
+  // 프론 (Prone)
+  "cobra": "prone", "sphinx": "prone", "upward-dog": "prone",
+  "salabhasana": "prone", "dhanurasana": "prone", "prone-butterfly": "prone",
+  // 라이잉 (Lying)
+  "savasana": "lying", "supta-virasana": "lying", "sarvangasana": "lying", "halasana": "lying",
+  "viparita-karani": "lying", "dead-bug": "lying", "supta-padangusthasana": "lying",
+  "bridge": "lying", "supported-heart-opener": "lying", "supta-baddha-konasana": "lying",
+  "happy-baby": "lying", "apanasana": "lying", "supine-twist": "lying",
+  "figure-four": "lying", "matsyasana": "lying",
+  // 암밸런스 (Arm Balance)
+  "plank": "arm-balance", "vasisthasana": "arm-balance", "forearm-plank": "arm-balance",
+  "chaturanga": "arm-balance", "knee-to-nose": "arm-balance", "bakasana": "arm-balance",
+  "sirsasana": "arm-balance", "tolasana": "arm-balance", "purvottanasana": "arm-balance",
+  "wheel": "arm-balance", "wild-thing": "arm-balance",
+  // 3단계-1 추가 15종
+  "anantasana": "side-lying", "side-lying-quad-stretch": "side-lying", "side-lying-twist": "side-lying",
+  "block-gomukhasana": "sitting", "block-uttanasana": "standing", "block-ardha-chandrasana": "standing",
+  "strap-paschimottanasana": "sitting", "block-bridge": "lying",
+  "prayer-parivrtta-parsvakonasana": "standing", "humble-warrior": "standing", "eagle-arm-utkatasana": "standing",
+  "twisted-anjaneyasana": "kneeling", "open-wing-sphinx": "prone",
+  "thread-needle-kneeling-twist": "kneeling", "reclined-twist-eagle": "lying",
+  // 3단계-2 추가 15종
+  "bolster-balasana": "kneeling", "bolster-supta-baddha-konasana": "lying",
+  "block-malasana": "standing", "block-janu-sirsasana": "sitting",
+  "strap-supta-padangusthasana": "lying", "bind-parsvakonasana": "standing",
+  "skandasana-bind": "standing", "eagle-warrior-1": "standing",
+  "revolved-utkatasana": "standing", "chapasana": "standing",
+  "quad-stretch-anjaneyasana": "kneeling", "twisted-navasana": "sitting",
+  "one-leg-bridge": "lying", "parsva-bakasana": "arm-balance",
+  "ardha-shalabhasana": "prone",
+  // 3단계-3 추가 12종
+  "block-trikonasana": "standing", "wall-viparita-karani": "lying",
+  "strap-gomukhasana": "sitting", "bolster-setu-bandha": "lying",
+  "chair-parivrtta-sukhasana": "sitting", "eagle-arms-gomukhasana": "sitting",
+  "thread-needle-kneeling": "kneeling", "anantasana-strap": "side-lying",
+  "puppy-on-blocks": "kneeling", "dolphin-one-leg": "arm-balance",
+  "mermaid-rajakapotasana": "sitting", "locust-bind": "prone"
+};
+POSES.forEach(p => { p.pos = POS_MAP[p.id] || "sitting"; });
 
 const CATS = [
   { key: 'all', label: '전체' },
-  { key: 'seated', label: '좌법·도입' },
+  { key: 'sitting', label: '시팅' },
   { key: 'standing', label: '스탠딩' },
-  { key: 'core', label: '코어·암밸런스' },
-  { key: 'fold', label: '전굴·트위스트' },
-  { key: 'backbend', label: '후굴' },
-  { key: 'hips', label: '고관절·이완' }
+  { key: 'kneeling', label: '닐링' },
+  { key: 'prone', label: '프론' },
+  { key: 'lying', label: '라이잉' },
+  { key: 'side-lying', label: '사이드 라이잉' },
+  { key: 'arm-balance', label: '암밸런스' }
 ];
 
 const CAT_LABEL = {};
-CATS.forEach(c => { CAT_LABEL[c.key] = c.label; });
+const POS_ORDER = {};
+CATS.forEach((c, idx) => { CAT_LABEL[c.key] = c.label; if (c.key !== 'all') POS_ORDER[c.key] = idx; });
 
-// 아사나 그림은 카테고리별 스프라이트 시트 한 장에 모여 있어요 (101장을 한 번에 불러오기 위한 방식)
+// 아사나 그림은 카테고리별 스프라이트 시트 한 장에 모여 있어요 (158장을 한 번에 불러오기 위한 방식)
 const SPRITE_COLS = 5;
 const SPRITES = {
   seated:   { src: 'assets/sheet-seated.jpg' },
@@ -799,6 +1386,7 @@ function showToast(msg) {
 
 function saveItems() {
   localStorage.setItem(K_ITEMS, JSON.stringify(stateItems));
+  if (typeof syncActiveSeq === 'function') syncActiveSeq();
 }
 
 function escapeHtml(s) {
@@ -811,7 +1399,7 @@ function escapeHtml(s) {
 
 function matches(p, q) {
   if (!q) return true;
-  const hay = (p.name + ' ' + p.sanskrit + ' ' + p.cue + ' ' + CAT_LABEL[p.cat]).toLowerCase();
+  const hay = (p.name + ' ' + p.sanskrit + ' ' + p.cue + ' ' + CAT_LABEL[p.pos]).toLowerCase();
   return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
 }
 
@@ -819,7 +1407,7 @@ function renderTabs() {
   const el = document.getElementById('tabs');
   el.innerHTML = '';
   CATS.forEach(c => {
-    const n = c.key === 'all' ? POSES.length : POSES.filter(p => p.cat === c.key).length;
+    const n = c.key === 'all' ? POSES.length : POSES.filter(p => p.pos === c.key).length;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'tab' + (activeCat === c.key ? ' active' : '');
@@ -845,8 +1433,8 @@ function renderPalette() {
   const el = document.getElementById('palette');
   const countEl = document.getElementById('paletteCount');
   const list = POSES.filter(p =>
-    (activeCat === 'all' || p.cat === activeCat) && matches(p, query)
-  );
+    (activeCat === 'all' || p.pos === activeCat) && matches(p, query)
+  ).sort((a, b) => (POS_ORDER[a.pos] ?? 99) - (POS_ORDER[b.pos] ?? 99));
 
   countEl.textContent = query
     ? `${list.length}동작 찾음`
@@ -865,11 +1453,16 @@ function renderPalette() {
     card.type = 'button';
     card.className = 'pose-chip';
     card.innerHTML = `
+      <span class="pose-info-btn" role="button" tabindex="0" title="자세 상세 보기" aria-label="자세 상세 보기">i</span>
       <span class="pose-img"></span>
       <div class="pose-chip-name">${escapeHtml(p.name)}</div>
-      <div class="pose-chip-tag">${escapeHtml(CAT_LABEL[p.cat] || '')}</div>
+      <div class="pose-chip-tag">${escapeHtml(CAT_LABEL[p.pos] || '')}</div>
     `;
     spriteStyle(card.querySelector('.pose-img'), p);
+    card.querySelector('.pose-info-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      openPoseModal(p, null);
+    });
     card.addEventListener('click', () => {
       stateItems.push({
         uid: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -887,76 +1480,51 @@ function renderPalette() {
 }
 
 function renderList() {
-  const list = document.getElementById('seqList');
+  const grid = document.getElementById('icGrid');
   const countEl = document.getElementById('seqCount');
-  countEl.textContent = `${stateItems.length}동작`;
-  list.innerHTML = '';
+  const titleEl = document.getElementById('icTitle');
+  const subEl = document.getElementById('icSub');
+  if (titleEl) titleEl.textContent = (document.getElementById('seqTitle')?.value || '').trim() || '모닝 빈야사 베이직';
+  if (subEl) subEl.textContent = (document.getElementById('seqSub')?.value || '').trim() || '김해요가크루 · 라트나';
+  if (countEl) countEl.textContent = `${stateItems.length}동작 · 탭해서 순서/상세 수정`;
+  if (!grid) return;
+  grid.innerHTML = '';
 
   if (stateItems.length === 0) {
-    list.innerHTML = `<div class="empty-state">위에서 옐리 아사나를 탭해 시퀀스를 채워 보세요.</div>`;
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">위에서 옐리 아사나를 탭해 시퀀스 카드를 채워 보세요.</div>`;
     return;
   }
 
   stateItems.forEach((item, idx) => {
     const pose = POSE_BY_ID[item.poseId] || POSES[0];
-    const row = document.createElement('div');
-    row.className = 'seq-item';
-    row.innerHTML = `
-      <div class="seq-num">${idx + 1}</div>
-      <div class="seq-img"></div>
-      <div class="seq-body">
-        <div class="seq-title-row">
-          <span class="seq-name">${escapeHtml(pose.name)}</span>
-          <span class="seq-sanskrit">${escapeHtml(pose.sanskrit)}</span>
-        </div>
-        <div class="seq-controls-row">
-          <input class="mini-input dur" type="text" value="${escapeHtml(item.dur)}" placeholder="시간/호흡" aria-label="시간 또는 호흡">
-          <input class="mini-input cue" type="text" value="${escapeHtml(item.cue)}" placeholder="티칭 큐" aria-label="티칭 큐">
-        </div>
+    const tile = document.createElement('div');
+    tile.className = 'ic-tile';
+    tile.innerHTML = `
+      <span class="ic-tile-num">${idx + 1}</span>
+      <div class="ic-tile-moves">
+        <button class="ic-mv prev" type="button" title="앞으로" ${idx === 0 ? 'disabled' : ''}>◀</button>
+        <button class="ic-mv next" type="button" title="뒤로" ${idx === stateItems.length - 1 ? 'disabled' : ''}>▶</button>
       </div>
-      <div class="seq-btns">
-        <button class="icon-btn up" type="button" title="위로" ${idx === 0 ? 'disabled style="opacity:0.35"' : ''}>↑</button>
-        <button class="icon-btn down" type="button" title="아래로" ${idx === stateItems.length - 1 ? 'disabled style="opacity:0.35"' : ''}>↓</button>
-        <button class="icon-btn del" type="button" title="삭제">×</button>
-      </div>
+      <div class="ic-tile-img"></div>
+      <div class="ic-tile-name">${escapeHtml(pose.name)}</div>
+      <div class="ic-tile-dur">${escapeHtml(item.dur)}</div>
     `;
-    spriteStyle(row.querySelector('.seq-img'), pose);
+    spriteStyle(tile.querySelector('.ic-tile-img'), pose);
 
-    const durInput = row.querySelector('.dur');
-    const cueInput = row.querySelector('.cue');
-    durInput.addEventListener('input', e => {
-      stateItems[idx].dur = e.target.value;
-      saveItems();
-      drawCard();
-    });
-    cueInput.addEventListener('input', e => {
-      stateItems[idx].cue = e.target.value;
-      saveItems();
-      drawCard();
-    });
-
-    row.querySelector('.up').addEventListener('click', () => {
+    tile.querySelector('.prev').addEventListener('click', e => {
+      e.stopPropagation();
       if (idx === 0) return;
       [stateItems[idx - 1], stateItems[idx]] = [stateItems[idx], stateItems[idx - 1]];
-      saveItems();
-      renderList();
-      drawCard();
+      saveItems(); renderList(); drawCard();
     });
-    row.querySelector('.down').addEventListener('click', () => {
+    tile.querySelector('.next').addEventListener('click', e => {
+      e.stopPropagation();
       if (idx === stateItems.length - 1) return;
       [stateItems[idx + 1], stateItems[idx]] = [stateItems[idx], stateItems[idx + 1]];
-      saveItems();
-      renderList();
-      drawCard();
+      saveItems(); renderList(); drawCard();
     });
-    row.querySelector('.del').addEventListener('click', () => {
-      stateItems.splice(idx, 1);
-      saveItems();
-      renderList();
-      drawCard();
-    });
-
-    list.appendChild(row);
+    tile.addEventListener('click', () => openPoseModal(pose, idx));
+    grid.appendChild(tile);
   });
 }
 
@@ -995,7 +1563,7 @@ function drawCard() {
   ctx.fillText('YELLI YOGA SEQUENCE', 72, 92);
 
   ctx.fillStyle = '#2C2724';
-  ctx.font = '700 54px Hahmlet, Pretendard, serif';
+  ctx.font = '700 54px Pretendard, sans-serif';
   ctx.fillText(stateTitle || '요가 시퀀스', 72, 158);
 
   ctx.fillStyle = '#766D65';
@@ -1168,9 +1736,289 @@ renderPalette();
 renderList();
 drawCard();
 
+const pmBackdrop = document.getElementById('poseModalBackdrop');
+const pmClose = document.getElementById('pmClose');
+let modalPose = null;
+let modalSeqIdx = null;
+
+function openPoseModal(pose, seqIdx) {
+  modalPose = pose;
+  modalSeqIdx = seqIdx;
+  document.getElementById('pmPos').textContent = CAT_LABEL[pose.pos] || '';
+  document.getElementById('pmTitle').textContent = pose.name;
+  document.getElementById('pmSanskrit').textContent = pose.sanskrit;
+  spriteStyle(document.getElementById('pmImg'), pose);
+  document.getElementById('pmDefault').textContent = `${pose.dur} · ${pose.cue}`;
+
+  const editArea = document.getElementById('pmEditArea');
+  const actionBtn = document.getElementById('pmActionBtn');
+  if (seqIdx !== null && stateItems[seqIdx]) {
+    editArea.style.display = 'flex';
+    const orderSel = document.getElementById('pmOrder');
+    orderSel.innerHTML = stateItems.map((_, n) => `<option value="${n}" ${n === seqIdx ? 'selected' : ''}>${n + 1}번</option>`).join('');
+    document.getElementById('pmDur').value = stateItems[seqIdx].dur;
+    document.getElementById('pmCue').value = stateItems[seqIdx].cue;
+    actionBtn.textContent = '수정 내용 적용';
+    document.getElementById('pmDelBtn').style.display = 'block';
+  } else {
+    editArea.style.display = 'none';
+    actionBtn.textContent = '+ 시퀀스에 추가';
+    document.getElementById('pmDelBtn').style.display = 'none';
+  }
+  pmBackdrop.classList.add('open');
+  pmBackdrop.setAttribute('aria-hidden', 'false');
+}
+
+function closePoseModal() {
+  pmBackdrop.classList.remove('open');
+  pmBackdrop.setAttribute('aria-hidden', 'true');
+}
+pmClose.addEventListener('click', closePoseModal);
+pmBackdrop.addEventListener('click', e => { if (e.target === pmBackdrop) closePoseModal(); });
+document.getElementById('pmActionBtn').addEventListener('click', () => {
+  if (modalSeqIdx !== null && stateItems[modalSeqIdx]) {
+    const targetIdx = parseInt(document.getElementById('pmOrder').value, 10);
+    stateItems[modalSeqIdx].dur = document.getElementById('pmDur').value;
+    stateItems[modalSeqIdx].cue = document.getElementById('pmCue').value;
+    if (!isNaN(targetIdx) && targetIdx !== modalSeqIdx) {
+      const [moved] = stateItems.splice(modalSeqIdx, 1);
+      stateItems.splice(targetIdx, 0, moved);
+    }
+    saveItems();
+    renderList();
+    drawCard();
+    closePoseModal();
+    showToast('수정했어요');
+  } else if (modalPose) {
+    stateItems.push({
+      uid: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      poseId: modalPose.id,
+      dur: modalPose.dur,
+      cue: modalPose.cue
+    });
+    saveItems();
+    renderList();
+    drawCard();
+    closePoseModal();
+    showToast(`${modalPose.name} 추가했어요`);
+  }
+});
+document.getElementById('pmDelBtn').addEventListener('click', () => {
+  if (modalSeqIdx !== null && stateItems[modalSeqIdx]) {
+    stateItems.splice(modalSeqIdx, 1);
+    saveItems(); renderList(); drawCard(); closePoseModal();
+    showToast('시퀀스에서 뺐어요');
+  }
+});
+document.getElementById('seqTitle')?.addEventListener('input', () => { renderList(); if (typeof syncActiveSeq === 'function') syncActiveSeq(); });
+document.getElementById('seqSub')?.addEventListener('input', () => { renderList(); if (typeof syncActiveSeq === 'function') syncActiveSeq(); });
+
+const K_SAVED = 'yelli_seq_saved_v1';
+const K_ACTIVE = 'yelli_seq_active_v1';
+let savedSeqs = [];
+let activeSeqId = localStorage.getItem(K_ACTIVE) || '';
+
+function initSavedSeqs() {
+  try {
+    const raw = localStorage.getItem(K_SAVED);
+    if (raw) savedSeqs = JSON.parse(raw);
+  } catch (e) { savedSeqs = []; }
+  if (!Array.isArray(savedSeqs) || savedSeqs.length === 0) {
+    const firstId = 'seq_' + Date.now();
+    savedSeqs = [{
+      id: firstId,
+      title: stateTitle || DEFAULT_TITLE,
+      sub: stateSub || DEFAULT_SUB,
+      items: JSON.parse(JSON.stringify(stateItems))
+    }];
+    activeSeqId = firstId;
+    persistSavedSeqs();
+  }
+  if (!savedSeqs.some(s => s.id === activeSeqId)) {
+    activeSeqId = savedSeqs[0].id;
+    localStorage.setItem(K_ACTIVE, activeSeqId);
+  }
+  const cur = savedSeqs.find(s => s.id === activeSeqId);
+  if (cur) {
+    stateTitle = cur.title;
+    stateSub = cur.sub;
+    stateItems = JSON.parse(JSON.stringify(cur.items || []));
+    const tEl = document.getElementById('seqTitle');
+    const sEl = document.getElementById('seqSub');
+    if (tEl) tEl.value = stateTitle;
+    if (sEl) sEl.value = stateSub;
+  }
+}
+
+function persistSavedSeqs() {
+  localStorage.setItem(K_SAVED, JSON.stringify(savedSeqs));
+  localStorage.setItem(K_ACTIVE, activeSeqId);
+}
+
+function syncActiveSeq() {
+  const cur = savedSeqs.find(s => s.id === activeSeqId);
+  if (!cur) return;
+  cur.title = (document.getElementById('seqTitle')?.value ?? stateTitle).trim() || '제목 없는 시퀀스';
+  cur.sub = (document.getElementById('seqSub')?.value ?? stateSub).trim();
+  cur.items = JSON.parse(JSON.stringify(stateItems));
+  persistSavedSeqs();
+  renderSeqBar();
+  renderSavedList();
+}
+
+function switchSeq(id) {
+  const target = savedSeqs.find(s => s.id === id);
+  if (!target) return;
+  activeSeqId = target.id;
+  stateTitle = target.title;
+  stateSub = target.sub;
+  stateItems = JSON.parse(JSON.stringify(target.items || []));
+  localStorage.setItem(K_TITLE, stateTitle);
+  localStorage.setItem(K_SUB, stateSub);
+  localStorage.setItem(K_ITEMS, JSON.stringify(stateItems));
+  localStorage.setItem(K_ACTIVE, activeSeqId);
+  const tEl = document.getElementById('seqTitle');
+  const sEl = document.getElementById('seqSub');
+  if (tEl) tEl.value = stateTitle;
+  if (sEl) sEl.value = stateSub;
+  renderList();
+  drawCard();
+  renderSeqBar();
+  renderSavedList();
+}
+
+function createNewSeq(copyFrom = null) {
+  const n = savedSeqs.length + 1;
+  const newId = 'seq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+  const newSeq = {
+    id: newId,
+    title: copyFrom ? `${copyFrom.title} (복사)` : `새 시퀀스 ${n}`,
+    sub: copyFrom ? copyFrom.sub : (stateSub || DEFAULT_SUB),
+    items: copyFrom ? JSON.parse(JSON.stringify(copyFrom.items || [])) : []
+  };
+  savedSeqs.push(newSeq);
+  persistSavedSeqs();
+  switchSeq(newId);
+  showToast(`${n}번 시퀀스를 만들었어요`);
+}
+
+function deleteSeq(id) {
+  if (savedSeqs.length <= 1) {
+    showToast('최소 1개 시퀀스는 남겨 두어야 해요');
+    return;
+  }
+  const idx = savedSeqs.findIndex(s => s.id === id);
+  if (idx === -1) return;
+  savedSeqs.splice(idx, 1);
+  if (activeSeqId === id) {
+    activeSeqId = savedSeqs[Math.max(0, idx - 1)].id;
+  }
+  persistSavedSeqs();
+  switchSeq(activeSeqId);
+  showToast('시퀀스를 삭제했어요');
+}
+
+function renderSeqBar() {
+  const bar = document.getElementById('seqBar');
+  if (!bar) return;
+  bar.innerHTML = '';
+  savedSeqs.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'seq-pill' + (s.id === activeSeqId ? ' active' : '');
+    b.textContent = `${i + 1}. ${s.title || '제목 없음'} (${(s.items || []).length})`;
+    b.addEventListener('click', () => switchSeq(s.id));
+    bar.appendChild(b);
+  });
+  const addB = document.createElement('button');
+  addB.type = 'button';
+  addB.className = 'seq-pill new-btn';
+  addB.textContent = '+ 새 시퀀스';
+  addB.addEventListener('click', () => createNewSeq());
+  bar.appendChild(addB);
+}
+
+function renderSavedList() {
+  const list = document.getElementById('savedList');
+  if (!list) return;
+  list.innerHTML = '';
+  savedSeqs.forEach((s, i) => {
+    const isAct = s.id === activeSeqId;
+    const card = document.createElement('div');
+    card.className = 'saved-card' + (isAct ? ' active' : '');
+    const items = s.items || [];
+    card.innerHTML = `
+      <div class="saved-card-top">
+        <div>
+          <div class="saved-title">${i + 1}. ${escapeHtml(s.title || '제목 없음')}</div>
+          <div class="saved-sub">${escapeHtml(s.sub || '')} · ${items.length}동작</div>
+        </div>
+        <span class="saved-badge">${isAct ? '편집 중' : `${i + 1}번`}</span>
+      </div>
+      <div class="saved-thumbs"></div>
+      <div class="saved-actions">
+        <button type="button" class="open-btn ${isAct ? '' : 'primary'}">${isAct ? '현재 시퀀스' : '불러오기'}</button>
+        <button type="button" class="dup-btn">복제</button>
+        <button type="button" class="del-btn danger">삭제</button>
+      </div>
+    `;
+    const thumbs = card.querySelector('.saved-thumbs');
+    items.slice(0, 5).forEach(it => {
+      const p = POSE_BY_ID[it.poseId];
+      if (!p) return;
+      const t = document.createElement('span');
+      t.className = 'saved-thumb';
+      spriteStyle(t, p);
+      thumbs.appendChild(t);
+    });
+    if (items.length > 5) {
+      const m = document.createElement('span');
+      m.className = 'saved-more';
+      m.textContent = `+${items.length - 5}`;
+      thumbs.appendChild(m);
+    }
+    if (items.length === 0) {
+      thumbs.innerHTML = '<span style="font-size:0.74rem;color:var(--ink-muted);">아직 동작이 없어요</span>';
+    }
+    const openTarget = () => {
+      switchSeq(s.id);
+      const panel = document.getElementById('seqCardPanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    card.addEventListener('click', openTarget);
+    card.querySelector('.open-btn').addEventListener('click', e => { e.stopPropagation(); openTarget(); });
+    card.querySelector('.dup-btn').addEventListener('click', e => { e.stopPropagation(); createNewSeq(s); });
+    card.querySelector('.del-btn').addEventListener('click', e => { e.stopPropagation(); deleteSeq(s.id); });
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('newSeqBtn')?.addEventListener('click', () => createNewSeq());
+initSavedSeqs();
+renderList();
+drawCard();
+renderSeqBar();
+renderSavedList();
+document.getElementById('togglePaletteBtn')?.addEventListener('click', () => {
+  const sec = document.getElementById('togglePaletteBtn').closest('section');
+  const collapsed = sec.classList.toggle('palette-collapsed');
+  document.getElementById('togglePaletteBtn').textContent = collapsed ? '펼치기' : '접기';
+});
+
+// ---- PWA (홈 화면 설치 · 오프라인 실행 · 새 버전 자동 반영) ----
 if ('serviceWorker' in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let swReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || swReloaded) return;
+    swReloaded = true;
+    location.reload();
+  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => reg.update().catch(() => {}))
+      .catch(() => {});
   });
 }
 </script>
