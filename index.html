@@ -2309,6 +2309,14 @@ document.getElementById('seqSub')?.addEventListener('input', () => { renderList(
 const K_SAVED = 'yelli_seq_saved_v1';
 const K_ACTIVE = 'yelli_seq_active_v1';
 const K_BLANK_V7 = 'yelli_seq_blank_v7';
+/* 예전 기본 시퀀스(모닝 빈야사 베이직)에 자동으로 들어가 있던 큐 메모 */
+const LEGACY_DEFAULT_CUES = {
+  'sukhasana': ['호흡 고르기 · 인사', '호흡 정리 · 마무리'],
+  'downward-dog': ['척추 길게 뻗기'],
+  'cobra': ['가슴 열며 부드럽게 후굴'],
+  'warrior-2': ['하체 단단히 지지하기'],
+  'tree': ['시선 고정 · 균형']
+};
 let savedSeqs = [];
 let activeSeqId = localStorage.getItem(K_ACTIVE) || '';
 
@@ -2330,17 +2338,18 @@ function initSavedSeqs() {
   }
   // v7: 예전 버전이 자동으로 채워 두었던 기본 호흡·시간·메모를 한 번만 비운다
   try {
-    if (!localStorage.getItem(K_BLANK_V7)) {
+    if (localStorage.getItem(K_BLANK_V7) !== '2') {
       let changed = false;
       savedSeqs.forEach(sq => {
         (sq.items || []).forEach(it => {
           const pose = POSE_BY_ID[it.poseId];
           if (!pose) return;
+          const legacyCues = LEGACY_DEFAULT_CUES[it.poseId] || [];
           if (it.dur === pose.dur) { it.dur = ''; changed = true; }
-          if (it.cue === pose.cue) { it.cue = ''; changed = true; }
+          if (it.cue === pose.cue || legacyCues.indexOf(it.cue) !== -1) { it.cue = ''; changed = true; }
         });
       });
-      localStorage.setItem(K_BLANK_V7, '1');
+      localStorage.setItem(K_BLANK_V7, '2');
       if (changed) persistSavedSeqs();
     }
   } catch (e) {}
