@@ -1155,6 +1155,251 @@
   .up-note b { font-weight: 800; color: var(--ink); }
   .up-note span { font-size: 0.68rem; opacity: 0.85; }
 
+  /* ---- 이용권 창 안: 이용 문의 링크 · 기기 초과 시 초기화 요청 ---- */
+  .up-inquiry-link {
+    display: block;
+    width: 100%;
+    margin: 9px 0 0;
+    padding: 9px 10px;
+    border: 1px dashed var(--border);
+    border-radius: 11px;
+    background: var(--bg);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+  .up-inquiry-link:active { transform: scale(0.99); }
+  .up-reset-ask {
+    display: none;
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 11px 12px;
+    border: 1px solid var(--lavender);
+    border-radius: 13px;
+    background: var(--lavender-soft);
+    color: var(--lavender-deep);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+  }
+  .up-reset-ask.show { display: block; }
+  .up-reset-ask:active { transform: scale(0.99); }
+  .up-reset-ask small {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* ---- 인앱 문의 모달 ---- */
+  .hidden { display: none !important; }
+  .inq-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 13, 24, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    z-index: 96;
+  }
+  .inq-backdrop.open { display: flex; }
+  .inq-modal {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 16px 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  }
+  @media (min-width: 420px) {
+    .inq-modal { padding: 22px 20px 18px; }
+  }
+  .inq-kicker {
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--sage);
+  }
+  .inq-title {
+    margin: 3px 0 6px;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .inq-sub {
+    margin: 0 0 14px;
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .inq-block { margin-bottom: 12px; }
+  .inq-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+  .inq-opt { font-weight: 700; color: var(--ink-muted); opacity: 0.8; }
+  .inq-cats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .inq-cat {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 10px 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .inq-cat[aria-pressed="true"] {
+    background: var(--lavender-soft);
+    border-color: var(--lavender);
+    color: var(--lavender-deep);
+  }
+  .inq-cat:active { transform: scale(0.98); }
+  .inq-modal input[type="text"],
+  .inq-modal textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 0.84rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    outline: none;
+  }
+  .inq-modal input[type="text"]:focus,
+  .inq-modal textarea:focus { border-color: var(--sage); }
+  .inq-modal textarea { min-height: 92px; resize: vertical; line-height: 1.55; }
+  .inq-hint {
+    margin: 5px 0 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+  .inq-error {
+    margin: 2px 0 8px;
+    min-height: 0.95em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--danger);
+  }
+  .inq-send {
+    width: 100%;
+    border: 1px solid var(--lavender);
+    border-radius: 13px;
+    background: var(--lavender);
+    color: #fff;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    padding: 13px 12px;
+    cursor: pointer;
+  }
+  .inq-send:active { transform: scale(0.99); }
+  .inq-send:disabled { opacity: 0.6; }
+  .inq-foot {
+    margin: 12px 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--ink-muted);
+  }
+  .inq-foot b { color: var(--ink); font-weight: 800; overflow-wrap: anywhere; }
+  .inq-foot-copy {
+    display: inline-block;
+    margin-left: 4px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 7px;
+    cursor: pointer;
+  }
+  .inq-box {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+    padding: 14px 13px;
+    text-align: center;
+  }
+  .inq-box .ib-ico { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+  .inq-box b { display: block; font-size: 0.92rem; font-weight: 800; margin-bottom: 5px; }
+  .inq-box p { margin: 0; font-size: 0.75rem; line-height: 1.6; color: var(--ink-muted); word-break: keep-all; }
+  .inq-box .ib-mail { display: inline-block; margin-top: 8px; font-size: 0.78rem; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+  .inq-box-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .inq-box-acts > * { flex: 1 1 130px; min-width: 0; }
+  .inq-box-acts button,
+  .inq-box-acts a {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 10px 8px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .inq-box-acts .strong { border-color: var(--sage); background: var(--sage-soft); color: var(--sage); }
+
+  /* ---- 홈 하단 문의 카드 ---- */
+  .home-inquiry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 4px 0 0;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .home-inquiry:active { transform: scale(0.995); }
+  .home-inquiry .hi-ico { font-size: 1.15rem; line-height: 1; }
+  .home-inquiry .hi-txt { min-width: 0; }
+  .home-inquiry .hi-t { display: block; font-size: 0.86rem; font-weight: 800; letter-spacing: -0.02em; }
+  .home-inquiry .hi-d { display: block; margin-top: 2px; font-size: 0.69rem; line-height: 1.45; color: var(--ink-muted); }
+  .home-inquiry .hi-arrow { margin-left: auto; color: var(--ink-muted); font-size: 0.9rem; }
+
   /* =========================================================
      5탭 올인원 셸 · 아로마·명상 / 수업 노트 / 수업 정산 / 강사 공고
      ========================================================= */
@@ -1800,6 +2045,16 @@
     <span class="bc-desc">테마별 블렌드 6종 · 용도별 방울 환산, 수업 시작부터 마무리까지 명상 멘트 9개</span>
     <span class="bc-cta" id="homeBonusCta">🔒 올인원 구매 시 무료 제공 (샘플 보기)</span>
   </button>
+
+  <div class="home-sec">도움</div>
+  <button class="home-inquiry" type="button" id="homeInquiryBtn">
+    <span class="hi-ico" aria-hidden="true">💬</span>
+    <span class="hi-txt">
+      <span class="hi-t">기기 초기화 · 문의하기</span>
+      <span class="hi-d">휴대폰 분실·기기 변경, 오류·건의를 적어 주시면 확인해서 답장드려요</span>
+    </span>
+    <span class="hi-arrow" aria-hidden="true">↗</span>
+  </button>
 </div>
 
 <div class="app view" id="view-seq" data-view="seq" hidden>
@@ -2249,10 +2504,75 @@
         <button id="upCodeBtn" type="button">열기</button>
       </div>
       <p class="up-error" id="upError"></p>
+      <button class="up-reset-ask" id="upResetAsk" type="button">🔄 기기 초기화 요청하기<small>휴대폰을 바꿨거나 분실했을 때 · 방금 입력한 코드로 요청서를 열어 드려요</small></button>
       <p style="margin:8px 0 0;font-size:11.5px;color:var(--ink-muted);line-height:1.5">기간권은 구매한 기간(1개월·3개월·6개월·1년·평생)만큼 쓸 수 있어요. 기간은 코드를 <b>처음 입력한 날</b>부터 시작해요.</p>
     </div>
 
     <p class="up-note">이용권 구매 · 인스타그램 <b>@yoga_ratna_</b> DM<br><span>스마트스토어 결제 링크는 준비 중이에요</span></p>
+    <button class="up-inquiry-link" id="upInquiryLink" type="button">기기 변경(초기화) · 이용 문의</button>
+  </div>
+</div>
+
+<!-- ===================== 인앱 문의 모달 (기기 초기화 · 오류 · 건의) ===================== -->
+<div class="inq-backdrop" id="inqBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="inqTitle">
+  <div class="inq-modal">
+    <button class="up-close" id="inqClose" type="button" aria-label="닫기">×</button>
+    <div class="inq-kicker">YELLI NOTE · HELP</div>
+    <h2 class="inq-title" id="inqTitle">문의하기</h2>
+    <p class="inq-sub" id="inqSub">휴대폰을 바꿨거나 오류가 생겼을 때 적어 주시면 확인해서 답장드려요.</p>
+
+    <div id="inqForm">
+      <div class="inq-block">
+        <span class="inq-label" id="inqCatLabel">문의 유형</span>
+        <div class="inq-cats" id="inqCats" role="group" aria-labelledby="inqCatLabel">
+          <button class="inq-cat" type="button" data-cat="reset" aria-pressed="true">🔄 기기 초기화</button>
+          <button class="inq-cat" type="button" data-cat="bug" aria-pressed="false">🛠️ 오류·장애</button>
+          <button class="inq-cat" type="button" data-cat="suggest" aria-pressed="false">💡 기능 건의</button>
+          <button class="inq-cat" type="button" data-cat="other" aria-pressed="false">💬 기타 문의</button>
+        </div>
+      </div>
+
+      <div class="inq-block">
+        <label class="inq-label" for="inqCodeInput">이용권 코드 <span class="inq-opt">선택</span></label>
+        <input id="inqCodeInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: YELLI-PRO-2026">
+        <p class="inq-hint" id="inqCodeHint">분실·기기 변경 시 기존 코드를 적어 주세요</p>
+      </div>
+
+      <div class="inq-block">
+        <label class="inq-label" for="inqContactInput">회신받을 연락처</label>
+        <input id="inqContactInput" type="text" inputmode="email" autocomplete="email" spellcheck="false" placeholder="이메일 또는 카톡 ID · 전화번호">
+      </div>
+
+      <div class="inq-block">
+        <label class="inq-label" for="inqMessageInput">문의 내용</label>
+        <textarea id="inqMessageInput" rows="4" maxlength="2000" placeholder="휴대폰 분실/기기 변경으로 초기화 요청드려요."></textarea>
+      </div>
+
+      <p class="inq-error" id="inqError"></p>
+      <button class="inq-send" id="inqSendBtn" type="button">문의 보내기</button>
+    </div>
+
+    <div class="inq-box hidden" id="inqSentBox">
+      <span class="ib-ico" aria-hidden="true">🌿</span>
+      <b>문의를 접수했어요</b>
+      <p id="inqSentText">확인하고 적어 주신 연락처로 답장드릴게요. 기기 초기화는 보통 하루 안에 처리돼요.</p>
+      <div class="inq-box-acts">
+        <button class="strong" type="button" id="inqSentClose">닫기</button>
+      </div>
+    </div>
+
+    <div class="inq-box hidden" id="inqOfflineBox">
+      <span class="ib-ico" aria-hidden="true">✉️</span>
+      <b>앱에서는 바로 보내지 못했어요</b>
+      <p id="inqOfflineText">지금은 문의를 앱에서 바로 보낼 수 없어요. 아래 메일로 같은 내용을 보내 주시면 확인해서 도와드릴게요.</p>
+      <a class="ib-mail" href="mailto:wellness_ratna@naver.com">wellness_ratna@naver.com</a>
+      <div class="inq-box-acts">
+        <button class="strong" type="button" id="inqCopyMail">메일 주소 복사</button>
+        <button type="button" id="inqRetry">다시 보내기</button>
+      </div>
+    </div>
+
+    <p class="inq-foot">이메일 문의 <b>wellness_ratna@naver.com</b><button class="inq-foot-copy" type="button" id="inqFootCopy">복사</button></p>
   </div>
 </div>
 
@@ -3647,6 +3967,7 @@ function openUpgrade(reason = 'cta', pose = null) {
   highlightPlanCard(focusPlan);
   upError.textContent = '';
   upCodeInput.value = '';
+  if (window.yelliInquiry) window.yelliInquiry.resetAsk('');
   upBackdrop.classList.add('open');
   upBackdrop.setAttribute('aria-hidden', 'false');
   setTimeout(() => { try { upCodeInput.focus({ preventScroll: true }); } catch (e) {} }, 80);
@@ -3719,6 +4040,11 @@ function tryUnlock() {
     }
     finish();
     upError.textContent = result.error || '코드가 맞지 않아요. 구매하신 코드를 다시 확인해 주세요.';
+    // 기기 수를 초과했다는 안내면 바로 아래에 '기기 초기화 요청하기'를 띄운다
+    var data = result.data || null;
+    var deviceLimited = !!(data && Number(data.maxDevices) > 0 && Number(data.devices) >= Number(data.maxDevices));
+    if (!deviceLimited) deviceLimited = /이미 사용 중|기기 수|초과|등록 가능한 기기/.test(result.error || '');
+    if (window.yelliInquiry) window.yelliInquiry.resetAsk(deviceLimited ? code : '');
   });
 }
 
@@ -5727,6 +6053,272 @@ setTimeout(recheckLicense, 600);
   var startTab = 'home';
   try { startTab = sessionStorage.getItem(TAB_KEY) || 'home'; } catch (e) {}
   switchTab(startTab, true);
+})();
+</script>
+<script>
+/* =========================================================
+   인앱 문의 — 기기 초기화 · 오류·장애 · 기능 건의 · 기타 문의
+   홈 하단 카드 · 이용권 입력 창 아래 링크 · 기기 수 초과 안내에서 열린다.
+   접수: POST https://yelli-license-api.vercel.app/api/inquiry
+   (Pickle 미니앱은 바깥 통신이 막혀 있어 보내지 못하면
+    wellness_ratna@naver.com 안내로 자연스럽게 넘긴다)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var EMAIL = 'wellness_ratna@naver.com';
+  var API = (typeof LICENSE_API === 'string' ? LICENSE_API : 'https://yelli-license-api.vercel.app') + '/api/inquiry';
+  var MAX_MESSAGE = 2000;
+  var CODE_RE = /^[A-Z0-9-]{2,40}$/;
+
+  var HINT = {
+    reset: '분실·기기 변경 시 기존 코드를 적어 주세요',
+    bug: '어느 화면에서 무엇이 안 됐는지 적어 주시면 빨라요',
+    suggest: '있으면 좋겠는 기능을 적어 주세요',
+    other: '궁금한 점을 적어 주세요'
+  };
+  var PLACEHOLDER = {
+    reset: '휴대폰 분실/기기 변경으로 초기화 요청드려요.',
+    bug: '예: 시퀀스 카드 저장을 누르면 아무 반응이 없어요.',
+    suggest: '예: 수업 노트에 사진도 붙일 수 있으면 좋겠어요.',
+    other: '예: 이용권 사용 기간을 알고 싶어요.'
+  };
+
+  var backdrop = document.getElementById('inqBackdrop');
+  var formBox = document.getElementById('inqForm');
+  var sentBox = document.getElementById('inqSentBox');
+  var offlineBox = document.getElementById('inqOfflineBox');
+  var offlineText = document.getElementById('inqOfflineText');
+  var catsBox = document.getElementById('inqCats');
+  var codeInput = document.getElementById('inqCodeInput');
+  var codeHint = document.getElementById('inqCodeHint');
+  var contactInput = document.getElementById('inqContactInput');
+  var messageInput = document.getElementById('inqMessageInput');
+  var errorEl = document.getElementById('inqError');
+  var sendBtn = document.getElementById('inqSendBtn');
+  var resetAskBtn = document.getElementById('upResetAsk');
+
+  var category = 'reset';
+  var busy = false;
+
+  function savedCode() {
+    try { return typeof licenseCode === 'string' ? licenseCode : ''; } catch (e) { return ''; }
+  }
+
+  function setCategory(cat) {
+    if (!HINT[cat]) cat = 'other';
+    category = cat;
+    Array.prototype.forEach.call(catsBox.children, function (el) {
+      el.setAttribute('aria-pressed', el.getAttribute('data-cat') === cat ? 'true' : 'false');
+    });
+    codeHint.textContent = HINT[cat];
+    messageInput.setAttribute('placeholder', PLACEHOLDER[cat]);
+  }
+
+  function copyText(text, okMsg) {
+    var ok = function () { showToast(okMsg || '복사했어요'); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); }
+      catch (e) { showToast('복사가 안 됐어요. 길게 눌러 복사해 주세요'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function showView(name) {
+    formBox.classList.toggle('hidden', name !== 'form');
+    sentBox.classList.toggle('hidden', name !== 'sent');
+    offlineBox.classList.toggle('hidden', name !== 'offline');
+  }
+
+  function open(opts) {
+    opts = opts || {};
+    if (typeof closeUpgrade === 'function') closeUpgrade();
+    if (resetAskBtn) { resetAskBtn.classList.remove('show'); resetAskBtn.removeAttribute('data-code'); }
+
+    var code = opts.code !== undefined ? opts.code : savedCode();
+    codeInput.value = String(code || '').toUpperCase();
+    setCategory(opts.category || (opts.code ? 'reset' : 'reset'));
+    if (opts.contact) contactInput.value = opts.contact;
+    if (opts.message) messageInput.value = opts.message;
+    else if (opts.resetForm !== false) messageInput.value = '';
+    errorEl.textContent = '';
+    offlineText.textContent = '지금은 문의를 앱에서 바로 보낼 수 없어요. 아래 메일로 같은 내용을 보내 주시면 확인해서 도와드릴게요.';
+    sendBtn.disabled = false;
+    sendBtn.textContent = '문의 보내기';
+    showView('form');
+
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    setTimeout(function () {
+      var target = codeInput.value ? contactInput : codeInput;
+      try { target.focus({ preventScroll: true }); } catch (e) {}
+    }, 90);
+  }
+
+  function close() {
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    busy = false;
+  }
+
+  function showSent() {
+    showView('sent');
+    showToast('문의를 접수했어요');
+  }
+
+  function showOffline(reason) {
+    if (reason) offlineText.textContent = reason + ' 아래 메일로 같은 내용을 보내 주시면 확인해서 도와드릴게요.';
+    else offlineText.textContent = '지금은 문의를 앱에서 바로 보낼 수 없어요. 아래 메일로 같은 내용을 보내 주시면 확인해서 도와드릴게요.';
+    showView('offline');
+  }
+
+  function send() {
+    if (busy) return;
+    var code = String(codeInput.value || '').trim().toUpperCase().replace(/\s+/g, '');
+    var contact = String(contactInput.value || '').trim();
+    var message = String(messageInput.value || '').trim();
+
+    if (!contact) {
+      errorEl.textContent = '회신받을 연락처를 적어 주세요. (이메일·카톡 ID·전화번호)';
+      try { contactInput.focus(); } catch (e) {}
+      return;
+    }
+    if (!message) {
+      errorEl.textContent = '문의 내용을 적어 주세요.';
+      try { messageInput.focus(); } catch (e) {}
+      return;
+    }
+    if (message.length > MAX_MESSAGE) {
+      errorEl.textContent = '문의 내용은 ' + MAX_MESSAGE + '자까지 적을 수 있어요.';
+      return;
+    }
+    if (code && !CODE_RE.test(code)) {
+      errorEl.textContent = '이용권 코드는 영문·숫자·하이픈(-)으로 적어 주세요.';
+      try { codeInput.focus(); } catch (e) {}
+      return;
+    }
+
+    errorEl.textContent = '';
+    busy = true;
+    sendBtn.disabled = true;
+    sendBtn.textContent = '보내는 중…';
+
+    var timer = null;
+    var controller = null;
+    try { controller = new AbortController(); } catch (e) { controller = null; }
+
+    var request = fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ category: category, license_code: code, contact: contact, message: message }),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; });
+    }).then(function (data) {
+      return { ok: !!(data && data.ok), error: (data && data.error) || '', offline: false };
+    });
+
+    var timeout = new Promise(function (resolve) {
+      timer = setTimeout(function () {
+        if (controller) { try { controller.abort(); } catch (e) {} }
+        resolve({ ok: false, error: '', offline: true });
+      }, 8000);
+    });
+
+    Promise.race([request, timeout])
+      .catch(function () { return { ok: false, error: '', offline: true }; })
+      .then(function (result) {
+        if (timer) clearTimeout(timer);
+        busy = false;
+        sendBtn.disabled = false;
+        sendBtn.textContent = '문의 보내기';
+        if (result.ok) { showSent(); return; }
+        if (result.offline) { showOffline(''); return; }
+        if (result.error && /너무 많이|잠시 뒤|연결/.test(result.error)) { showOffline(result.error); return; }
+        errorEl.textContent = result.error || '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      });
+  }
+
+  /* 이용권 창에서 기기 수 초과 안내가 나왔을 때: 방금 입력한 코드로 초기화 요청 버튼 */
+  function resetAsk(code) {
+    if (!resetAskBtn) return;
+    var value = String(code || '').trim().toUpperCase();
+    if (!value) {
+      resetAskBtn.classList.remove('show');
+      resetAskBtn.removeAttribute('data-code');
+      return;
+    }
+    resetAskBtn.setAttribute('data-code', value);
+    resetAskBtn.classList.add('show');
+  }
+
+  catsBox.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cat]');
+    if (!b) return;
+    errorEl.textContent = '';
+    setCategory(b.getAttribute('data-cat'));
+  });
+
+  codeInput.addEventListener('input', function () {
+    var upper = codeInput.value.toUpperCase();
+    if (upper !== codeInput.value) {
+      var pos = codeInput.selectionStart;
+      codeInput.value = upper;
+      try { codeInput.setSelectionRange(pos, pos); } catch (e) {}
+    }
+    if (errorEl.textContent) errorEl.textContent = '';
+  });
+  contactInput.addEventListener('input', function () { if (errorEl.textContent) errorEl.textContent = ''; });
+  messageInput.addEventListener('input', function () { if (errorEl.textContent) errorEl.textContent = ''; });
+
+  sendBtn.addEventListener('click', send);
+
+  document.getElementById('inqClose').addEventListener('click', close);
+  document.getElementById('inqSentClose').addEventListener('click', close);
+  document.getElementById('inqRetry').addEventListener('click', function () {
+    showView('form');
+    sendBtn.disabled = false;
+    sendBtn.textContent = '문의 보내기';
+  });
+  document.getElementById('inqCopyMail').addEventListener('click', function () {
+    copyText(EMAIL, '메일 주소를 복사했어요');
+  });
+  document.getElementById('inqFootCopy').addEventListener('click', function () {
+    copyText(EMAIL, '메일 주소를 복사했어요');
+  });
+
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
+  });
+
+  document.getElementById('homeInquiryBtn').addEventListener('click', function () {
+    open({ category: 'reset' });
+  });
+  document.getElementById('upInquiryLink').addEventListener('click', function () {
+    open({ category: 'reset' });
+  });
+  if (resetAskBtn) {
+    resetAskBtn.addEventListener('click', function () {
+      var code = resetAskBtn.getAttribute('data-code') || '';
+      open({ category: 'reset', code: code || savedCode() });
+    });
+  }
+
+  /* 다른 스크립트(이용권 창)에서 쓸 수 있게 */
+  window.yelliInquiry = { open: open, close: close, resetAsk: resetAsk };
 })();
 </script>
 <script>
