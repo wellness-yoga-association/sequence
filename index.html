@@ -1248,7 +1248,7 @@
     </div>
     <div class="pose-modal-img-wrap" id="pmImg"></div>
     <div class="pose-modal-box">
-      <strong>기본 호흡 · 티칭 포인트</strong>
+      <strong>참고 · 티칭 포인트</strong>
       <div id="pmDefault"></div>
     </div>
     <div class="pose-modal-edit" id="pmEditArea" style="display:none;">
@@ -1256,10 +1256,10 @@
         <select id="pmOrder"></select>
       </label>
       <label>호흡 / 시간
-        <input id="pmDur" type="text">
+        <input id="pmDur" type="text" placeholder="비워 두어도 돼요 (예: 3분)">
       </label>
       <label>티칭 큐 메모
-        <input id="pmCue" type="text">
+        <input id="pmCue" type="text" placeholder="필요할 때만 적어 주세요">
       </label>
     </div>
     <div class="pose-modal-btn-row">
@@ -1753,12 +1753,12 @@ function isLockedPose(p) { return !isPro() && !FREE_SET.has(p.id); }
 const DEFAULT_TITLE = '모닝 빈야사 베이직';
 const DEFAULT_SUB = '웰니스요가협회 · 라트나';
 const DEFAULT_ITEMS = [
-  { uid: 'd1', poseId: 'sukhasana', dur: '3분', cue: '호흡 고르기 · 인사' },
-  { uid: 'd2', poseId: 'downward-dog', dur: '5 호흡', cue: '척추 길게 뻗기' },
-  { uid: 'd3', poseId: 'cobra', dur: '5 호흡', cue: '가슴 열며 부드럽게 후굴' },
-  { uid: 'd4', poseId: 'warrior-2', dur: '좌우 5호흡', cue: '하체 단단히 지지하기' },
-  { uid: 'd5', poseId: 'tree', dur: '좌우 5호흡', cue: '시선 고정 · 균형' },
-  { uid: 'd6', poseId: 'sukhasana', dur: '3분', cue: '호흡 정리 · 마무리' }
+  { uid: 'd1', poseId: 'sukhasana', dur: '', cue: '' },
+  { uid: 'd2', poseId: 'downward-dog', dur: '', cue: '' },
+  { uid: 'd3', poseId: 'cobra', dur: '', cue: '' },
+  { uid: 'd4', poseId: 'warrior-2', dur: '', cue: '' },
+  { uid: 'd5', poseId: 'tree', dur: '', cue: '' },
+  { uid: 'd6', poseId: 'sukhasana', dur: '', cue: '' }
 ];
 
 const K_TITLE = 'yelli_seq_title';
@@ -1897,8 +1897,8 @@ function renderPalette() {
       stateItems.push({
         uid: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         poseId: p.id,
-        dur: p.dur,
-        cue: p.cue
+        dur: '',
+        cue: ''
       });
       saveItems();
       renderList();
@@ -1937,7 +1937,7 @@ function renderList() {
       </div>
       <div class="ic-tile-img"></div>
       <div class="ic-tile-name">${escapeHtml(pose.name)}</div>
-      <div class="ic-tile-dur">${escapeHtml(item.dur)}</div>
+      ${(item.dur || '').trim() ? `<div class="ic-tile-dur">${escapeHtml(item.dur.trim())}</div>` : ''}
     `;
     spriteStyle(tile.querySelector('.ic-tile-img'), pose);
 
@@ -2078,9 +2078,10 @@ function drawCard() {
     ctx.fillText(String(i + 1), x + 36, y + 44);
     ctx.textAlign = 'left';
 
-    if (item.dur) {
+    const durLabel = (item.dur || '').trim();
+    if (durLabel) {
       ctx.fillStyle = '#EBF1EA';
-      const durText = item.dur.slice(0, 10);
+      const durText = durLabel.slice(0, 10);
       ctx.font = '600 20px Pretendard, sans-serif';
       const tw = ctx.measureText(durText).width + 24;
       drawRoundedRect(ctx, x + cellW - tw - 16, y + 18, tw, 34, 17);
@@ -2107,10 +2108,12 @@ function drawCard() {
     ctx.textAlign = 'center';
     ctx.fillText(pose.name, x + cellW / 2, y + cellH - nameYOff);
 
-    ctx.fillStyle = '#766D65';
-    ctx.font = rows >= 4 ? '500 17px Pretendard, sans-serif' : '500 19px Pretendard, sans-serif';
-    const cueText = (item.cue || '').slice(0, 18);
-    ctx.fillText(cueText, x + cellW / 2, y + cellH - (rows >= 4 ? 13 : 16));
+    const cueText = (item.cue || '').trim().slice(0, 18);
+    if (cueText) {
+      ctx.fillStyle = '#766D65';
+      ctx.font = rows >= 4 ? '500 17px Pretendard, sans-serif' : '500 19px Pretendard, sans-serif';
+      ctx.fillText(cueText, x + cellW / 2, y + cellH - (rows >= 4 ? 13 : 16));
+    }
     ctx.textAlign = 'left';
   });
 
@@ -2238,7 +2241,7 @@ function openPoseModal(pose, seqIdx) {
   document.getElementById('pmTitle').textContent = pose.name;
   document.getElementById('pmSanskrit').textContent = pose.sanskrit;
   spriteStyle(document.getElementById('pmImg'), pose);
-  document.getElementById('pmDefault').textContent = `${pose.dur} · ${pose.cue}`;
+  document.getElementById('pmDefault').textContent = pose.cue || '';
 
   const editArea = document.getElementById('pmEditArea');
   const actionBtn = document.getElementById('pmActionBtn');
@@ -2283,8 +2286,8 @@ document.getElementById('pmActionBtn').addEventListener('click', () => {
     stateItems.push({
       uid: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       poseId: modalPose.id,
-      dur: modalPose.dur,
-      cue: modalPose.cue
+      dur: '',
+      cue: ''
     });
     saveItems();
     renderList();
@@ -2305,6 +2308,7 @@ document.getElementById('seqSub')?.addEventListener('input', () => { renderList(
 
 const K_SAVED = 'yelli_seq_saved_v1';
 const K_ACTIVE = 'yelli_seq_active_v1';
+const K_BLANK_V7 = 'yelli_seq_blank_v7';
 let savedSeqs = [];
 let activeSeqId = localStorage.getItem(K_ACTIVE) || '';
 
@@ -2324,6 +2328,22 @@ function initSavedSeqs() {
     activeSeqId = firstId;
     persistSavedSeqs();
   }
+  // v7: 예전 버전이 자동으로 채워 두었던 기본 호흡·시간·메모를 한 번만 비운다
+  try {
+    if (!localStorage.getItem(K_BLANK_V7)) {
+      let changed = false;
+      savedSeqs.forEach(sq => {
+        (sq.items || []).forEach(it => {
+          const pose = POSE_BY_ID[it.poseId];
+          if (!pose) return;
+          if (it.dur === pose.dur) { it.dur = ''; changed = true; }
+          if (it.cue === pose.cue) { it.cue = ''; changed = true; }
+        });
+      });
+      localStorage.setItem(K_BLANK_V7, '1');
+      if (changed) persistSavedSeqs();
+    }
+  } catch (e) {}
   if (!savedSeqs.some(s => s.id === activeSeqId)) {
     activeSeqId = savedSeqs[0].id;
     localStorage.setItem(K_ACTIVE, activeSeqId);
