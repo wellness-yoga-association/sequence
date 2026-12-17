@@ -1977,6 +1977,33 @@ function drawPose(ctx, pose, x, y, w, h) {
   ctx.drawImage(img, pose.col * cw, pose.row * ch, cw, ch, x, y, w, h);
 }
 
+// 저작권 보호용 워터마크 문구
+const WATERMARK_TEXT = '© YELLI · RATNA';
+
+// 카드 내부 대각선 워터마크: 동작 그림 인식에 방해되지 않도록
+// 아주 옅은 투명도(alpha 0.06)의 작은 글씨로 3곳에만 은은하게 배치한다.
+function drawDiagonalWatermarks(ctx, W, areaTop, areaH) {
+  const spots = [
+    [W * 0.27, areaTop + areaH * 0.09],
+    [W * 0.73, areaTop + areaH * 0.50],
+    [W * 0.33, areaTop + areaH * 0.91]
+  ];
+  ctx.save();
+  ctx.fillStyle = '#4A5848';
+  ctx.globalAlpha = 0.06;
+  ctx.font = '600 20px Pretendard, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  spots.forEach(([x, y]) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(-24 * Math.PI / 180);
+    ctx.fillText(WATERMARK_TEXT, 0, 0);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+
 function drawCard() {
   const canvas = document.getElementById('cardCanvas');
   const ctx = canvas.getContext('2d');
@@ -2087,14 +2114,25 @@ function drawCard() {
     ctx.textAlign = 'left';
   });
 
+  // 카드 내부 대각선 워터마크 (동작 그림 위에 아주 옅게)
+  drawDiagonalWatermarks(ctx, W, areaTop, areaH);
+
+  // 하단 푸터: 브랜드 + © YELLI · RATNA 워터마크
   ctx.fillStyle = '#9C9289';
   ctx.font = '500 22px Pretendard, sans-serif';
   ctx.fillText('YELLI · Yoga + Wellness + Little Friend', 72, H - 38);
+
+  ctx.font = '600 22px Pretendard, sans-serif';
+  const wmFootW = ctx.measureText(WATERMARK_TEXT).width;
+  ctx.fillStyle = 'rgba(74, 88, 72, 0.45)';
+  ctx.textAlign = 'right';
+  ctx.fillText(WATERMARK_TEXT, W - 72, H - 38);
   if (stateItems.length > 12) {
-    ctx.textAlign = 'right';
-    ctx.fillText(`+ ${stateItems.length - 12}동작`, W - 72, H - 38);
-    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9C9289';
+    ctx.font = '500 20px Pretendard, sans-serif';
+    ctx.fillText(`+ ${stateItems.length - 12}동작`, W - 72 - wmFootW - 20, H - 38);
   }
+  ctx.textAlign = 'left';
 }
 
 document.getElementById('seqTitle').value = stateTitle;
