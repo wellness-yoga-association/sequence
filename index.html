@@ -1302,6 +1302,7 @@
         <button id="upCodeBtn" type="button">열기</button>
       </div>
       <p class="up-error" id="upError"></p>
+      <p style="margin:8px 0 0;font-size:11.5px;color:var(--ink-muted);line-height:1.5">기간권은 구매한 기간(1개월·3개월·6개월·1년·평생)만큼 쓸 수 있어요. 기간은 코드를 <b>처음 입력한 날</b>부터 시작해요.</p>
     </div>
 
     <p class="up-note">이용권 구매 · 인스타그램 <b>@yoga_ratna_</b> DM<br><span>스마트스토어 결제 링크는 준비 중이에요</span></p>
@@ -1652,6 +1653,7 @@ const LOCKED_POSE_COUNT = TOTAL_POSE_COUNT - FREE_POSE_COUNT;
 const K_LICENSE = 'yelli_license_v1';
 const K_PREVIEW_FREE = 'yelli_preview_free_v1';
 const K_LICENSE_CODE = 'yelli_license_code_v1';
+const K_LICENSE_EXPIRES = 'yelli_license_expires_v1';
 const K_DEVICE_ID = 'yelli_device_id_v1';
 /* 이용권 확인 서버 (비공개 API · Supabase + Vercel) */
 const LICENSE_API = 'https://yelli-license-api.vercel.app';
@@ -1661,6 +1663,16 @@ const OFFLINE_ADMIN_CODES = [];
 let licenseState = localStorage.getItem(K_LICENSE) === 'pro' ? 'pro' : 'free';
 let previewFree = localStorage.getItem(K_PREVIEW_FREE) === '1';
 let licenseCode = localStorage.getItem(K_LICENSE_CODE) || '';
+/* 기간권 만료일(ISO). 평생권·기간 미설정이면 빈 값 */
+let licenseExpires = localStorage.getItem(K_LICENSE_EXPIRES) || '';
+
+function fmtExpiry(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const p = n => (n < 10 ? '0' + n : '' + n);
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+}
 
 function getDeviceId() {
   let id = '';
@@ -1672,18 +1684,25 @@ function getDeviceId() {
   return id;
 }
 
-function savePro(code) {
+function savePro(code, expiresAt) {
   licenseState = 'pro';
   if (code) licenseCode = code;
+  if (expiresAt !== undefined) licenseExpires = expiresAt || '';
   try {
     localStorage.setItem(K_LICENSE, 'pro');
     if (licenseCode) localStorage.setItem(K_LICENSE_CODE, licenseCode);
+    if (licenseExpires) localStorage.setItem(K_LICENSE_EXPIRES, licenseExpires);
+    else localStorage.removeItem(K_LICENSE_EXPIRES);
   } catch (e) {}
 }
 
 function saveFree() {
   licenseState = 'free';
-  try { localStorage.removeItem(K_LICENSE); } catch (e) {}
+  licenseExpires = '';
+  try {
+    localStorage.removeItem(K_LICENSE);
+    localStorage.removeItem(K_LICENSE_EXPIRES);
+  } catch (e) {}
 }
 
 /* 서버에 이용권을 확인한다. 반환값: { ok, error, offline } */
@@ -1714,7 +1733,11 @@ function verifyLicense(code) {
 function recheckLicense() {
   if (licenseState !== 'pro' || !licenseCode) return;
   verifyLicense(licenseCode).then(result => {
-    if (result.ok) return;
+    if (result.ok) {
+      const next = (result.data && result.data.expiresAt) || '';
+      if (next !== licenseExpires) { savePro(licenseCode, next); refreshLicenseUI(); }
+      return;
+    }
     if (result.offline) return;
     const message = result.error || '';
     if (message.indexOf('중지') === -1 && message.indexOf('기간') === -1) return;
@@ -2453,7 +2476,10 @@ function renderLicenseBar() {
   btn.classList.remove('primary');
   if (licenseState === 'pro' && !previewFree) {
     badge.classList.add('pro');
-    text.textContent = `PRO 전체 이용 중 (${TOTAL_POSE_COUNT}/${TOTAL_POSE_COUNT})`;
+    const exp = fmtExpiry(licenseExpires);
+    text.textContent = exp
+      ? `PRO 이용 중 (${TOTAL_POSE_COUNT}) · ~${exp}`
+      : `PRO 전체 이용 중 (${TOTAL_POSE_COUNT}/${TOTAL_POSE_COUNT})`;
     btn.textContent = '체험 모드로 보기';
     btn.setAttribute('aria-label', '고객에게 보이는 무료 체험 화면 미리보기');
   } else if (licenseState === 'pro') {
@@ -2533,23 +2559,24 @@ function tryUnlock() {
     if (btn) { btn.disabled = false; btn.textContent = label; }
   };
 
-  const open = (offline) => {
-    savePro(code);
+  const open = (offline, data) => {
+    savePro(code, data ? ((data.expiresAt) || '') : undefined);
     previewFree = false;
     try { localStorage.setItem(K_PREVIEW_FREE, '0'); } catch (e) {}
     finish();
     closeUpgrade();
     refreshLicenseUI();
+    const exp = fmtExpiry(licenseExpires);
     showToast(offline
       ? '오프라인으로 확인했어요. 전체 ' + TOTAL_POSE_COUNT + '종이 열렸어요'
-      : '🎉 축하해요! 전체 ' + TOTAL_POSE_COUNT + '종이 열렸어요', 3200);
+      : '🎉 축하해요! 전체 ' + TOTAL_POSE_COUNT + '종이 열렸어요' + (exp ? ' · ' + exp + '까지' : ''), 3200);
   };
 
   verifyLicense(code).then(result => {
-    if (result.ok) { open(false); return; }
+    if (result.ok) { open(false, result.data); return; }
     if (result.offline) {
       const allowed = OFFLINE_ADMIN_CODES.indexOf(code) !== -1 || (licenseCode && licenseCode === code);
-      if (allowed) { open(true); return; }
+      if (allowed) { open(true, null); return; }
       finish();
       upError.textContent = '지금은 이용권 확인 서버에 연결할 수 없어요. 인터넷이 되는 곳에서 한 번만 등록해 주세요.';
       return;
