@@ -11,13 +11,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="옐리 시퀀스">
-<meta name="description" content="옐리 아사나 158종 · 7포지션으로 수업 시퀀스를 짜고 4:5 카드로 저장하는 요가 시퀀스 빌더">
+<meta name="description" content="옐리 아사나 178종 · 7포지션으로 수업 시퀀스를 짜고 4:5 카드로 저장하는 요가 시퀀스 빌더">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="웰니스요가협회">
 <meta property="og:title" content="옐리 요가 시퀀스 빌더">
-<meta property="og:description" content="옐리 아사나 158종 · 7포지션 · 4:5 수업 카드 저장">
+<meta property="og:description" content="옐리 아사나 178종 · 7포지션 · 4:5 수업 카드 저장">
 <meta property="og:image" content="https://wellness-yoga-association.github.io/sequence/icon-512.png">
 <meta property="og:url" content="https://wellness-yoga-association.github.io/sequence/">
 <meta name="twitter:card" content="summary">
@@ -36,6 +36,8 @@
     --sage-soft: #EBF1EA;
     --border: #E4DDD3;
     --danger: #B8453A;
+    --accent: #6D528C;
+    --on-accent: #FFFFFF;
     --radius: 16px;
   }
 
@@ -54,6 +56,8 @@
       --sage-soft: #222D22;
       --border: #38332E;
       --danger: #EA857A;
+      --accent: #B89FD4;
+      --on-accent: #18131E;
     }
   }
 
@@ -108,8 +112,10 @@
     background-color: var(--lavender-soft);
     background-repeat: no-repeat;
     border: 1px solid var(--border);
-    flex-shrink: 0;
+    flex: 0 0 auto;
   }
+
+  .brand .brand-thumb { flex: 0 0 auto; }
 
   .brand > div {
     min-width: 0;
@@ -570,10 +576,13 @@
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 600;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    text-align: center;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 50;
+    z-index: 100;
   }
   .toast.show {
     opacity: 1;
@@ -931,6 +940,220 @@
     font-weight: 700;
     cursor: pointer;
   }
+
+  /* ---- 무료 체험 · 전체 이용권 ---- */
+  .license-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 10px;
+    min-width: 0;
+  }
+  .license-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 11px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--lavender-soft);
+    color: var(--lavender-deep);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .license-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .license-dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; flex-shrink: 0; }
+  .license-badge.pro { background: var(--sage-soft); color: var(--sage); }
+  .license-badge.preview { background: var(--surface); border-color: var(--border); color: var(--ink-muted); }
+  .license-action {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.1s ease;
+  }
+  .license-action:active { transform: scale(0.97); }
+  .license-action.primary { background: var(--lavender); border-color: var(--lavender); color: var(--btn-primary-text); }
+
+  .pose-chip.locked { cursor: pointer; }
+  .pose-chip.locked .pose-img { opacity: 0.7; filter: saturate(0.7); }
+  .pose-chip.locked .pose-chip-name { color: var(--ink-muted); font-weight: 600; }
+  .pose-chip.locked:hover { border-color: var(--border); background: var(--bg); }
+  .pose-lock {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    line-height: 1;
+    z-index: 2;
+  }
+
+  .up-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 13, 24, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    z-index: 95;
+  }
+  .up-backdrop.open { display: flex; }
+  .up-modal {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 16px 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  }
+  @media (min-width: 420px) {
+    .up-modal { padding: 22px 20px 18px; }
+  }
+  .up-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .up-kicker {
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--lavender);
+  }
+  .up-title {
+    margin: 3px 0 6px;
+    padding-right: 34px;
+    font-size: 1.14rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .up-sub {
+    margin: 0 0 14px;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .up-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .up-col {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+    padding: 10px 10px 8px;
+  }
+  .up-col.pro { background: var(--lavender-soft); border-color: var(--lavender); }
+  .up-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 7px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .up-col.pro .up-col-head { color: var(--lavender-deep); }
+  .up-tag {
+    flex-shrink: 0;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--btn-primary-text);
+    background: var(--lavender);
+    border-radius: 999px;
+    padding: 1px 6px;
+  }
+  .up-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .up-col li {
+    position: relative;
+    padding-left: 11px;
+    font-size: 0.72rem;
+    line-height: 1.38;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .up-col li::before { content: '·'; position: absolute; left: 1px; top: -1px; font-weight: 800; }
+  .up-col.pro li { color: var(--ink); }
+  .up-code { border-top: 1px solid var(--border); padding-top: 12px; }
+  .up-code label { display: block; margin-bottom: 6px; font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); }
+  .up-code-row { display: flex; gap: 6px; }
+  .up-code-row input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.86rem;
+    letter-spacing: 0.03em;
+    padding: 10px 11px;
+    border-radius: 11px;
+    outline: none;
+  }
+  .up-code-row input:focus { border-color: var(--lavender); }
+  .up-code-row button {
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 11px;
+    padding: 10px 16px;
+    background: var(--lavender);
+    color: var(--btn-primary-text);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .up-code-row button:active { transform: scale(0.97); }
+  .up-error { margin: 6px 0 0; min-height: 0.95em; font-size: 0.72rem; font-weight: 600; color: var(--danger); }
+  .up-note {
+    margin: 12px 0 0;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--ink-muted);
+  }
+  .up-note b { font-weight: 800; color: var(--ink); }
+  .up-note span { font-size: 0.68rem; opacity: 0.85; }
 </style>
 </head>
 <body>
@@ -940,10 +1163,18 @@
       <div class="brand-thumb" id="brandThumb" role="img" aria-label="옐리"></div>
       <div>
         <h1>YELLI 시퀀스 빌더</h1>
-        <p>옐리 아사나 158종 · 4:5 수업 카드 저장</p>
+        <p>옐리 아사나 178종 · 4:5 수업 카드 저장</p>
       </div>
     </div>
   </header>
+
+  <div class="license-bar">
+    <div class="license-badge" id="licenseBadge">
+      <span class="license-dot" aria-hidden="true"></span>
+      <span class="license-text" id="licenseText">무료 체험 중 (25/178)</span>
+    </div>
+    <button class="license-action primary" id="licenseActionBtn" type="button">이용권 입력</button>
+  </div>
 
   <div class="seq-bar" id="seqBar"></div>
   <div class="layout">
@@ -952,7 +1183,7 @@
         <div class="section-head">
           <h2 class="section-title">1. 옐리 아사나 고르기</h2>
           <div style="display:flex;align-items:center;gap:6px;">
-            <span class="section-meta" id="paletteCount">158동작</span>
+            <span class="section-meta" id="paletteCount">178동작</span>
             <button class="toggle-btn" id="togglePaletteBtn" type="button">접기</button>
           </div>
         </div>
@@ -1037,6 +1268,46 @@
     </div>
   </div>
 </div>
+<div class="up-backdrop" id="upBackdrop" aria-hidden="true">
+  <div class="up-modal" role="dialog" aria-modal="true" aria-labelledby="upTitle">
+    <button class="up-close" id="upClose" type="button" aria-label="닫기">×</button>
+    <div class="up-kicker">YELLI PASS</div>
+    <h2 class="up-title" id="upTitle">전체 178종 열기</h2>
+    <p class="up-sub" id="upSub">코드 하나로 178종 전체와 시퀀스 무제한이 열려요.</p>
+
+    <div class="up-compare">
+      <div class="up-col">
+        <div class="up-col-head">무료 체험</div>
+        <ul>
+          <li>기초 아사나 25종</li>
+          <li>시퀀스 1개 저장</li>
+          <li>4:5 카드 저장</li>
+        </ul>
+      </div>
+      <div class="up-col pro">
+        <div class="up-col-head">전체 이용권<span class="up-tag">PRO</span></div>
+        <ul>
+          <li>아사나 178종 전체</li>
+          <li>시퀀스 무제한</li>
+          <li>4:5 카드 저장</li>
+          <li>앞으로 추가되는 동작도</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="up-code">
+      <label for="upCodeInput">이용권 코드 입력</label>
+      <div class="up-code-row">
+        <input id="upCodeInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: YELLI-PRO-2026">
+        <button id="upCodeBtn" type="button">열기</button>
+      </div>
+      <p class="up-error" id="upError"></p>
+    </div>
+
+    <p class="up-note">이용권 구매 · 인스타그램 <b>@yoga_ratna_</b> DM<br><span>스마트스토어 결제 링크는 준비 중이에요</span></p>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1206,7 +1477,29 @@ const POSES = [
   { id: "puppy-on-blocks", name: "블록을 사용한 우타나 시소사아사나", sanskrit: "Block Uttana Shishosana", cat: "seated", dur: "1분", cue: "손·팔꿈치 블록에 올리고 가슴 낮추기" },
   { id: "dolphin-one-leg", name: "에카 파다 아르다 핀차 마유라아사나", sanskrit: "Eka Pada Ardha Pincha Mayurasana", cat: "core", dur: "좌우 5호흡", cue: "돌고래 자세에서 한 다리 천장으로" },
   { id: "mermaid-rajakapotasana", name: "인어공주 에카 파다 라자카포타아사나", sanskrit: "Mermaid Pose", cat: "hips", dur: "좌우 1분", cue: "비둘기에서 뒷발 걸고 두 손 머리 뒤로" },
-  { id: "locust-bind", name: "등 뒤 깍지 살라바아사나", sanskrit: "Baddha Salabhasana", cat: "backbend", dur: "5 호흡", cue: "엎드려 손 깍지 끼고 가슴·다리 들기" }
+  { id: "locust-bind", name: "등 뒤 깍지 살라바아사나", sanskrit: "Baddha Salabhasana", cat: "backbend", dur: "5 호흡", cue: "엎드려 손 깍지 끼고 가슴·다리 들기" },
+
+  // ── ① 전통·기초 핵심 20종 추가 (Tummee 미수록 ① 28종 중 핵심 20종) ──
+  { id: "padangusthasana", name: "파당구쉬타아사나", sanskrit: "Padangusthasana", cat: "fold", dur: "5 호흡", cue: "두 발 엄지 잡고 깊은 전굴" },
+  { id: "simhasana", name: "심하사나", sanskrit: "Simhasana", cat: "seated", dur: "5 호흡", cue: "무릎 꿇고 혀 내밀어 사자 얼굴" },
+  { id: "bharadvajasana", name: "바라드바자아사나", sanskrit: "Bharadvajasana I", cat: "seated", dur: "좌우 5호흡", cue: "무릎 한쪽으로 접고 상체 비틀기" },
+  { id: "kurmasana", name: "쿠르마아사나", sanskrit: "Kurmasana", cat: "fold", dur: "5 호흡", cue: "다리 넓혀 팔을 무릎 아래로" },
+  { id: "supta-kurmasana", name: "숩타 쿠르마아사나", sanskrit: "Supta Kurmasana", cat: "fold", dur: "5 호흡", cue: "발목 교차해 머리 뒤로, 이마 바닥" },
+  { id: "akarna-dhanurasana", name: "아카르나 다누라아사나", sanskrit: "Akarna Dhanurasana", cat: "hips", dur: "좌우 5호흡", cue: "엄지 잡고 발을 귀 쪽으로 당기기" },
+  { id: "eka-pada-sirsasana", name: "에카 파다 시르사아사나", sanskrit: "Eka Pada Sirsasana", cat: "hips", dur: "좌우 5호흡", cue: "한 다리를 목 뒤로, 척추 세우기" },
+  { id: "bhekasana", name: "베카아사나", sanskrit: "Bhekasana", cat: "backbend", dur: "5 호흡", cue: "엎드려 발등 눌러 가슴 들기" },
+  { id: "makarasana", name: "마카라아사나", sanskrit: "Makarasana", cat: "hips", dur: "3분", cue: "엎드려 팔 포개고 이마 대고 쉬기" },
+  { id: "kapotasana", name: "카포타아사나", sanskrit: "Kapotasana", cat: "backbend", dur: "5 호흡", cue: "무릎 꿇고 깊은 후굴, 손 발잡기" },
+  { id: "vatayanasana", name: "바타야나아사나", sanskrit: "Vatayanasana", cat: "standing", dur: "좌우 5호흡", cue: "반연꽃으로 서서 균형 잡기" },
+  { id: "garbha-pindasana", name: "가르바 핀다아사나", sanskrit: "Garbha Pindasana", cat: "fold", dur: "5 호흡", cue: "연꽃 앉아 팔 종아리 사이로, 귀 잡기" },
+  { id: "vyaghrasana", name: "브야그라아사나", sanskrit: "Vyaghrasana", cat: "backbend", dur: "좌우 5호흡", cue: "네발에서 한 다리 들어 후굴" },
+  { id: "prasarita-balasana", name: "프라사리타 발라아사나", sanskrit: "Prasarita Balasana", cat: "fold", dur: "1분", cue: "무릎 넓혀 팔 뻗어 골반 이완" },
+  { id: "utthita-tadasana", name: "우티타 타다아사나", sanskrit: "Utthita Tadasana", cat: "standing", dur: "5 호흡", cue: "팔 벌려 서서 오각별 만들기" },
+  { id: "anuvittasana", name: "아누비타아사나", sanskrit: "Anuvittasana", cat: "backbend", dur: "5 호흡", cue: "손 허리 뒤로, 서서 가슴 열기" },
+  { id: "karnapidasana", name: "카르나피다아사나", sanskrit: "Karnapidasana", cat: "fold", dur: "5 호흡", cue: "무릎 내려 귀 막고 쉬기" },
+  { id: "supta-konasana", name: "숩타 코나아사나", sanskrit: "Supta Konasana", cat: "fold", dur: "5 호흡", cue: "다리 넓혀 발끝 바닥, 어깨서기" },
+  { id: "supta-paschimottanasana", name: "숩타 파스치모타나아사나", sanskrit: "Supta Paschimottanasana", cat: "fold", dur: "5 호흡", cue: "누워 두 발 잡고 전굴" },
+  { id: "baddha-hasta-uttanasana", name: "받다 하스타 우타나아사나", sanskrit: "Baddha Hasta Uttanasana", cat: "fold", dur: "5 호흡", cue: "손 깍지 끼고 팔 매달아 이완" }
 ];
 
 const POS_MAP = {
@@ -1279,7 +1572,15 @@ const POS_MAP = {
   "chair-parivrtta-sukhasana": "sitting", "eagle-arms-gomukhasana": "sitting",
   "thread-needle-kneeling": "kneeling", "anantasana-strap": "side-lying",
   "puppy-on-blocks": "kneeling", "dolphin-one-leg": "arm-balance",
-  "mermaid-rajakapotasana": "sitting", "locust-bind": "prone"
+  "mermaid-rajakapotasana": "sitting", "locust-bind": "prone",
+  // ① 전통·기초 핵심 20종 추가
+  "padangusthasana": "standing", "simhasana": "kneeling", "bharadvajasana": "sitting",
+  "kurmasana": "sitting", "supta-kurmasana": "lying", "akarna-dhanurasana": "sitting",
+  "eka-pada-sirsasana": "sitting", "bhekasana": "prone", "makarasana": "prone",
+  "kapotasana": "kneeling", "vatayanasana": "standing", "garbha-pindasana": "sitting",
+  "vyaghrasana": "kneeling", "prasarita-balasana": "kneeling", "utthita-tadasana": "standing",
+  "anuvittasana": "standing", "karnapidasana": "lying", "supta-konasana": "lying",
+  "supta-paschimottanasana": "lying", "baddha-hasta-uttanasana": "standing"
 };
 POSES.forEach(p => { p.pos = POS_MAP[p.id] || "sitting"; });
 
@@ -1298,7 +1599,7 @@ const CAT_LABEL = {};
 const POS_ORDER = {};
 CATS.forEach((c, idx) => { CAT_LABEL[c.key] = c.label; if (c.key !== 'all') POS_ORDER[c.key] = idx; });
 
-// 아사나 그림은 카테고리별 스프라이트 시트 한 장에 모여 있어요 (158장을 한 번에 불러오기 위한 방식)
+// 아사나 그림은 카테고리별 스프라이트 시트 한 장에 모여 있어요 (178장을 한 번에 불러오기 위한 방식)
 const SPRITE_COLS = 5;
 const SPRITES = {
   seated:   { src: 'assets/sheet-seated.jpg' },
@@ -1333,6 +1634,30 @@ function spriteStyle(el, p) {
 
 const POSE_BY_ID = {};
 POSES.forEach(p => { POSE_BY_ID[p.id] = p; });
+
+/* ===== 무료 체험 / 전체 이용권(PRO) =====
+   실제 POSES id 기준 기초 대표 25종만 무료로 열어 두고, 나머지는 잠금 표시만 보여 줍니다. */
+const FREE_IDS = [
+  'tadasana', 'urdhva-hastasana', 'uttanasana', 'ardha-uttanasana', 'tree',
+  'warrior-1', 'warrior-2', 'trikonasana', 'utkatasana', 'sukhasana',
+  'dandasana', 'paschimottanasana', 'baddha-konasana', 'janu-sirsasana', 'ardha-matsyendrasana',
+  'cat-cow', 'child', 'downward-dog', 'plank', 'cobra',
+  'bridge', 'supta-baddha-konasana', 'savasana', 'apanasana', 'simhasana'
+];
+const FREE_SET = new Set(FREE_IDS);
+const FREE_POSE_COUNT = POSES.filter(p => FREE_SET.has(p.id)).length;
+const TOTAL_POSE_COUNT = POSES.length;
+const LOCKED_POSE_COUNT = TOTAL_POSE_COUNT - FREE_POSE_COUNT;
+
+const K_LICENSE = 'yelli_license_v1';
+const K_PREVIEW_FREE = 'yelli_preview_free_v1';
+const PRO_CODES = ['RATNA-MASTER', 'YELLI-PRO-2026'];
+
+let licenseState = localStorage.getItem(K_LICENSE) === 'pro' ? 'pro' : 'free';
+let previewFree = localStorage.getItem(K_PREVIEW_FREE) === '1';
+
+function isPro() { return licenseState === 'pro' && !previewFree; }
+function isLockedPose(p) { return !isPro() && !FREE_SET.has(p.id); }
 
 const DEFAULT_TITLE = '모닝 빈야사 베이직';
 const DEFAULT_SUB = '웰니스요가협회 · 라트나';
@@ -1376,12 +1701,12 @@ function sheetImage(cat) {
   return (img.complete && img.naturalWidth) ? img : null;
 }
 
-function showToast(msg) {
+function showToast(msg, ms = 2000) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+  showToast._t = setTimeout(() => el.classList.remove('show'), ms);
 }
 
 function saveItems() {
@@ -1449,16 +1774,30 @@ function renderPalette() {
   }
 
   list.forEach(p => {
+    const locked = isLockedPose(p);
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'pose-chip';
-    card.innerHTML = `
+    card.className = 'pose-chip' + (locked ? ' locked' : '');
+    card.innerHTML = locked
+      ? `
+      <span class="pose-lock" aria-hidden="true">🔒</span>
+      <span class="pose-img"></span>
+      <div class="pose-chip-name">${escapeHtml(p.name)}</div>
+      <div class="pose-chip-tag">${escapeHtml(CAT_LABEL[p.pos] || '')}</div>
+    `
+      : `
       <span class="pose-info-btn" role="button" tabindex="0" title="자세 상세 보기" aria-label="자세 상세 보기">i</span>
       <span class="pose-img"></span>
       <div class="pose-chip-name">${escapeHtml(p.name)}</div>
       <div class="pose-chip-tag">${escapeHtml(CAT_LABEL[p.pos] || '')}</div>
     `;
     spriteStyle(card.querySelector('.pose-img'), p);
+    if (locked) {
+      card.setAttribute('aria-label', `${p.name} · 전체 이용권에서 열려요`);
+      card.addEventListener('click', () => openUpgrade('pose', p));
+      el.appendChild(card);
+      return;
+    }
     card.querySelector('.pose-info-btn').addEventListener('click', e => {
       e.stopPropagation();
       openPoseModal(p, null);
@@ -1910,6 +2249,10 @@ function switchSeq(id) {
 }
 
 function createNewSeq(copyFrom = null) {
+  if (!isPro() && savedSeqs.length >= 1) {
+    openUpgrade('sequence');
+    return;
+  }
   const n = savedSeqs.length + 1;
   const newId = 'seq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
   const newSeq = {
@@ -1955,7 +2298,7 @@ function renderSeqBar() {
   const addB = document.createElement('button');
   addB.type = 'button';
   addB.className = 'seq-pill new-btn';
-  addB.textContent = '+ 새 시퀀스';
+  addB.textContent = isPro() ? '+ 새 시퀀스' : '+ 새 시퀀스 🔒';
   addB.addEventListener('click', () => createNewSeq());
   bar.appendChild(addB);
 }
@@ -2027,6 +2370,119 @@ document.getElementById('togglePaletteBtn')?.addEventListener('click', () => {
   const collapsed = sec.classList.toggle('palette-collapsed');
   document.getElementById('togglePaletteBtn').textContent = collapsed ? '펼치기' : '접기';
 });
+
+/* ===== 무료 체험 / PRO 상태 배지와 이용권 해제 창 ===== */
+const upBackdrop = document.getElementById('upBackdrop');
+const upCodeInput = document.getElementById('upCodeInput');
+const upError = document.getElementById('upError');
+
+function renderLicenseBar() {
+  const badge = document.getElementById('licenseBadge');
+  const text = document.getElementById('licenseText');
+  const btn = document.getElementById('licenseActionBtn');
+  if (!badge || !text || !btn) return;
+  badge.classList.remove('pro', 'preview');
+  btn.classList.remove('primary');
+  if (licenseState === 'pro' && !previewFree) {
+    badge.classList.add('pro');
+    text.textContent = `PRO 전체 이용 중 (${TOTAL_POSE_COUNT}/${TOTAL_POSE_COUNT})`;
+    btn.textContent = '체험 모드로 보기';
+    btn.setAttribute('aria-label', '고객에게 보이는 무료 체험 화면 미리보기');
+  } else if (licenseState === 'pro') {
+    badge.classList.add('preview');
+    text.textContent = `무료 화면 미리보기 (${FREE_POSE_COUNT}/${TOTAL_POSE_COUNT})`;
+    btn.textContent = 'PRO로 돌아가기';
+    btn.classList.add('primary');
+    btn.setAttribute('aria-label', 'PRO 전체 이용 화면으로 돌아가기');
+  } else {
+    text.textContent = `무료 체험 중 (${FREE_POSE_COUNT}/${TOTAL_POSE_COUNT})`;
+    btn.textContent = '이용권 입력';
+    btn.classList.add('primary');
+    btn.setAttribute('aria-label', '전체 이용권 코드 입력');
+  }
+  const newSeqBtn = document.getElementById('newSeqBtn');
+  if (newSeqBtn) newSeqBtn.textContent = isPro() ? '+ 새 시퀀스' : '+ 새 시퀀스 🔒';
+}
+
+function openUpgrade(reason = 'cta', pose = null) {
+  const titleEl = document.getElementById('upTitle');
+  const subEl = document.getElementById('upSub');
+  if (reason === 'sequence') {
+    titleEl.textContent = '시퀀스는 1개까지 무료예요';
+    subEl.textContent = `전체 이용권을 열면 시퀀스를 원하는 만큼 만들어 두고 수업별로 골라 쓸 수 있어요. (지금 ${savedSeqs.length}개)`;
+  } else if (reason === 'pose' && pose) {
+    titleEl.textContent = '전체 178종 열기';
+    subEl.textContent = `${pose.name} · 전체 이용권에 담긴 동작이에요. 코드 하나로 ${LOCKED_POSE_COUNT}종이 더 열려요.`;
+  } else {
+    titleEl.textContent = '전체 178종 열기';
+    subEl.textContent = `코드 하나로 178종 전체와 시퀀스 무제한이 열려요.`;
+  }
+  upError.textContent = '';
+  upCodeInput.value = '';
+  upBackdrop.classList.add('open');
+  upBackdrop.setAttribute('aria-hidden', 'false');
+  setTimeout(() => { try { upCodeInput.focus({ preventScroll: true }); } catch (e) {} }, 80);
+}
+
+function closeUpgrade() {
+  upBackdrop.classList.remove('open');
+  upBackdrop.setAttribute('aria-hidden', 'true');
+}
+
+function normalizeCode(v) {
+  return String(v || '').trim().toUpperCase().replace(/\s+/g, '');
+}
+
+function refreshLicenseUI() {
+  renderLicenseBar();
+  renderPalette();
+  renderSeqBar();
+  renderSavedList();
+}
+
+function tryUnlock() {
+  const code = normalizeCode(upCodeInput.value);
+  if (!code) {
+    upError.textContent = '이용권 코드를 입력해 주세요.';
+    return;
+  }
+  if (!PRO_CODES.includes(code)) {
+    upError.textContent = '코드가 맞지 않아요. 구매하신 코드를 다시 확인해 주세요.';
+    return;
+  }
+  licenseState = 'pro';
+  previewFree = false;
+  localStorage.setItem(K_LICENSE, 'pro');
+  localStorage.setItem(K_PREVIEW_FREE, '0');
+  closeUpgrade();
+  refreshLicenseUI();
+  showToast(`🎉 축하해요! 전체 ${TOTAL_POSE_COUNT}종이 열렸어요`, 3200);
+}
+
+document.getElementById('upClose').addEventListener('click', closeUpgrade);
+upBackdrop.addEventListener('click', e => { if (e.target === upBackdrop) closeUpgrade(); });
+document.getElementById('upCodeBtn').addEventListener('click', tryUnlock);
+upCodeInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); }
+});
+upCodeInput.addEventListener('input', () => { if (upError.textContent) upError.textContent = ''; });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && upBackdrop.classList.contains('open')) closeUpgrade();
+});
+
+document.getElementById('licenseActionBtn').addEventListener('click', () => {
+  if (licenseState !== 'pro') {
+    openUpgrade('cta');
+    return;
+  }
+  previewFree = !previewFree;
+  localStorage.setItem(K_PREVIEW_FREE, previewFree ? '1' : '0');
+  refreshLicenseUI();
+  showToast(previewFree ? '무료 체험 화면을 보고 있어요' : 'PRO 화면으로 돌아왔어요');
+});
+
+renderLicenseBar();
+renderPalette();
 
 // ---- PWA (홈 화면 설치 · 오프라인 실행 · 새 버전 자동 반영) ----
 if ('serviceWorker' in navigator) {
