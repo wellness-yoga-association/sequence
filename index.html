@@ -1432,6 +1432,28 @@
   .up-single-k { font-weight: 800; color: var(--ink); margin-right: 4px; }
   .up-single b { color: var(--ink); font-weight: 800; }
 
+  /* 📦 단품 이용권 가격표 */
+  .up-plans { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .up-plans-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin-bottom: 6px; }
+  .up-plans-title { font-size: 0.76rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .up-plans-sub { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); }
+  .up-plan { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 8px 8px; margin-top: 6px; }
+  .up-plan.focus { border-color: var(--lavender); box-shadow: 0 0 0 2px var(--lavender-soft); }
+  .up-plan-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-bottom: 5px; }
+  .up-plan-head b { font-size: 0.73rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+  .up-plan-head span { font-size: 0.6rem; font-weight: 700; color: var(--ink-muted); line-height: 1.3; word-break: keep-all; }
+  .up-plan .up-price-grid { gap: 4px; }
+  .up-plan .up-price-item { background: var(--bg); padding: 5px 2px 4px; }
+  .up-plan .up-price-item b { font-size: 0.65rem; }
+
+  /* 무료 체험 · 정산 5건 안내 */
+  .st-limit-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--lavender-soft); border: 1px solid var(--lavender); color: var(--lavender-deep); border-radius: 11px; padding: 8px 11px; font-size: 0.7rem; font-weight: 700; line-height: 1.4; }
+  .st-limit-note .stl-txt { min-width: 0; }
+  .st-limit-note b { font-weight: 800; }
+  .st-limit-btn { flex: 0 0 auto; border: 0; border-radius: 999px; background: var(--lavender); color: var(--btn-primary-text); font-family: inherit; font-size: 0.68rem; font-weight: 800; padding: 5px 11px; cursor: pointer; white-space: nowrap; }
+  .st-limit-btn:active { transform: scale(0.97); }
+  .st-add-lock { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 1px dashed var(--lavender); background: var(--lavender-soft); color: var(--lavender-deep); border-radius: 12px; padding: 10px; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+
   /* =========================================================
      🏠 옐리노트 홈 대시보드
      ========================================================= */
@@ -1858,6 +1880,8 @@
       <div class="cal-grid" id="stGrid"></div>
     </section>
 
+    <div class="st-limit-note" id="stLimitNote" hidden></div>
+
     <section class="panel">
       <div class="st-day-head">
         <div class="st-day-date" id="stSelDate">12월 17일 (목)</div>
@@ -1970,10 +1994,38 @@
         <div class="up-price-item"><span>6개월</span><b>24,900원</b></div>
         <div class="up-price-item best"><span>1년</span><b>39,000원</b></div>
       </div>
-      <div class="up-single">
-        <p><span class="up-single-k">단품 안내</span></p>
-        <p>시퀀스+노트 <b>3,900~25,000원</b></p>
-        <p>수업정산 / 강사공고 각 <b>2,900~19,000원</b></p>
+      <div class="up-plans" id="upPlans">
+        <div class="up-plans-head">
+          <span class="up-plans-title">📦 단품 이용권</span>
+          <span class="up-plans-sub">하나만 쓸 때 · 기간은 코드를 처음 입력한 날부터</span>
+        </div>
+        <div class="up-plan" data-plan="seq">
+          <div class="up-plan-head"><b>🧘‍♀️ 시퀀스+노트</b><span>아사나 178종 · 새 시퀀스 · 수업노트</span></div>
+          <div class="up-price-grid">
+            <div class="up-price-item"><span>1개월</span><b>3,900원</b></div>
+            <div class="up-price-item"><span>3개월</span><b>9,900원</b></div>
+            <div class="up-price-item"><span>6개월</span><b>16,900원</b></div>
+            <div class="up-price-item"><span>1년</span><b>25,000원</b></div>
+          </div>
+        </div>
+        <div class="up-plan" data-plan="settle">
+          <div class="up-plan-head"><b>💰 수업정산</b><span>정산 기록 무제한 · 즐겨찾기 · 월 통계</span></div>
+          <div class="up-price-grid">
+            <div class="up-price-item"><span>1개월</span><b>2,900원</b></div>
+            <div class="up-price-item"><span>3개월</span><b>7,900원</b></div>
+            <div class="up-price-item"><span>6개월</span><b>12,900원</b></div>
+            <div class="up-price-item"><span>1년</span><b>19,000원</b></div>
+          </div>
+        </div>
+        <div class="up-plan" data-plan="jobs">
+          <div class="up-plan-head"><b>📢 강사공고</b><span>전국 공고 전체 열람 · 매일 9시 업데이트</span></div>
+          <div class="up-price-grid">
+            <div class="up-price-item"><span>1개월</span><b>2,900원</b></div>
+            <div class="up-price-item"><span>3개월</span><b>7,900원</b></div>
+            <div class="up-price-item"><span>6개월</span><b>12,900원</b></div>
+            <div class="up-price-item"><span>1년</span><b>19,000원</b></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2336,17 +2388,33 @@ const K_LICENSE = 'yelli_license_v1';
 const K_PREVIEW_FREE = 'yelli_preview_free_v1';
 const K_LICENSE_CODE = 'yelli_license_code_v1';
 const K_LICENSE_EXPIRES = 'yelli_license_expires_v1';
+const K_LICENSE_PLAN = 'yelli_license_plan_v1';
 const K_DEVICE_ID = 'yelli_device_id_v1';
 /* 이용권 확인 서버 (비공개 API · Supabase + Vercel) */
 const LICENSE_API = 'https://yelli-license-api.vercel.app';
 /* 공개 배포본에는 오프라인 관리자 코드를 넣지 않는다 */
 const OFFLINE_ADMIN_CODES = [];
 
+/* 상품(plan): all=올인원 · seq=시퀀스+수업노트 · settle=수업정산 · jobs=강사공고 */
+const PLAN_META = {
+  all:    { emoji: '👑', name: '올인원',      badge: '👑 올인원 이용 중' },
+  seq:    { emoji: '🧘‍♀️', name: '시퀀스+노트', badge: '🧘‍♀️ 시퀀스+노트 이용 중' },
+  settle: { emoji: '💰', name: '수업정산',    badge: '💰 수업정산 이용 중' },
+  jobs:   { emoji: '📢', name: '강사공고',    badge: '📢 강사공고 이용 중' }
+};
+const PLAN_KEYS = ['all', 'seq', 'settle', 'jobs'];
+/* 예전 코드(plan='pro')와 값이 비어 있는 경우는 올인원으로 본다 */
+function normalizePlan(value) {
+  const v = String(value || '').trim().toLowerCase();
+  return PLAN_KEYS.indexOf(v) !== -1 ? v : 'all';
+}
+
 let licenseState = localStorage.getItem(K_LICENSE) === 'pro' ? 'pro' : 'free';
 let previewFree = localStorage.getItem(K_PREVIEW_FREE) === '1';
 let licenseCode = localStorage.getItem(K_LICENSE_CODE) || '';
 /* 기간권 만료일(ISO). 평생권·기간 미설정이면 빈 값 */
 let licenseExpires = localStorage.getItem(K_LICENSE_EXPIRES) || '';
+let licensePlan = normalizePlan(localStorage.getItem(K_LICENSE_PLAN) || 'all');
 
 function fmtExpiry(iso) {
   if (!iso) return '';
@@ -2366,12 +2434,19 @@ function getDeviceId() {
   return id;
 }
 
-function savePro(code, expiresAt) {
+function isMasterCode(code) {
+  const c = String(code || '').trim().toUpperCase();
+  return !!c && OFFLINE_ADMIN_CODES.indexOf(c) !== -1;
+}
+
+function savePro(code, expiresAt, plan) {
   licenseState = 'pro';
   if (code) licenseCode = code;
   if (expiresAt !== undefined) licenseExpires = expiresAt || '';
+  if (plan !== undefined) licensePlan = isMasterCode(code) ? 'all' : normalizePlan(plan);
   try {
     localStorage.setItem(K_LICENSE, 'pro');
+    localStorage.setItem(K_LICENSE_PLAN, licensePlan);
     if (licenseCode) localStorage.setItem(K_LICENSE_CODE, licenseCode);
     if (licenseExpires) localStorage.setItem(K_LICENSE_EXPIRES, licenseExpires);
     else localStorage.removeItem(K_LICENSE_EXPIRES);
@@ -2384,7 +2459,22 @@ function saveFree() {
   try {
     localStorage.removeItem(K_LICENSE);
     localStorage.removeItem(K_LICENSE_EXPIRES);
+    localStorage.removeItem(K_LICENSE_PLAN);
   } catch (e) {}
+  licensePlan = 'all';
+}
+
+/* 상품이 열려 있는가 (체험 화면 여부와 상관없는 실제 이용권 권한) */
+function entitled(feature) {
+  if (licenseState !== 'pro') return false;
+  if (licensePlan === 'all') return true;
+  if (feature === 'aroma') return false;   // 아로마·명상은 올인원 전용 보너스
+  return licensePlan === feature;
+}
+
+/* 지금 화면에서 열려 있는가 — 체험 화면(previewFree)이면 모두 잠금 */
+function hasFeature(feature) {
+  return entitled(feature) && !previewFree;
 }
 
 /* 서버에 이용권을 확인한다. 반환값: { ok, error, offline } */
@@ -2417,7 +2507,8 @@ function recheckLicense() {
   verifyLicense(licenseCode).then(result => {
     if (result.ok) {
       const next = (result.data && result.data.expiresAt) || '';
-      if (next !== licenseExpires) { savePro(licenseCode, next); refreshLicenseUI(); }
+      const nextPlan = normalizePlan((result.data && result.data.plan) || licensePlan);
+      if (next !== licenseExpires || nextPlan !== licensePlan) { savePro(licenseCode, next, nextPlan); refreshLicenseUI(); }
       return;
     }
     if (result.offline) return;
@@ -2429,8 +2520,9 @@ function recheckLicense() {
   });
 }
 
-function isPro() { return licenseState === 'pro' && !previewFree; }
-function isLockedPose(p) { return !isPro() && !FREE_SET.has(p.id); }
+/* 시퀀스(178종 + 새 시퀀스) 권한. 기존 호출부 호환용 */
+function isPro() { return hasFeature('seq'); }
+function isLockedPose(p) { return !hasFeature('seq') && !FREE_SET.has(p.id); }
 
 const DEFAULT_TITLE = '모닝 빈야사 베이직';
 const DEFAULT_SUB = '웰니스요가협회 · 라트나';
@@ -3195,53 +3287,96 @@ const upBackdrop = document.getElementById('upBackdrop');
 const upCodeInput = document.getElementById('upCodeInput');
 const upError = document.getElementById('upError');
 
+function licenseBadgeText(compact) {
+  if (licenseState !== 'pro') return compact ? `무료 체험 중 (${FREE_POSE_COUNT}/${TOTAL_POSE_COUNT})` : '무료 체험 중';
+  if (previewFree) return compact ? `무료 체험 화면 (${FREE_POSE_COUNT}/${TOTAL_POSE_COUNT})` : '무료 체험 화면';
+  const meta = PLAN_META[normalizePlan(licensePlan)];
+  const exp = fmtExpiry(licenseExpires);
+  const count = (compact && hasFeature('seq')) ? ` (${TOTAL_POSE_COUNT}/${TOTAL_POSE_COUNT})` : '';
+  return meta.badge + count + (exp ? ' · ~' + exp : '');
+}
+
+function licenseBtnText() {
+  if (licenseState !== 'pro') return '이용권 입력';
+  return previewFree ? '내 이용권으로 보기' : '체험 화면 보기';
+}
+
+function licenseBtnPrimary() {
+  return licenseState !== 'pro' || previewFree;
+}
+
 function renderLicenseBar() {
-  const badge = document.getElementById('licenseBadge');
-  const text = document.getElementById('licenseText');
-  const btn = document.getElementById('licenseActionBtn');
-  if (!badge || !text || !btn) return;
-  badge.classList.remove('pro', 'preview');
-  btn.classList.remove('primary');
-  if (licenseState === 'pro' && !previewFree) {
-    badge.classList.add('pro');
-    const exp = fmtExpiry(licenseExpires);
-    text.textContent = exp
-      ? `PRO 이용 중 (${TOTAL_POSE_COUNT}) · ~${exp}`
-      : `PRO 전체 이용 중 (${TOTAL_POSE_COUNT}/${TOTAL_POSE_COUNT})`;
-    btn.textContent = '체험 모드로 보기';
-    btn.setAttribute('aria-label', '고객에게 보이는 무료 체험 화면 미리보기');
-  } else if (licenseState === 'pro') {
-    badge.classList.add('preview');
-    text.textContent = `무료 화면 미리보기 (${FREE_POSE_COUNT}/${TOTAL_POSE_COUNT})`;
-    btn.textContent = 'PRO로 돌아가기';
-    btn.classList.add('primary');
-    btn.setAttribute('aria-label', 'PRO 전체 이용 화면으로 돌아가기');
-  } else {
-    text.textContent = `무료 체험 중 (${FREE_POSE_COUNT}/${TOTAL_POSE_COUNT})`;
-    btn.textContent = '이용권 입력';
-    btn.classList.add('primary');
-    btn.setAttribute('aria-label', '전체 이용권 코드 입력');
-  }
+  const bars = [
+    ['homeLicenseBadge', 'homeLicenseText', 'homeLicenseBtn', false],
+    ['licenseBadge', 'licenseText', 'licenseActionBtn', true]
+  ];
+  bars.forEach(function (row) {
+    const badge = document.getElementById(row[0]);
+    const text = document.getElementById(row[1]);
+    const btn = document.getElementById(row[2]);
+    if (!badge || !text || !btn) return;
+    badge.classList.remove('pro', 'preview');
+    btn.classList.remove('primary');
+    if (licenseState === 'pro' && !previewFree) badge.classList.add('pro');
+    else if (licenseState === 'pro') badge.classList.add('preview');
+    text.textContent = licenseBadgeText(row[3]);
+    btn.textContent = licenseBtnText();
+    if (licenseBtnPrimary()) btn.classList.add('primary');
+    btn.setAttribute('aria-label', licenseState !== 'pro'
+      ? '이용권 코드 입력'
+      : (previewFree ? '내 이용권 화면으로 돌아가기' : '고객에게 보이는 무료 체험 화면 미리보기'));
+  });
   const newSeqBtn = document.getElementById('newSeqBtn');
-  if (newSeqBtn) newSeqBtn.textContent = isPro() ? '+ 새 시퀀스' : '+ 새 시퀀스 🔒';
+  if (newSeqBtn) newSeqBtn.textContent = hasFeature('seq') ? '+ 새 시퀀스' : '+ 새 시퀀스 🔒';
+}
+
+/* 체험 화면 보기 ↔ 내 이용권으로 보기 */
+function toggleLicenseView() {
+  if (licenseState !== 'pro') { openUpgrade('cta'); return; }
+  previewFree = !previewFree;
+  try { localStorage.setItem(K_PREVIEW_FREE, previewFree ? '1' : '0'); } catch (e) {}
+  refreshLicenseUI();
+  showToast(previewFree
+    ? '체험 화면을 보고 있어요 · 고객에게 보이는 화면이에요'
+    : PLAN_META[normalizePlan(licensePlan)].name + ' 화면으로 돌아왔어요');
+}
+
+function highlightPlanCard(plan) {
+  const box = document.getElementById('upPlans');
+  if (!box) return;
+  Array.prototype.forEach.call(box.querySelectorAll('.up-plan'), function (el) {
+    el.classList.toggle('focus', !!plan && el.getAttribute('data-plan') === plan);
+  });
 }
 
 function openUpgrade(reason = 'cta', pose = null) {
   const titleEl = document.getElementById('upTitle');
   const subEl = document.getElementById('upSub');
+  let focusPlan = '';
   if (reason === 'sequence') {
     titleEl.textContent = '시퀀스는 1개까지 무료예요';
-    subEl.textContent = `전체 이용권을 열면 시퀀스를 원하는 만큼 만들어 두고 수업별로 골라 쓸 수 있어요. (지금 ${savedSeqs.length}개)`;
+    subEl.textContent = `시퀀스+노트 이용권을 열면 시퀀스를 원하는 만큼 만들어 두고 수업별로 골라 쓸 수 있어요. (지금 ${savedSeqs.length}개)`;
+    focusPlan = 'seq';
   } else if (reason === 'pose' && pose) {
     titleEl.textContent = '전체 178종 열기';
-    subEl.textContent = `${pose.name} · 전체 이용권에 담긴 동작이에요. 코드 하나로 ${LOCKED_POSE_COUNT}종이 더 열려요.`;
+    subEl.textContent = `${pose.name} · 시퀀스+노트 이용권에 담긴 동작이에요. 코드 하나로 ${LOCKED_POSE_COUNT}종이 더 열려요.`;
+    focusPlan = 'seq';
   } else if (reason === 'jobs') {
     titleEl.textContent = '강사 공고 전체 보기';
-    subEl.textContent = '무료 체험에서는 맨 위 1건만 볼 수 있어요. 올인원 또는 강사 공고 이용권으로 전체 공고가 열려요.';
+    subEl.textContent = '무료 체험에서는 맨 위 1건만 볼 수 있어요. 강사공고 단품(월 2,900원~) 또는 올인원으로 전체 공고가 열려요.';
+    focusPlan = 'jobs';
+  } else if (reason === 'settle') {
+    titleEl.textContent = '정산은 이번 달 5건까지 무료예요';
+    subEl.textContent = '수업정산 단품(월 2,900원~)으로 기록을 무제한으로 늘릴 수 있어요. 지금까지 적은 기록은 그대로 남아 있어요.';
+    focusPlan = 'settle';
+  } else if (reason === 'aroma') {
+    titleEl.textContent = '아로마·명상 전체 열기';
+    subEl.textContent = '아로마 블렌딩북 전체와 명상 멘트 전체는 올인원 패키지에 함께 들어 있어요.';
   } else {
     titleEl.textContent = '전체 178종 열기';
     subEl.textContent = `코드 하나로 178종 전체와 시퀀스 무제한이 열려요.`;
   }
+  highlightPlanCard(focusPlan);
   upError.textContent = '';
   upCodeInput.value = '';
   upBackdrop.classList.add('open');
@@ -3291,16 +3426,18 @@ function tryUnlock() {
   };
 
   const open = (offline, data) => {
-    savePro(code, data ? ((data.expiresAt) || '') : undefined);
+    const plan = isMasterCode(code) ? 'all' : normalizePlan(data ? data.plan : licensePlan);
+    savePro(code, data ? ((data.expiresAt) || '') : undefined, plan);
     previewFree = false;
     try { localStorage.setItem(K_PREVIEW_FREE, '0'); } catch (e) {}
     finish();
     closeUpgrade();
     refreshLicenseUI();
     const exp = fmtExpiry(licenseExpires);
+    const meta = PLAN_META[plan];
     showToast(offline
-      ? '오프라인으로 확인했어요. 전체 ' + TOTAL_POSE_COUNT + '종이 열렸어요'
-      : '🎉 축하해요! 전체 ' + TOTAL_POSE_COUNT + '종이 열렸어요' + (exp ? ' · ' + exp + '까지' : ''), 3200);
+      ? '오프라인으로 확인했어요. ' + meta.badge
+      : '🎉 ' + meta.name + ' 이용권을 열었어요' + (exp ? ' · ' + exp + '까지' : ''), 3200);
   };
 
   verifyLicense(code).then(result => {
@@ -3328,16 +3465,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && upBackdrop.classList.contains('open')) closeUpgrade();
 });
 
-document.getElementById('licenseActionBtn').addEventListener('click', () => {
-  if (licenseState !== 'pro') {
-    openUpgrade('cta');
-    return;
-  }
-  previewFree = !previewFree;
-  localStorage.setItem(K_PREVIEW_FREE, previewFree ? '1' : '0');
-  refreshLicenseUI();
-  showToast(previewFree ? '무료 체험 화면을 보고 있어요' : 'PRO 화면으로 돌아왔어요');
-});
+document.getElementById('licenseActionBtn').addEventListener('click', toggleLicenseView);
+document.getElementById('homeLicenseBtn').addEventListener('click', toggleLicenseView);
 
 renderLicenseBar();
 renderPalette();
@@ -3375,13 +3504,12 @@ setTimeout(recheckLicense, 600);
     catch (e) { return fallback; }
   }
   function writeJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-  function isPass() { try { return typeof isPro === 'function' ? isPro() : false; } catch (e) { return false; } }
-  function openPass() {
+  function isPass(feature) {
+    try { return typeof hasFeature === 'function' ? hasFeature(feature) : false; } catch (e) { return false; }
+  }
+  function openPass(feature) {
     try {
-      if (typeof openUpgrade === 'function') openUpgrade('cta');
-      var t = $('upTitle'), s = $('upSub');
-      if (t) t.textContent = '👑 올인원 패키지로 열기';
-      if (s) s.textContent = '코드 하나로 아사나 178종 · 시퀀스 무제한 · 수업노트 · 정산 · 강사 공고 · 아로마·명상이 함께 열려요.';
+      if (typeof openUpgrade === 'function') openUpgrade(feature || 'cta');
     } catch (e) {}
   }
   function copyNode(node) {
@@ -3533,7 +3661,7 @@ setTimeout(recheckLicense, 600);
 
   function arRenderPass() {
     var note = $('arPassNote'), badge = $('arPassBadge');
-    var ok = isPass();
+    var ok = isPass('aroma');
     if (note) note.style.display = ok ? 'none' : 'flex';
     if (badge) badge.textContent = ok ? '👑 올인원 이용 중' : '👑 올인원 전용';
   }
@@ -3558,7 +3686,7 @@ setTimeout(recheckLicense, 600);
   function arRenderGrid() {
     var grid = $('arGrid'); if (!grid) return;
     var mode = arModeObj();
-    var pass = isPass();
+    var pass = isPass('aroma');
     var all = arCustom.concat(AR_RECIPES);
     var list = all.filter(function (r) {
       if (arTheme === '전체') return true;
@@ -3635,7 +3763,7 @@ setTimeout(recheckLicense, 600);
   if ($('arGrid')) {
     $('arGrid').addEventListener('click', function (e) {
       var passBtn = e.target.closest('[data-pass]');
-      if (passBtn) { openPass(); return; }
+      if (passBtn) { openPass('aroma'); return; }
       var favBtn = e.target.closest('[data-fav]');
       if (favBtn) {
         var id = favBtn.getAttribute('data-fav');
@@ -3657,11 +3785,11 @@ setTimeout(recheckLicense, 600);
   }
   if ($('arCalcMl')) $('arCalcMl').addEventListener('input', arCalc);
   if ($('arCalcPct')) $('arCalcPct').addEventListener('change', arCalc);
-  if ($('arPassBtn')) $('arPassBtn').addEventListener('click', openPass);
+  if ($('arPassBtn')) $('arPassBtn').addEventListener('click', function () { openPass('aroma'); });
 
   if ($('arAddOpen')) {
     $('arAddOpen').addEventListener('click', function () {
-      if (!isPass()) { openPass(); return; }
+      if (!isPass('aroma')) { openPass('aroma'); return; }
       var p = $('arAddPanel');
       if (p) { p.hidden = false; try { $('arFTitle').focus({ preventScroll: true }); } catch (e) {} }
     });
@@ -3779,7 +3907,7 @@ setTimeout(recheckLicense, 600);
 
   function mnRender() {
     var list = $('mnList'); if (!list) return;
-    var pass = isPass();
+    var pass = isPass('aroma');
     if ($('mnCount')) $('mnCount').textContent = pass ? MN_DATA.length + '개' : '샘플 1 / ' + MN_DATA.length + '개';
     var html = '';
     MN_DATA.forEach(function (m, i) {
@@ -3813,7 +3941,7 @@ setTimeout(recheckLicense, 600);
   if ($('mnList')) {
     $('mnList').addEventListener('click', function (e) {
       var passBtn = e.target.closest('[data-pass]');
-      if (passBtn) { openPass(); return; }
+      if (passBtn) { openPass('aroma'); return; }
       var fold = e.target.closest('[data-fold]');
       if (fold) {
         var id = fold.getAttribute('data-fold');
@@ -4112,6 +4240,30 @@ setTimeout(recheckLicense, 600);
     writeJSON(K_SETTLE, stData);
   }
 
+  /* 무료 체험 · 정산 단품이 없을 때: 이번 달 5건까지만 기록 */
+  var FREE_SETTLE_LIMIT = 5;
+  function stMonthPrefix() { return stViewDate.getFullYear() + '-' + yPad(stViewDate.getMonth() + 1) + '-'; }
+  function stMonthCount(prefix) {
+    var n = 0;
+    Object.keys(stData.entries).forEach(function (k) {
+      if (k.indexOf(prefix) !== 0) return;
+      n += stEntries(k).length;
+    });
+    return n;
+  }
+
+  function stRenderLimitNote() {
+    var el = $('stLimitNote');
+    if (!el) return;
+    if (isPass('settle')) { el.hidden = true; el.innerHTML = ''; return; }
+    var used = stMonthCount(stMonthPrefix());
+    var full = used >= FREE_SETTLE_LIMIT;
+    el.hidden = false;
+    el.innerHTML = '<span class="stl-txt">무료 체험 · 이번 달 <b>' + Math.min(used, FREE_SETTLE_LIMIT) + '/' + FREE_SETTLE_LIMIT + '건</b> 기록'
+      + (full ? ' · 다음 기록부터 잠겨요' : '') + '</span>'
+      + '<button class="st-limit-btn" type="button" data-settle-pass="1">' + (full ? '🔒 정산 무제한 열기' : '정산 이용권 보기') + '</button>';
+  }
+
   function stRender() {
     if (!$('stGrid')) return;
     stRenderSummary();
@@ -4119,6 +4271,7 @@ setTimeout(recheckLicense, 600);
     stRenderGrid();
     stRenderDay();
     stRenderFavRows();
+    stRenderLimitNote();
   }
 
   function stRenderSummary() {
@@ -4228,6 +4381,11 @@ setTimeout(recheckLicense, 600);
     var amt = Number(String(amount).replace(/[^0-9]/g, '')) || 0;
     if (!amt) { toast('금액을 숫자로 적어 주세요'); return; }
     var n = String(center || '').trim() || '기타';
+    if (!isPass('settle') && stMonthCount(stMonthPrefix()) >= FREE_SETTLE_LIMIT) {
+      openPass('settle');
+      toast('무료 체험은 이번 달 ' + FREE_SETTLE_LIMIT + '건까지만 기록할 수 있어요', 2600);
+      return;
+    }
     if (!Array.isArray(stData.entries[stSel])) stData.entries[stSel] = [];
     stData.entries[stSel].push({ id: 'e' + Date.now() + Math.random().toString(36).slice(2, 5), center: n, amount: amt });
     stPersist();
@@ -4254,14 +4412,20 @@ setTimeout(recheckLicense, 600);
       stRender();
     });
   }
-  if ($('stPrev')) $('stPrev').addEventListener('click', function () { stShiftMonth(-1); });
-  if ($('stNext')) $('stNext').addEventListener('click', function () { stShiftMonth(1); });
+  if ($('stPrev')) $('stPrev').addEventListener('click', function () { stShiftMonth(-1); });  if ($('stNext')) $('stNext').addEventListener('click', function () { stShiftMonth(1); });
   if ($('stToday')) $('stToday').addEventListener('click', function () {
     stSel = yKey(yToday());
     var dt = yParse(stSel);
     stViewDate = new Date(dt.getFullYear(), dt.getMonth(), 1);
     stRender();
   });
+
+  if ($('stLimitNote')) {
+    $('stLimitNote').addEventListener('click', function (e) {
+      if (!e.target.closest('[data-settle-pass]')) return;
+      openPass('settle');
+    });
+  }
 
   if ($('stFavs')) {
     $('stFavs').addEventListener('click', function (e) {
@@ -4523,7 +4687,7 @@ setTimeout(recheckLicense, 600);
       list.innerHTML = '<div class="job-empty">조건에 맞는 공고가 없어요.<br>지역이나 키워드를 바꿔 보세요.</div>';
       return;
     }
-    var pass = isPass();
+    var pass = isPass('jobs');
     var html = '';
     if (!pass) {
       html += '<div class="job-free-note"><span>무료 체험 · 맨 위 1건만 열람할 수 있어요</span><b>' + rows.length + '건 중 1건</b></div>';
@@ -4573,9 +4737,7 @@ setTimeout(recheckLicense, 600);
   }
 
   function jobOpenPass() {
-    try {
-      if (typeof openUpgrade === 'function') openUpgrade('jobs');
-    } catch (e) {}
+    openPass('jobs');
   }
 
   if ($('jobSido')) {
@@ -4684,15 +4846,15 @@ setTimeout(recheckLicense, 600);
   function homeLicense() {
     var badge = $('homeLicenseBadge'), text = $('homeLicenseText');
     if (!badge || !text) return;
-    var pass = isPass();
-    badge.classList.toggle('pro', pass);
-    if (pass) {
-      var exp = '';
-      try { exp = typeof fmtExpiry === 'function' ? fmtExpiry(licenseExpires) : ''; } catch (e) { exp = ''; }
-      text.textContent = '👑 올인원 이용 중' + (exp ? ' · ~' + exp : '');
-    } else {
-      text.textContent = '무료 체험 중';
-    }
+    var showingPass = false;
+    try { showingPass = (typeof licenseState !== 'undefined' && licenseState === 'pro' && !previewFree); } catch (e) { showingPass = false; }
+    var showingPreview = false;
+    try { showingPreview = (typeof licenseState !== 'undefined' && licenseState === 'pro' && !!previewFree); } catch (e) { showingPreview = false; }
+    badge.classList.toggle('pro', showingPass);
+    badge.classList.toggle('preview', showingPreview);
+    text.textContent = (typeof licenseBadgeText === 'function')
+      ? licenseBadgeText(false)
+      : (showingPass ? '이용 중' : '무료 체험 중');
   }
 
   function homeRender() {
@@ -4725,7 +4887,7 @@ setTimeout(recheckLicense, 600);
     if ($('hsJobs')) $('hsJobs').textContent = homeJobCount() + '건';
     if ($('hsJobsMeta')) $('hsJobsMeta').textContent = homeRegionLabel();
 
-    if ($('homeBonusCta')) $('homeBonusCta').textContent = isPass() ? '열기 →' : '🔒 올인원 구매 시 무료 제공 (샘플 보기)';
+    if ($('homeBonusCta')) $('homeBonusCta').textContent = isPass('aroma') ? '열기 →' : '🔒 올인원 구매 시 무료 제공 (샘플 보기)';
   }
 
   if ($('view-home')) {
@@ -4743,7 +4905,6 @@ setTimeout(recheckLicense, 600);
       switchTab(go);
     });
   }
-  if ($('homeLicenseBtn')) $('homeLicenseBtn').addEventListener('click', function () { openPass(); });
   if ($('arHomeBtn')) $('arHomeBtn').addEventListener('click', function () { switchTab('home'); });
 
   /* ---------- 이용권 상태가 바뀌면 아로마 탭 다시 그리기 ---------- */
@@ -4754,6 +4915,7 @@ setTimeout(recheckLicense, 600);
         var r = _refreshLicenseUI.apply(this, arguments);
         try { arRender(); } catch (e) {}
         try { jobRender(); } catch (e) {}
+        try { stRender(); } catch (e) {}
         try { homeRender(); } catch (e) {}
         return r;
       };
