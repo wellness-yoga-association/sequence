@@ -1,5 +1,5 @@
 /* 옐리노트 오프라인 캐시 */
-const CACHE = 'yelli-sequence-builder-v17';
+const CACHE = 'yelli-sequence-builder-v18';
 const ASSETS = [
   './',
   './index.html',
