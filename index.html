@@ -1356,7 +1356,23 @@
   .inq-box .ib-ico { font-size: 1.5rem; display: block; margin-bottom: 6px; }
   .inq-box b { display: block; font-size: 0.92rem; font-weight: 800; margin-bottom: 5px; }
   .inq-box p { margin: 0; font-size: 0.75rem; line-height: 1.6; color: var(--ink-muted); word-break: keep-all; }
-  .inq-box .ib-mail { display: inline-block; margin-top: 8px; font-size: 0.78rem; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+  .inq-box .ib-mail {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .inq-box .ib-mail-hint {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
   .inq-box-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
   .inq-box-acts > * { flex: 1 1 130px; min-width: 0; }
   .inq-box-acts button,
@@ -2565,7 +2581,8 @@
       <span class="ib-ico" aria-hidden="true">✉️</span>
       <b>앱에서는 바로 보내지 못했어요</b>
       <p id="inqOfflineText">지금은 문의를 앱에서 바로 보낼 수 없어요. 아래 메일로 같은 내용을 보내 주시면 확인해서 도와드릴게요.</p>
-      <a class="ib-mail" href="mailto:wellness_ratna@naver.com">wellness_ratna@naver.com</a>
+      <b class="ib-mail" id="inqMailText" role="text">wellness_ratna@naver.com</b>
+      <span class="ib-mail-hint">주소를 길게 눌러 복사하거나 아래 버튼을 눌러 주세요</span>
       <div class="inq-box-acts">
         <button class="strong" type="button" id="inqCopyMail">메일 주소 복사</button>
         <button type="button" id="inqRetry">다시 보내기</button>
@@ -6115,25 +6132,34 @@ setTimeout(recheckLicense, 600);
     messageInput.setAttribute('placeholder', PLACEHOLDER[cat]);
   }
 
+  /* 복사: 화면마다 막히는 경우가 있어, 안 되면 주소 글자를 선택해 준다 */
   function copyText(text, okMsg) {
     var ok = function () { showToast(okMsg || '복사했어요'); };
-    var fallback = function () {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); ok(); }
-      catch (e) { showToast('복사가 안 됐어요. 길게 눌러 복사해 주세요'); }
-      document.body.removeChild(ta);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok, fallback);
-    } else {
-      fallback();
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    document.body.removeChild(ta);
+    if (copied) { ok(); return; }
+    // 복사가 막힌 화면: 주소를 선택해 두고 길게 눌러 복사하도록 안내
+    var mail = document.getElementById('inqMailText');
+    if (mail && window.getSelection) {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(mail);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
     }
+    showToast('주소를 길게 눌러 복사해 주세요');
   }
 
   function showView(name) {
