@@ -1721,7 +1721,8 @@ function whenSheetsReady(cats, cb, tries = 0) {
     const img = sheetCache[cat];
     return img && img.complete && img.naturalWidth;
   });
-  if (ready || tries >= 120) return cb();
+  if (ready || tries >= 600) return cb();
+  if (tries === 0) showToast('아사나 그림을 불러오는 중이에요…');
   setTimeout(() => whenSheetsReady(cats, cb, tries + 1), 100);
 }
 
