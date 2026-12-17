@@ -2042,6 +2042,12 @@ if ('serviceWorker' in navigator) {
       .then(reg => reg.update().catch(() => {}))
       .catch(() => {});
   });
+  // 그림이 늦게 내려와 load가 늦어지는 경우에도 설치·업데이트되도록 바로 등록한다.
+  setTimeout(() => {
+    if (!navigator.serviceWorker.controller) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }, 3000);
 }
 </script>
 </body>
