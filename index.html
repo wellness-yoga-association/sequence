@@ -1562,6 +1562,28 @@
   .nb-field > label { display: block; font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 3px; }
   .nb-field input, .nb-field textarea { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.8rem; padding: 8px 10px; border-radius: 10px; outline: none; resize: vertical; min-width: 0; line-height: 1.5; }
   .nb-field input:focus, .nb-field textarea:focus { border-color: var(--sage); }
+  /* 내 센터 즐겨찾기 원터치 칩 (정산 탭과 같은 목록) */
+  .nb-fav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 5px; }
+  .nb-fav-head > span { font-size: 0.62rem; font-weight: 800; color: var(--ink-muted); }
+  .nb-fav-edit-toggle { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink-muted); font-family: inherit; font-size: 0.64rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; cursor: pointer; }
+  .nb-fav-edit-toggle[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: var(--bg); }
+  .nb-fav-edit-toggle:active { transform: scale(0.96); }
+  .nb-fav-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .nb-fav-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.74rem; font-weight: 700; padding: 8px 13px; border-radius: 999px; cursor: pointer; min-height: 40px; max-width: 100%; }
+  .nb-fav-chip > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .nb-fav-chip:active { transform: scale(0.96); }
+  .nb-fav-chip.on { background: var(--sage); border-color: var(--sage); color: var(--bg); }
+  .nb-fav-chip .amt { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; opacity: 0.7; flex: 0 0 auto; }
+  .nb-fav-chip.plus { border-style: dashed; color: var(--ink-muted); }
+  .nb-fav-none { font-size: 0.68rem; color: var(--ink-muted); margin: 2px 0 0; }
+  .nb-fav-editor { margin-top: 8px; padding: 8px 8px 7px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface-soft); }
+  .nb-fav-editor[hidden] { display: none; }
+  .nb-fav-row { display: grid; grid-template-columns: minmax(0, 1fr) 74px 24px; gap: 5px; margin-bottom: 5px; }
+  .nb-fav-row input, .nb-fav-add input { border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.76rem; padding: 6px 8px; border-radius: 8px; min-width: 0; }
+  .nb-fav-row button { border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted); border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+  .nb-fav-add { display: grid; grid-template-columns: minmax(0, 1fr) 74px auto; gap: 5px; margin-top: 6px; }
+  .nb-fav-add button { border: 1px solid var(--sage); background: var(--sage); color: var(--bg); font-family: inherit; font-size: 0.72rem; font-weight: 800; padding: 6px 9px; border-radius: 8px; cursor: pointer; }
+  .nb-fav-hint { font-size: 0.6rem; color: var(--ink-muted); margin: 6px 0 0; }
   .nb-pick { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
   .nb-pick-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 6px; }
   .nb-pick-head button { border: 0; background: transparent; color: var(--sage); font-family: inherit; font-size: 0.66rem; font-weight: 800; cursor: pointer; padding: 0; }
@@ -2281,7 +2303,24 @@
         </div>
         <span class="nb-day-badge" id="nbSelBadge">시퀀스 미연결</span>
       </div>
-      <div class="nb-field"><label for="nbCenter">센터</label><input id="nbCenter" type="text" placeholder="예: OO 요가 스튜디오"></div>
+      <div class="nb-field">
+        <label for="nbCenter">센터</label>
+        <input id="nbCenter" type="text" placeholder="예: OO 요가 스튜디오">
+        <div class="nb-fav-head">
+          <span>내 센터 즐겨찾기</span>
+          <button class="nb-fav-edit-toggle" type="button" id="nbFavEditToggle" aria-pressed="false" aria-controls="nbFavEditor">편집</button>
+        </div>
+        <div class="nb-fav-chips" id="nbFavs" role="group" aria-label="내 센터 즐겨찾기"></div>
+        <div class="nb-fav-editor" id="nbFavEditor" hidden>
+          <div id="nbFavRows"></div>
+          <div class="nb-fav-add">
+            <input id="nbFavName" type="text" placeholder="예: 센터4" aria-label="센터 이름">
+            <input id="nbFavAmount" type="text" inputmode="numeric" placeholder="단가" aria-label="단가">
+            <button type="button" id="nbFavAddBtn">추가</button>
+          </div>
+          <p class="nb-fav-hint">정산 탭 ‘내 센터’와 같은 목록이에요</p>
+        </div>
+      </div>
       <div class="nb-field"><label for="nbTarget">대상 · 인원</label><input id="nbTarget" type="text" placeholder="예: 성인 8명 · 초급"></div>
       <div class="nb-field"><label for="nbMemo">특이사항</label><textarea id="nbMemo" rows="2" placeholder="예: 어깨 결림 많음 · 블록 준비"></textarea></div>
       <div class="nb-pick">
@@ -4748,6 +4787,7 @@ setTimeout(recheckLicense, 600);
     if ($('nbCenter')) $('nbCenter').value = n.center || '';
     if ($('nbTarget')) $('nbTarget').value = n.target || '';
     if ($('nbMemo')) $('nbMemo').value = n.memo || '';
+    nbRenderFavs();
 
     var seqs = nbSeqList();
     var chips = $('nbChips');
@@ -4847,8 +4887,142 @@ setTimeout(recheckLicense, 600);
       nbPersist();
       nbPaintDots();
       nbRenderWeeks();
+      if (id === 'nbCenter') nbRenderFavs();
     });
   });
+
+  /* =========================================================
+     수업 노트 — 내 센터 즐겨찾기 (정산 탭 ‘내 센터’와 같은 저장소)
+     저장소 키는 정산 탭 K_SETTLE_FAV('yelli_settle_favs_v1')를 그대로 쓴다.
+     ========================================================= */
+  function nbFavList() {
+    try { if (typeof stFavs !== 'undefined' && Array.isArray(stFavs)) return stFavs; } catch (e) {}
+    var list = null;
+    try { list = JSON.parse(localStorage.getItem('yelli_settle_favs_v1')); } catch (e) { list = null; }
+    return Array.isArray(list) ? list : [];
+  }
+  /* 저장 — 정산 탭 버튼· 편집기도 같이 새로 그려 양쪽이 항상 같은 목록을 보게 한다 */
+  function nbFavSave() {
+    writeJSON('yelli_settle_favs_v1', nbFavList());
+    nbRenderFavs();
+    try { if ($('stFavEditor') && !$('stFavEditor').hidden) stRenderFavRows(); } catch (e) {}
+    try { if (typeof stRenderDay === 'function') stRenderDay(); } catch (e) {}
+  }
+  function nbFavCurrent() {
+    var v = $('nbCenter') ? $('nbCenter').value : '';
+    if (typeof v !== 'string' || !v.trim()) v = nbNote(nbSel).center || '';
+    return String(v || '').trim();
+  }
+  function nbRenderFavs() {
+    var box = $('nbFavs'); if (!box) return;
+    var list = nbFavList();
+    var cur = nbFavCurrent();
+    box.innerHTML = list.map(function (f) {
+      var label = String(f.label == null ? '' : f.label);
+      var on = !!cur && label.trim() === cur;
+      return '<button type="button" class="nb-fav-chip' + (on ? ' on' : '') + '" data-nb-fav="' + yEsc(f.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + '<span>' + yEsc(label) + '</span>'
+        + (Number(f.amount) ? '<span class="amt">' + yNum(f.amount) + '</span>' : '')
+        + '</button>';
+    }).join('') || '<p class="nb-fav-none">저장한 센터가 없어요. ‘편집’에서 추가해 주세요.</p>';
+  }
+  function nbRenderFavRows() {
+    var box = $('nbFavRows'); if (!box) return;
+    box.innerHTML = nbFavList().map(function (f) {
+      return '<div class="nb-fav-row">'
+        + '<input type="text" data-nb-flabel="' + yEsc(f.id) + '" value="' + yEsc(f.label) + '" aria-label="센터 이름">'
+        + '<input type="text" inputmode="numeric" data-nb-famount="' + yEsc(f.id) + '" value="' + (Number(f.amount) ? yNum(f.amount) : '') + '" aria-label="단가">'
+        + '<button type="button" data-nb-fdel="' + yEsc(f.id) + '" aria-label="삭제">✕</button></div>';
+    }).join('') || '<p class="nb-fav-none" style="margin:0 0 6px;">등록된 센터가 없어요. 아래에서 추가해 주세요.</p>';
+  }
+  function nbFavEditorSet(open, focusName) {
+    var box = $('nbFavEditor'); if (!box) return;
+    box.hidden = !open;
+    var btn = $('nbFavEditToggle');
+    if (btn) {
+      btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+      btn.textContent = open ? '편집 닫기' : '편집';
+    }
+    if (open) {
+      nbRenderFavRows();
+      if (focusName && $('nbFavName')) { try { $('nbFavName').focus(); } catch (err) {} }
+    }
+  }
+  if ($('nbFavs')) {
+    $('nbFavs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-nb-fav]');
+      if (!b || !$('nbCenter')) return;
+      var id = b.getAttribute('data-nb-fav');
+      var f = null;
+      nbFavList().forEach(function (x) { if (x.id === id) f = x; });
+      if (!f) return;
+      $('nbCenter').value = f.label;
+      var n = nbEnsure(nbSel);
+      n.center = f.label;
+      nbPersist();
+      nbPaintDots();
+      nbRenderWeeks();
+      nbRenderFavs();
+      toast('센터: ' + f.label);
+    });
+  }
+  if ($('nbFavEditToggle')) {
+    $('nbFavEditToggle').addEventListener('click', function () {
+      nbFavEditorSet(this.getAttribute('aria-pressed') !== 'true', false);
+    });
+  }
+  if ($('nbFavRows')) {
+    $('nbFavRows').addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.hasAttribute || !t.hasAttribute('data-nb-famount')) return;
+      var v = String(t.value).replace(/[^0-9]/g, '');
+      t.value = v ? Number(v).toLocaleString('ko-KR') : '';
+    });
+    $('nbFavRows').addEventListener('change', function (e) {
+      var t = e.target;
+      var id = t.getAttribute('data-nb-flabel') || t.getAttribute('data-nb-famount');
+      if (!id) return;
+      nbFavList().forEach(function (f) {
+        if (f.id !== id) return;
+        if (t.hasAttribute('data-nb-flabel')) { f.label = String(t.value || '').trim() || f.label; t.value = f.label; }
+        if (t.hasAttribute('data-nb-famount')) { f.amount = Number(String(t.value || '').replace(/[^0-9]/g, '')) || 0; t.value = f.amount ? yNum(f.amount) : ''; }
+      });
+      nbFavSave();
+      toast('센터를 고쳤어요');
+    });
+    $('nbFavRows').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-nb-fdel]');
+      if (!b) return;
+      var id = b.getAttribute('data-nb-fdel');
+      var list = nbFavList();
+      for (var i = list.length - 1; i >= 0; i--) { if (list[i].id === id) list.splice(i, 1); }
+      nbFavSave();
+      nbRenderFavRows();
+      toast('센터를 지웠어요');
+    });
+  }
+  if ($('nbFavAmount')) {
+    $('nbFavAmount').addEventListener('input', function () {
+      var v = this.value.replace(/[^0-9]/g, '');
+      this.value = v ? Number(v).toLocaleString('ko-KR') : '';
+    });
+  }
+  if ($('nbFavAddBtn')) {
+    $('nbFavAddBtn').addEventListener('click', function () {
+      var label = (($('nbFavName') && $('nbFavName').value) || '').trim();
+      var amount = Number(String(($('nbFavAmount') && $('nbFavAmount').value) || '').replace(/[^0-9]/g, '')) || 0;
+      if (!label) { toast('센터 이름을 적어 주세요'); return; }
+      var list = nbFavList();
+      var dup = list.some(function (f) { return String(f.label == null ? '' : f.label).trim() === label; });
+      if (dup) { toast('이미 있는 센터예요'); return; }
+      list.push({ id: 'f' + Date.now(), label: label, amount: amount });
+      nbFavSave();
+      if ($('nbFavName')) $('nbFavName').value = '';
+      if ($('nbFavAmount')) $('nbFavAmount').value = '';
+      nbFavEditorSet(true, true);
+      toast(label + ' 추가했어요');
+    });
+  }
 
   if ($('nbChips')) {
     $('nbChips').addEventListener('click', function (e) {
@@ -5280,6 +5454,7 @@ setTimeout(recheckLicense, 600);
       writeJSON(K_SETTLE_FAV, stFavs);
       /* 입력칸은 그대로 두고 아래 즐겨찾기 버튼만 새 값으로 다시 그린다(치던 값이 날아가지 않게) */
       stRenderDay();
+      if (typeof nbRenderFavs === 'function') nbRenderFavs();
       toast('즐겨찾기를 고쳤어요');
     });
     $('stFavRows').addEventListener('click', function (e) {
@@ -5290,6 +5465,7 @@ setTimeout(recheckLicense, 600);
       writeJSON(K_SETTLE_FAV, stFavs);
       stRenderFavRows();
       stRenderDay();
+      if (typeof nbRenderFavs === 'function') nbRenderFavs();
       toast('즐겨찾기를 지웠어요');
     });
   }
@@ -5326,6 +5502,7 @@ setTimeout(recheckLicense, 600);
       stFavEditorSet(true, false);
       stRenderFavRows();
       stRenderDay();
+      if (typeof nbRenderFavs === 'function') nbRenderFavs();
       toast(label + ' 즐겨찾기를 추가했어요');
     });
   }
