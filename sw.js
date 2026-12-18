@@ -1,69 +1,31 @@
-/* 옐리노트 오프라인 캐시 */
-const CACHE = 'yelli-sequence-builder-v28';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './assets/sheet-seated.jpg',
-  './assets/sheet-standing.jpg',
-  './assets/sheet-core.jpg',
-  './assets/sheet-fold.jpg',
-  './assets/sheet-backbend.jpg',
-  './assets/sheet-hips.jpg'
-];
+/* 옐리노트 — 루트 도메인 이전 안내용 서비스 워커
+ * 예전 /sequence/ 경로에 남아 있던 캐시를 비우고 새 주소(/)로 보낸다. */
+const NEW_URL = 'https://wellness-yoga-association.github.io/';
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener('install', () => {
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((key) => caches.delete(key)));
+    } catch (e) {}
+    try {
+      await self.registration.unregister();
+    } catch (e) {}
+    try {
+      const clients = await self.clients.matchAll({ type: 'window' });
+      await Promise.all(clients.map((client) => {
+        try { return client.navigate(NEW_URL).catch(() => {}); } catch (e) { return null; }
+      }));
+    } catch (e) {}
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-
-  // 페이지(HTML)는 네트워크 우선: 새로 배포한 버전이 바로 보이게 하고,
-  // 인터넷이 없을 때만 캐시로 연다.
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html', { ignoreSearch: true }))
-    );
-    return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith(Response.redirect(NEW_URL, 302));
   }
-
-  // 그림·아이콘 등 정적 파일은 캐시 우선
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.ok && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      });
-    })
-  );
 });
