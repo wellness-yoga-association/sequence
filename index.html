@@ -332,20 +332,26 @@
     margin: 1px 0 7px;
     min-width: 0;
   }
-  .body-filter {
+  .prop-top {
     display: flex;
+    align-items: center;
     gap: 6px;
     min-width: 0;
   }
-  .body-filter button {
-    flex: 1;
+  .body-filter {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 5px;
     min-width: 0;
-    min-height: 36px;
+  }
+  .body-filter button {
+    flex: 0 0 auto;
+    min-height: 34px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--ink-muted);
     border-radius: 10px;
-    padding: 6px 4px;
+    padding: 6px 11px;
     font-family: inherit;
     font-size: 0.76rem;
     font-weight: 700;
@@ -360,7 +366,7 @@
   .prop-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
     min-width: 0;
     padding: 1px 1px 2px;
   }
@@ -371,9 +377,9 @@
     background: var(--bg);
     color: var(--ink-muted);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 5px 8px;
     font-family: inherit;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -384,24 +390,20 @@
     border-color: var(--sage);
     color: var(--sage);
   }
-  .prop-filter-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-width: 0;
-  }
   .prop-hint {
     margin: 0;
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
+    padding-left: 2px;
+    text-align: left;
     font-size: 0.68rem;
-    line-height: 1.3;
+    line-height: 1.25;
     color: var(--ink-muted);
     word-break: keep-all;
   }
   .prop-reset {
     flex: 0 0 auto;
+    margin-left: auto;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--ink-muted);
@@ -2241,16 +2243,15 @@
         <div class="tabs" id="tabs"></div>
 
         <div class="prop-bar">
-          <div class="body-filter" id="bodyFilter" role="group" aria-label="도구 사용 여부">
-            <button type="button" data-mode="all" class="active">전체</button>
-            <button type="button" data-mode="bare">🧘‍♀️ 맨몸</button>
-            <button type="button" data-mode="prop">🧱 도구</button>
+          <div class="prop-top">
+            <div class="body-filter" id="bodyFilter" role="group" aria-label="도구 사용 여부">
+              <button type="button" data-mode="all" class="active">전체</button>
+              <button type="button" data-mode="bare">🧘‍♀️ 맨몸</button>
+            </div>
+            <p class="prop-hint" id="propHint">도구를 누르면 그 도구만</p>
+            <button class="prop-reset" id="propReset" type="button">초기화</button>
           </div>
           <div class="prop-chips" id="propChips" role="group" aria-label="도구별 보기"></div>
-          <div class="prop-filter-foot">
-            <p class="prop-hint" id="propHint">도구를 누르면 그 도구가 있는 동작만 보여요</p>
-            <button class="prop-reset" id="propReset" type="button">필터 초기화</button>
-          </div>
         </div>
 
         <div class="palette-grid" id="palette"></div>
@@ -3388,7 +3389,7 @@ function matches(p, q) {
   return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
 }
 
-// 도구 필터 — 맨몸/도구 + 도구 칩(누르면 그 도구만 보기 · 다시 누르면 해제)
+// 도구 필터 — 전체/맨몸 + 도구 칩(누르면 그 도구만 보기 · 다시 누르면 해제)
 function selectedProps() {
   return PROPS.filter(k => propState[k]);
 }
@@ -3432,24 +3433,18 @@ function renderPropChips() {
 function updatePropHint() {
   const sel = selectedProps();
   let msg;
-  if (sel.length) msg = `✓ ${sel.join('·')} 선택 · 다시 누르면 해제`;
-  else if (bodyMode === 'bare') msg = '도구 없이 하는 맨몸 동작만 보는 중';
-  else if (bodyMode === 'prop') msg = '도구를 쓰는 동작만 보는 중 · 도구를 눌러 좁혀 보세요';
-  else msg = '도구를 누르면 그 도구가 있는 동작만 보여요';
+  if (sel.length === 1) msg = `✓ ${sel[0]} · 다시 누르면 해제`;
+  else if (sel.length > 1) msg = `✓ ${sel.length}가지 도구 선택됨`;
+  else if (bodyMode === 'bare') msg = '맨몸 동작만 보는 중';
+  else msg = '도구를 누르면 그 도구만';
   document.getElementById('propHint').textContent = msg;
 }
 
 function toggleProp(k) {
   if (propState[k]) delete propState[k];
   else propState[k] = true;
-  if (selectedProps().length) {
-    if (bodyMode !== 'prop') {
-      bodyMode = 'prop';
-      showToast(`${k} 선택 · 다시 누르면 해제`);
-    }
-  } else {
-    bodyMode = 'all';
-  }
+  // 칩을 고르면 맨몸 선택은 자동 해제되고, 선택이 0개가 되면 자동으로 전체로 돌아간다.
+  bodyMode = selectedProps().length ? 'prop' : 'all';
   renderBodyFilter();
   renderPropChips();
   renderPalette();
@@ -3467,25 +3462,15 @@ document.getElementById('bodyFilter').addEventListener('click', e => {
   const b = e.target.closest('button[data-mode]');
   if (!b) return;
   const mode = b.dataset.mode;
-  if (mode === 'all') {
-    bodyMode = 'all';
-    Object.keys(propState).forEach(k => { delete propState[k]; });
-    renderPropChips();
-  } else if (mode === 'bare') {
+  if (mode === 'bare') {
     // 맨몸은 도구 칩을 모두 해제하고, 이미 맨몸이면 전체로 복귀
     bodyMode = bodyMode === 'bare' ? 'all' : 'bare';
-    Object.keys(propState).forEach(k => { delete propState[k]; });
-    renderPropChips();
-  } else if (mode === 'prop') {
-    // 도구 탭: 이미 도구 모드이고 칩 선택이 없으면 전체로 복귀
-    if (bodyMode === 'prop' && !selectedProps().length) {
-      bodyMode = 'all';
-    } else {
-      bodyMode = 'prop';
-      if (!selectedProps().length) updatePropHint();
-    }
+  } else {
+    bodyMode = 'all';
   }
+  Object.keys(propState).forEach(k => { delete propState[k]; });
   renderBodyFilter();
+  renderPropChips();
   renderPalette();
 });
 
@@ -3520,14 +3505,16 @@ function updateTabs() {
 function renderPalette() {
   const el = document.getElementById('palette');
   const countEl = document.getElementById('paletteCount');
-  const filtered = bodyMode !== 'all' || PROPS.some(k => propState[k]);
   const list = POSES.filter(p =>
     (activeCat === 'all' || p.pos === activeCat) && matches(p, query) && propMatches(p)
   ).sort((a, b) => (POS_ORDER[a.pos] ?? 99) - (POS_ORDER[b.pos] ?? 99));
 
+  const sel = selectedProps();
+  const filterTag = sel.length ? (sel.length === 1 ? sel[0] : `${sel.length}가지 도구`)
+    : bodyMode === 'bare' ? '맨몸' : '';
   countEl.textContent = query
     ? `${list.length}동작 찾음`
-    : filtered ? `${list.length}동작 · 필터` : `${list.length}동작`;
+    : filterTag ? `${list.length}동작 · ${filterTag}` : `${list.length}동작`;
 
   el.innerHTML = '';
   if (list.length === 0) {
